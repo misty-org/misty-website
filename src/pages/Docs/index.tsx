@@ -1,6 +1,6 @@
 import { lazy, Suspense } from "react";
 import { useLocation, useNavigate } from "react-router";
-import { SetupState } from "@misty/ui";
+import { PaneLoading } from "@misty/ui";
 
 const DocsSite = lazy(() => import("@misty/docs").then((module) => ({ default: module.DocsSite })));
 const DocsNavControls = lazy(() =>
@@ -16,7 +16,7 @@ export default function Docs() {
   const { pathname } = useLocation();
   return (
     <div className="mt-[calc(2px-1rem)]">
-      <Suspense fallback={<SetupState tool="docs" />}>
+      <Suspense fallback={<PaneLoading label="Loading the docs" what="the docs" />}>
         <DocsSite
           route={docsRoute(pathname)}
           onNavigate={(route) => navigate(`/${route}`)}
