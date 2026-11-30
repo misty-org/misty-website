@@ -17,8 +17,6 @@ function DesktopNavLink({ to, label, currentPath }: NavLinkEntry & { currentPath
 
 export default function DesktopNav({
   currentPath,
-  displayName,
-  email,
   initials,
   picture,
   outline,
@@ -28,8 +26,6 @@ export default function DesktopNav({
   onSignOut,
 }: {
   currentPath: string;
-  displayName: string;
-  email: string;
   initials: string;
   picture?: string;
   outline?: string;
@@ -113,8 +109,6 @@ export default function DesktopNav({
       <div className="ml-3 flex items-center gap-2 border-l border-border pl-4">
         {signedIn ? (
           <AccountMenu
-            displayName={displayName}
-            email={email}
             initials={initials}
             picture={picture}
             outline={outline}

@@ -29,8 +29,8 @@ export const phases: RoadmapPhase[] = [
         description: "Notebooks from your sources, and your projects.",
       },
       {
-        title: "Files",
-        description: "The space's drive, on your computer too.",
+        title: "Artifacts",
+        description: "Everything your agents make, with every version kept.",
       },
       {
         title: "Private files",

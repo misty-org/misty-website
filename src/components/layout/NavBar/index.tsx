@@ -86,8 +86,6 @@ export default function Navbar({
 
                 <DesktopNav
                   currentPath={location.pathname}
-                  displayName={displayName}
-                  email={user?.email ?? ""}
                   initials={initials}
                   picture={picture}
                   outline={outline}
