@@ -199,21 +199,20 @@ function useArticleHeadings(route: string): Heading[] {
 }
 
 function useActiveHeading(headings: Heading[]) {
-  const [active, setActive] = React.useState<string | undefined>();
+  const [seen, setSeen] = React.useState<{ headings: Heading[]; id: string }>();
   React.useEffect(() => {
-    setActive(headings[0]?.id);
     const targets = headings.map((h) => document.getElementById(h.id)).filter((el): el is HTMLElement => !!el);
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]) setActive(visible[0].target.id);
+        if (visible[0]) setSeen({ headings, id: visible[0].target.id });
       },
       { rootMargin: "-72px 0px -70% 0px" },
     );
     targets.forEach((target) => observer.observe(target));
     return () => observer.disconnect();
   }, [headings]);
-  return active;
+  return seen?.headings === headings ? seen.id : headings[0]?.id;
 }
 
 const issueHref = (doc: Doc) =>
@@ -226,7 +225,7 @@ function DocArticle({ doc, group }: { doc: Doc; group: string | undefined }) {
     <article className="min-w-0">
       <DocsTitle eyebrow={group} title={doc.title} lead={doc.description} />
       <DocsPageMeta updated={doc.updated} editHref={doc.editHref} />
-      <Content components={components} />
+      {React.createElement(Content, { components })}
     </article>
   );
 }

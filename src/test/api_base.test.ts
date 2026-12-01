@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
 
-import { resolveApiBase } from "../lib/api_base";
+import { resolveAPIBase } from "../lib/api_base";
 
-describe("resolveApiBase", () => {
+describe("resolveAPIBase", () => {
   it("uses Misty's API by default", () => {
-    expect(resolveApiBase("")).toBe("https://api.mistysys.com/v1");
-    expect(resolveApiBase("   ")).toBe("https://api.mistysys.com/v1");
+    expect(resolveAPIBase("")).toBe("https://api.mistysys.com/v1");
+    expect(resolveAPIBase("   ")).toBe("https://api.mistysys.com/v1");
   });
 
   it("normalizes an explicitly configured API base", () => {
-    expect(resolveApiBase("/custom/api/")).toBe("/custom/api");
+    expect(resolveAPIBase("/custom/api/")).toBe("/custom/api");
   });
 });

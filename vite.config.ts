@@ -11,7 +11,7 @@ import { docsMdx } from './scripts/docs/mdx_plugin.mjs'
 
 const docsSources = resolveSources() as Record<string, string>
 
-function isLocalApiBase(value?: string) {
+function isLocalAPIBase(value?: string) {
   const apiBase = value?.trim();
   if (!apiBase) {
     return false;
@@ -57,7 +57,7 @@ export default defineConfig(({ command, mode }) => {
     env.MISTY_PUBLIC_API_URL?.trim() ||
     env.VITE_API_BASE?.trim() ||
     (command === "serve" ? "/v1" : undefined);
-  if (command === "build" && mode === "production" && isLocalApiBase(apiBase)) {
+  if (command === "build" && mode === "production" && isLocalAPIBase(apiBase)) {
     throw new Error(
       "Production builds cannot use a localhost MISTY_PUBLIC_API_URL. Set MISTY_PUBLIC_API_URL to the deployed API URL or omit it to use /api.",
     );

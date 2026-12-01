@@ -7,7 +7,7 @@ const account = {
   created_at: "2026-07-01T00:00:00Z",
 };
 
-async function provideAuthApi(page: Page, initiallyAuthenticated: boolean) {
+async function provideAuthAPI(page: Page, initiallyAuthenticated: boolean) {
   let authenticated = initiallyAuthenticated;
 
   await page.route("**/api/**", async (route) => {
@@ -121,7 +121,7 @@ test("signed-out navigation waits for the session check", async ({ page }) => {
 test("the sign-in page reaches account creation", async ({
   page,
 }) => {
-  await provideAuthApi(page, false);
+  await provideAuthAPI(page, false);
   await page.goto("/signin");
   await expect(
     page.getByRole("link", { name: "Don’t have an account? Create one" }),
@@ -131,7 +131,7 @@ test("the sign-in page reaches account creation", async ({
 test("client-side route focus announces sign in without drawing a heading outline", async ({
   page,
 }) => {
-  await provideAuthApi(page, false);
+  await provideAuthAPI(page, false);
   await page.goto("/register");
 
   await page
@@ -144,7 +144,7 @@ test("client-side route focus announces sign in without drawing a heading outlin
 });
 
 test("signing in reloads the document at home", async ({ page }) => {
-  await provideAuthApi(page, false);
+  await provideAuthAPI(page, false);
   let documentRequests = 0;
   page.on("request", (request) => {
     if (request.resourceType() === "document") documentRequests += 1;
@@ -163,7 +163,7 @@ test("signing in reloads the document at home", async ({ page }) => {
 test("signing out clears the session and reloads the document at home", async ({
   page,
 }) => {
-  await provideAuthApi(page, true);
+  await provideAuthAPI(page, true);
   let documentRequests = 0;
   page.on("request", (request) => {
     if (request.resourceType() === "document") documentRequests += 1;

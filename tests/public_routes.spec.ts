@@ -48,7 +48,7 @@ const publicRoutes = [
 
 const themes: Theme[] = ["light", "dark"];
 
-async function prepareApiLessPage(page: Page, theme: Theme) {
+async function prepareAPILessPage(page: Page, theme: Theme) {
   await page.addInitScript((initialTheme) => {
     window.localStorage.clear();
     window.localStorage.setItem("misty-ui-theme", initialTheme);
@@ -70,7 +70,7 @@ for (const route of publicRoutes) {
     }) => {
       const pageErrors: Error[] = [];
       page.on("pageerror", (error) => pageErrors.push(error));
-      await prepareApiLessPage(page, theme);
+      await prepareAPILessPage(page, theme);
 
       const response = await page.goto(route.path);
 
@@ -122,7 +122,7 @@ for (const route of publicRoutes) {
 test("settings redirects signed-out visitors without an API server", async ({
   page,
 }) => {
-  await prepareApiLessPage(page, "dark");
+  await prepareAPILessPage(page, "dark");
 
   await page.goto("/settings");
 
@@ -134,7 +134,7 @@ test("settings redirects signed-out visitors without an API server", async ({
 });
 
 test("removed pages send old links on", async ({ page }) => {
-  await prepareApiLessPage(page, "dark");
+  await prepareAPILessPage(page, "dark");
 
   await page.goto("/kiri");
   await expect(page).toHaveURL(/\/$/);
@@ -148,7 +148,7 @@ test("removed pages send old links on", async ({ page }) => {
 test("public pages share the footer's horizontal alignment rail", async ({
   page,
 }) => {
-  await prepareApiLessPage(page, "dark");
+  await prepareAPILessPage(page, "dark");
 
   for (const path of ["/", "/download", "/signin"]) {
     await page.goto(path);

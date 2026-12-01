@@ -32,7 +32,7 @@ const preview = {
 const draft = { ...stable, tag_name: "misty-2.0.0", draft: true };
 
 function answer(body: unknown, ok = true) {
-  const fetch = vi.fn((_input: RequestInfo | URL) => Promise.resolve(new Response(JSON.stringify(body), { status: ok ? 200 : 403 })));
+  const fetch = vi.fn<typeof globalThis.fetch>(() => Promise.resolve(new Response(JSON.stringify(body), { status: ok ? 200 : 403 })));
   vi.stubGlobal("fetch", fetch);
   return fetch;
 }

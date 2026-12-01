@@ -1,10 +1,10 @@
 const MISTY_API_BASE = "https://api.mistysys.com/v1";
 
-export function resolveApiBase(
-  rawApiBase = import.meta.env.MISTY_PUBLIC_API_URL,
+export function resolveAPIBase(
+  rawAPIBase = import.meta.env.MISTY_PUBLIC_API_URL,
 ) {
-  const configuredApiBase = rawApiBase?.trim().replace(/\/+$/, "");
-  return configuredApiBase || MISTY_API_BASE;
+  const configuredAPIBase = rawAPIBase?.trim().replace(/\/+$/, "");
+  return configuredAPIBase || MISTY_API_BASE;
 }
 
-export const apiBase = resolveApiBase();
+export const apiBase = resolveAPIBase();
