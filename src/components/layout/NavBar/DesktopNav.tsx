@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { Button, DropdownMenu, DropdownMenuContent, MenuItem, MenuTrigger } from "@misty/ui";
 
-import { siteLink } from "@/lib/site";
 import AccountMenu from "./AccountMenu";
 import { navItems, resourceLinks, type NavLinkEntry } from "./nav_links";
 import { SiteLink } from "@/components/SiteLink";
@@ -97,9 +96,7 @@ export default function DesktopNav({
                   window.open(to, "_blank", "noopener,noreferrer");
                   return;
                 }
-                const target = siteLink(to);
-                if ("path" in target) navigate(target.path);
-                else window.location.assign(target.href);
+                navigate(to);
               }}
             />
           ))}

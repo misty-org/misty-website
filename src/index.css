@@ -1,14 +1,12 @@
 @import "tailwindcss";
 @import "@misty/ui/styles.css";
 
-@source "../../misty-docs/src";
-
 @custom-variant dark (&:is(.dark *));
 
 :root {
   color-scheme: dark;
-  --site-container-max: 80rem;
-  --site-gutter: clamp(1.5rem, 4vw, 4rem);
+  --site-container-max: 100rem;
+  --site-gutter: clamp(0.75rem, 1.5vw, 1.5rem);
   --site-nav-height: calc(4.5rem + 0.125rem);
   --site-content-max: calc(
     var(--site-container-max) - var(--site-gutter) - var(--site-gutter)
@@ -77,6 +75,7 @@
 html {
   scroll-behavior: auto;
   overflow-x: clip;
+  scrollbar-gutter: stable;
 }
 
 button,
@@ -106,7 +105,7 @@ body {
 }
 
 .home-content-rail {
-  --site-gutter: clamp(1.5rem, 4vw, 4rem);
+  --site-gutter: clamp(0.75rem, 1.5vw, 1.5rem);
 }
 
 .home-content-rail > section + section {
@@ -1002,6 +1001,16 @@ button:disabled {
   top: calc(var(--navbar-edge-gap) + env(safe-area-inset-top, 0px));
   padding-top: 0;
   padding-bottom: 0;
+}
+.site-pinned-navbar::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: calc(-1 * (var(--navbar-edge-gap) + env(safe-area-inset-top, 0px)));
+  bottom: calc(-1 * var(--navbar-edge-gap));
+  z-index: -1;
+  background: var(--background);
+  pointer-events: none;
 }
 @media (max-width: 843.7px) {
   .site-pinned-navbar > div {

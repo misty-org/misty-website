@@ -24,7 +24,7 @@ const sections: LegalSectionDef[] = [
           "Our website has no analytics or tracking scripts.",
           "The Misty app sends no usage analytics or crash reports. Your account settings have switches for them, which are off unless you turn them on, and nothing is collected either way.",
           "We don't train AI models on your content.",
-          "Your agents' chats, prompts, and model calls never reach our servers. Section 2 explains what a space shows its other members about your agents, and what agents add to a space.",
+          "Your prompts and model calls never reach our servers, and your chats with agents in Personal stay on your computer. Section 2 explains what a shared space keeps of its agents: their definitions and memory, and the threads people have with them.",
         ]}
       />
     ),
@@ -33,7 +33,7 @@ const sections: LegalSectionDef[] = [
     id: "collect",
     title: "Information we collect",
     inShort:
-      "Your account details, what you put in your spaces, what a space shows of your agents, and basic technical data needed to run the service.",
+      "Your account details, what you put in your spaces, a space's agents and their shared threads, and basic technical data needed to run the service.",
     body: (
       <>
         <LegalSubheading>Information you give us</LegalSubheading>
@@ -48,51 +48,54 @@ const sections: LegalSectionDef[] = [
             </>,
             <>
               <strong className="font-medium text-foreground">Your spaces:</strong>{" "}
-              the files, messages, notes, and other material you or your agents
-              add to a space, including what the apps a space added save there
-              (their files, and the shared state of an app people edit
-              together). When an agent posts in a space's chat, the message is
-              stored as yours. A Lab notebook is one of your notes in the
-              space, private to you until you share it. While you're in a
-              space, its members can see that you're there, when you're typing,
-              and which of its files you have open. We don't store that. When
-              you share an app live, pictures of it and your guests' pointers
-              and input go between you and the space's members while you
-              share, directly or passed on by the server without being read.
-              We don't keep any of it.
+              the messages, projects and tasks, artifacts (with every version
+              kept until someone deletes it), and other material you or your
+              agents add to a space, including what apps save there and the
+              shared document of an app people edit together. While you're in
+              a space, its members can see that you're there, when you're
+              typing, and where in the space you are, such as a voice channel
+              or an app, but never what's inside it. We don't store that.
+              Calls run through the server end-to-end encrypted between
+              people's computers, with keys the server never has, and nothing
+              of a call is kept. Your screen is shared only when you start
+              sharing it.
             </>,
             <>
-              <strong className="font-medium text-foreground">Your agents in a space:</strong>{" "}
-              when you add an agent to a space, the space keeps the agent's
-              name under yours. While the agent works, your computer tells the
-              space's other members what it's doing: its name, a fixed code
-              for its state (working, needs you, or resting), a fixed code for
-              the kind of work (such as browser, shell, or files), and the
-              paths of up to five files it's changing in the space's linked
-              folder. Misty's code sets the codes and file paths, never a
-              model, and the server drops anything that isn't in that form. The server passes the
-              file paths on without storing them. Each time an agent's state or
-              kind of work changes, it adds a line with the agent's name and
-              the two codes to the space's activity log. A file an agent saves
-              to a space is stored like any other file, marked with the agent
-              that saved it.
+              <strong className="font-medium text-foreground">Agents in a space:</strong>{" "}
+              an agent is defined in a space: its name, instructions, avatar,
+              voice, and engine are stored with the space, so its members see
+              the same agent. Each agent also keeps its memory with the space,
+              as notes its engine writes. While an agent works, your computer
+              tells the space's other members what it's doing: its name, a
+              fixed code for its state, a fixed code for the kind of work, and
+              the paths of up to five files it's changing in its project folder.
+              Misty's code sets the codes and file paths, never a model, and the
+              server drops anything that isn't in that form. The server passes
+              the file paths on without storing them. Each time an agent's state
+              or kind of work changes, it adds a line with the agent's name and
+              the two codes to the space's activity log. In a shared space, each
+              thread with its agents is kept with the space, readable by its
+              members: what was asked, the agent's replies, one line per step
+              written by Misty's code, and what the agent made. Raw tool output
+              stays on the computer that ran it. An artifact an agent saves is
+              stored like any other, marked with the agent that saved it.
             </>,
             <>
               <strong className="font-medium text-foreground">Voice transcripts:</strong>{" "}
-              when you start Listen, or transcribe a file in a space, your
-              computer turns the audio into text with the transcription
-              provider you chose, and the transcript is saved to your account.
+              when you record and keep a transcript, your computer turns the
+              audio into text with Misty's own hearing model, on your computer,
+              and the transcript is saved to your account.
               Only you can see it. If you make a note from it, the note goes in
               your own space. Dictation doesn't save anything to our servers.
             </>,
             <>
               <strong className="font-medium text-foreground">Agent chats:</strong>{" "}
               each chat, with its prompts, replies, and steps, is stored on the
-              computer it ran on, along with anything your AI tool keeps there.
-              It doesn't sync and we don't keep a copy, so a lost computer
-              loses its chats. Our servers never receive an agent's prompts,
-              model calls, or tool results, and see what it writes only when it
-              adds something to a space.
+              computer it ran on, along with anything your engine keeps there.
+              A chat in Personal doesn't sync and we don't keep a copy, so a
+              lost computer loses it. A thread with a shared space's agent also
+              publishes what its members see, as described above. Our servers
+              never receive the model calls or raw tool results.
             </>,
             <>
               <strong className="font-medium text-foreground">Billing details:</strong>{" "}
@@ -115,8 +118,8 @@ const sections: LegalSectionDef[] = [
               <strong className="font-medium text-foreground">Usage:</strong>{" "}
               the storage you use, and how many shared spaces you have and how
               many people are in them, which we need to apply your plan's
-              limits. Web search runs on your computer with your own search
-              key, so search terms never reach us.
+              limits. Web search is done by your engine on your computer, so
+              search terms never reach us.
             </>,
             <>
               <strong className="font-medium text-foreground">Technical data:</strong>{" "}
@@ -138,14 +141,14 @@ const sections: LegalSectionDef[] = [
     id: "security",
     title: "Encryption and security",
     inShort:
-      "Spaces, files, and voice transcripts are stored on the server you use and aren't end-to-end encrypted, so on Misty Cloud we can technically access them. Agent chats, prompts, and your keys stay on your computer.",
+      "Spaces, artifacts, agent threads in shared spaces, and voice transcripts are stored on the server you use and aren't end-to-end encrypted, so on Misty Cloud we can technically access them. Calls are end-to-end encrypted. Your prompts, Personal chats, and keys stay on your computer.",
     body: (
       <>
         <LegalTable
           columns={["Data", "How it's protected", "Can Misty read it?"]}
           rows={[
             [
-              "Spaces: files, messages, notes, and what the space's apps save",
+              "Spaces: messages, projects, artifacts, agents and their memory, and what apps save",
               "Encrypted in transit (TLS); stored on the server you use",
               "Yes. Needed for search, previews, sharing, and export",
             ],
@@ -160,18 +163,28 @@ const sections: LegalSectionDef[] = [
               "Yes. Needed to show the space's members what agents are doing",
             ],
             [
-              "Agent chats: prompts, replies, steps, and tool results",
+              "Threads with a shared space's agents: what was asked, replies, one line per step, and what was made",
+              "Encrypted in transit (TLS); stored with the space",
+              "Yes. Needed to show them to the space's members",
+            ],
+            [
+              "Chats in Personal, and every chat's raw tool output",
               "Stored on the computer the chat ran on, and never synced",
               "No. They never reach our servers",
             ],
             [
-              "AI requests, voice audio, and web searches",
-              "Sent from your computer straight to the provider you chose, encrypted in transit (TLS)",
+              "Calls",
+              "End-to-end encrypted between people's computers, with keys the server never has; nothing is kept",
+              "No",
+            ],
+            [
+              "AI requests and web searches",
+              "Sent from your computer by your engine straight to its provider, encrypted in transit (TLS)",
               "No. They don't pass through Misty, but the provider handling them can read them",
             ],
             [
-              "Your model, search, and transcription keys, and sign-ins for apps you connect",
-              "Kept on your computer, sealed with a key held in your system keychain",
+              "Your engines' sign-ins and provider keys, sign-ins for apps you connect, and your cloud storage sign-ins",
+              "Kept on your computer, in your system keychain",
               "No. They're never sent to our servers",
             ],
             [
@@ -182,8 +195,8 @@ const sections: LegalSectionDef[] = [
           ]}
         />
         <p>
-          Because space content, voice transcripts, and what a space shows of
-          your agents are not end-to-end encrypted, we (and anyone who gained
+          Because space content, voice transcripts, and what a space keeps of
+          its agents are not end-to-end encrypted, we (and anyone who gained
           unauthorized access to our systems) could technically access what
           Misty Cloud holds. Anyone with access to your computer could read the
           agent chats stored on it. We only access what we hold when needed to
@@ -210,7 +223,7 @@ const sections: LegalSectionDef[] = [
     body: (
       <LegalList
         items={[
-          "to provide Misty: spaces, sharing, search, voice transcripts, and showing the people in a space what its agents are doing;",
+          "to provide Misty: spaces, sharing, search, voice transcripts, and showing the people in a space its agents and what they are doing;",
           "to create and manage your account;",
           "to send service emails, such as sign-in and security notices and important changes;",
           "to send product update emails, only if you choose to receive them;",
@@ -230,21 +243,19 @@ const sections: LegalSectionDef[] = [
       <>
         <p>
           Misty hosts no model, and it doesn't supply model access, on any
-          plan. The AI is your own: an AI tool such as Claude Code, Codex, or
-          Antigravity signed in with your own account, a provider whose API key
-          you add, such as Anthropic, OpenAI, Google, or OpenRouter. Agents and AI features
-          run on your computer, which sends the content needed for each request
-          straight to that provider. Depending on what you ask, this can
-          include your prompt, the chat so far, files on your computer or in a
-          space, web pages and screenshots from Misty's browser for agents,
-          screenshots of your screen if you let an agent use your computer,
-          and voice audio. The same goes for the other services you add keys
-          for, such as web search, transcription, and speech.
+          plan. The AI is your own: an engine such as Claude Code, Codex, or
+          Antigravity, signed in with your own account or a provider key you
+          set up for it. Agents run on your computer, and your engine sends the
+          content needed for each request straight to its provider. Depending
+          on what you ask, this can include your prompt, the chat so far, files
+          on your computer or in a space, and web pages and screenshots from
+          Misty's browser. Speech recognition and Misty's voice run on open
+          models on your computer, so your voice isn't sent to any provider.
         </p>
         <p>
-          Your keys stay on your computer, sealed with a key held in your
-          system keychain. An AI tool you sign in to keeps its own sign-in on
-          your computer. No Misty server, Misty Cloud included, receives them or
+          Provider keys stay on your computer, in your system keychain, and are
+          handed only to the engine they're for. An engine you sign in to keeps
+          its own sign-in on your computer. No Misty server, Misty Cloud included, receives them or
           calls a model. The provider processes your content under the terms
           you accepted with it, and it bills you directly. Check its policy on
           training and data retention. We don't train AI models on your
@@ -361,7 +372,7 @@ const sections: LegalSectionDef[] = [
     id: "retention",
     title: "How long we keep information",
     inShort:
-      "While your account is open. After you delete it, there's 30 days to change your mind, then it's removed.",
+      "While your account is open. After you delete it, it's removed 30 days later.",
     body: (
       <>
         <LegalList
@@ -369,9 +380,9 @@ const sections: LegalSectionDef[] = [
             "Account details and content: while your account is open.",
             "Spaces and files you delete: kept for 30 days, then removed.",
             "Agent chats on your computer: until you delete them there. Deleting your Misty account doesn't remove them, because we can't reach them.",
-            "Your agents in a space: an agent's listing stays until you or the space's owner take it out. Its lines in the activity log stay with the space.",
+            "Agents in a space: an agent's definition, memory, and threads stay with the space until they're deleted there. Its lines in the activity log stay with the space.",
             "Voice transcripts: until you ask us to delete them or you delete your account.",
-            "After you delete your account: you can restore it for 30 days. After that, we delete your personal information or permanently anonymize it so it can't be linked to you.",
+            "After you delete your account: it's removed after 30 days. Then we delete your personal information or permanently anonymize it so it can't be linked to you.",
             "After Pro or Max ends, whether cancelled or unpaid: the account and its spaces keep their data on the Free plan. To delete your account and its data, use your account settings or write to us.",
             "Backups: deleted data can remain in encrypted backups for up to 30 more days until they're overwritten.",
             "Content in shared spaces: content you added to a space other people still use stays with that space, attributed to a deleted user.",
@@ -395,7 +406,7 @@ const sections: LegalSectionDef[] = [
           items={[
             `Get a copy: email ${supportEmail} from your account email and we'll send you a copy of your account data. Agent chats aren't included because they stay on your computer.`,
             "Correct: update your name, email, and profile picture in Account Settings.",
-            "Your agents: take an agent out of a space at any time, and it stops showing there. Lines it already added to the activity log stay with the space.",
+            "Your agents: delete an agent you made, or a thread with it, in its space at any time. Lines it already added to the activity log stay with the space.",
             "Delete: delete your account in Account Settings → Profile. You will first need to hand off or delete spaces you own that have other members. Delete an agent chat in Misty on the computer that keeps it. To delete a voice transcript, email us.",
             "Opt out: turn off product update emails in Account Settings, or use the unsubscribe link in any email.",
           ]}
@@ -529,8 +540,8 @@ export default function Privacy() {
       highlights={[
         "We don't sell your data, show ads, or use advertising trackers.",
         "Neither our website nor the app has analytics or crash reporting.",
-        "Agent chats, prompts, and model calls stay on your computer and go only to the AI provider you chose. Our servers see only what your agents add to a space and what a space shows its members: each agent's name, what kind of work it's doing, and the files it's changing.",
-        "Spaces, files, and voice transcripts are stored on the server you use. They aren't end-to-end encrypted.",
+        "Prompts and model calls go from your computer only to your engine's provider, and Personal chats stay on your computer. A shared space keeps its agents, their memory, and the threads its members have with them.",
+        "Spaces, artifacts, and voice transcripts are stored on the server you use. They aren't end-to-end encrypted. Calls are.",
         "Misty hosts no model. Misty never charges for AI or sees your model keys.",
         "If you subscribe to Pro or Max, Stripe handles your card. We never see the full number.",
         "You can delete your account anytime in Account Settings, or email us for a copy of your data.",

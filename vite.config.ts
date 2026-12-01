@@ -3,9 +3,11 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { fileURLToPath, URL } from 'node:url'
 // @ts-expect-error a plain script with no types
-import { resolveSources } from '../misty-docs/scripts/sync_sources.mjs'
+import { resolveSources } from './scripts/docs/sync_sources.mjs'
 // @ts-expect-error a plain script with no types
-import { sharedDependencies } from '../misty-docs/scripts/shared_dependencies.mjs'
+import { sharedDependencies } from './scripts/docs/shared_dependencies.mjs'
+// @ts-expect-error a plain script with no types
+import { docsMdx } from './scripts/docs/mdx_plugin.mjs'
 
 const docsSources = resolveSources() as Record<string, string>
 
@@ -62,7 +64,7 @@ export default defineConfig(({ command, mode }) => {
   }
 
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [docsMdx(), react({ include: /\.(mdx?|[jt]sx?)$/ }), tailwindcss()],
     define: {
       "import.meta.env.MISTY_PUBLIC_API_URL": JSON.stringify(apiBase ?? ""),
     },
@@ -73,7 +75,6 @@ export default defineConfig(({ command, mode }) => {
       fs: {
         allow: [
           process.cwd(),
-          fileURLToPath(new URL("../misty-docs", import.meta.url)),
           ...Object.values(docsSources),
         ],
       },
@@ -99,7 +100,6 @@ export default defineConfig(({ command, mode }) => {
         { find: "@", replacement: fileURLToPath(new URL("./src", import.meta.url)) },
         { find: /^@misty\/ui\/styles\.css$/, replacement: `${docsSources.ui}/styles/index.css` },
         { find: /^@misty\/ui$/, replacement: `${docsSources.ui}/src/index.ts` },
-        { find: "@misty/docs", replacement: fileURLToPath(new URL("../misty-docs/src/DocsSite.tsx", import.meta.url)) },
         { find: "@docs-sdk", replacement: `${docsSources.sdk}/docs` },
         { find: "@docs-ui", replacement: docsSources.ui },
       ],

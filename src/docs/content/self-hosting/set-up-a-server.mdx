@@ -1,0 +1,97 @@
+---
+title: Set up a server
+order: 2
+updated: 2026-12-01
+---
+
+# Set up a server
+
+Install your own Misty server and connect the app to it. You write three settings files, start one Compose stack, and a setup container does the rest on each start.
+
+## Before you start
+
+- Read [Overview](/docs/self-hosting/overview) for what you need: an always-on computer with Docker and Compose v2, Git, a domain on Cloudflare and a Google Cloud account.
+- Pick the server's hostname on your Cloudflare domain, such as `misty.example.com`. The app will reach the server at `https://misty.example.com`.
+
+## The settings folder
+
+Every setting lives in plain `NAME=value` files in your server's settings folder, outside any repository, so none of it lands in Git. The folder is `.env/server/` inside the root that `~/.misty/misty.conf` names, one root per version you run.
+
+<FileTree items={[{ name: "~/.misty", children: [{ name: "misty.conf", note: "names the root, such as ~/.misty/rel/1.0.0" }, { name: "rel/1.0.0/.env/server", children: [{ name: "misty.env", note: "the server's own settings" }, { name: "cloudflare.env", note: "the Cloudflare API token" }, { name: "google.env", note: "the Google sign-in client" }, { name: "mailjet.env", note: "optional, to send email" }] }] }]} />
+
+Compose can't read `misty.conf`, so it takes the folder from `MISTY_ENV_DIR` and won't start without it. Every `docker compose` command in these pages needs it, so export it in your shell's profile.
+
+| File | What it's for |
+| --- | --- |
+| [`misty.env`](/docs/self-hosting/misty-env) | The hostname, who may sign in, the owner, calls and the relay. |
+| [`cloudflare.env`](/docs/self-hosting/cloudflare-env) | Publishes the server over HTTPS and stores files and backups in R2. |
+| [`google.env`](/docs/self-hosting/google-env) | Lets people sign in with their Google account. |
+
+<Callout>The repository has no example env files. Write each file yourself, from its page.</Callout>
+
+## Install
+
+<Steps>
+<Step title="Get the code">
+
+```bash
+git clone https://github.com/misty-org/misty-server.git
+cd misty-server
+```
+
+</Step>
+<Step title="Create your settings folder">
+
+Make the folder, readable only by you, and name its root in `~/.misty/misty.conf`.
+
+```bash
+root=~/.misty/rel/1.0.0
+mkdir -p -m 700 "$root/.env/server"
+[ -e ~/.misty/misty.conf ] || printf '[metadata]\nmisty.manifest = v1\nmisty.root = %s\n' "$root" > ~/.misty/misty.conf
+export MISTY_ENV_DIR="$root/.env/server"
+```
+
+</Step>
+<Step title="Write the three env files">
+
+Write `misty.env`, `cloudflare.env` and `google.env` in `$MISTY_ENV_DIR`, following [misty.env](/docs/self-hosting/misty-env), [cloudflare.env](/docs/self-hosting/cloudflare-env) and [google.env](/docs/self-hosting/google-env). Setup stops and names any required value that's missing.
+
+</Step>
+<Step title="Start the stack">
+
+The first start builds the images and takes a few minutes.
+
+```bash
+docker compose up -d --build
+docker compose logs setup
+```
+
+Setup logs `ready: https://` and your hostname once Cloudflare is set up. When the tunnel connects, `https://MISTY_HOSTNAME/health` answers.
+
+</Step>
+<Step title="Keep a copy of the secrets">
+
+The first start makes the server's root secret. Copy it off the server now, as [Advanced options](/docs/self-hosting/advanced) shows. Without it, a lost server can't read its own data.
+
+</Step>
+<Step title="Connect the app">
+
+Open the Misty app, choose **Custom Server** and enter your server's address, such as `https://misty.example.com`. In the sign-in sheet the same choice is called **Self-hosted**. Then create the first account: on a new server it needs no invitation. See [Choose a server](/docs/get-started/choose-a-server).
+
+</Step>
+</Steps>
+
+## What setup does on each start
+
+- On the first start it makes one root secret in the stack's `secrets` volume and derives every key from it.
+- It finds your Cloudflare zone and account from `MISTY_HOSTNAME`, then creates the tunnel, the DNS record, two R2 buckets and their access keys.
+- Later starts find the same resources by name and never replace the root secret.
+- If Cloudflare can't be reached on a start whose settings already worked, it logs a warning and the stack starts on what it made before.
+
+Your data is removed only if you run `docker compose down --volumes` and delete the R2 buckets yourself.
+
+## Next
+
+- Let the server send email, and decide who may sign in: [misty.env](/docs/self-hosting/misty-env).
+- Turn on voice and video calls: [Calls and relay](/docs/self-hosting/calls-and-relay).
+- Learn how backups work: [Updates and backups](/docs/self-hosting/updates-and-backups).

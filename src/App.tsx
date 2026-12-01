@@ -16,7 +16,7 @@ import {
   settingsTabFromPathname,
 } from "./pages/AccountSettings/settings_route";
 import { TABS } from "./pages/AccountSettings/tabs";
-import { DOCS_URL, isDocsHost, isDocsPath, SITE_URL } from "./lib/site";
+import { isDocsPath, SITE_URL } from "./lib/site";
 import { isHomePath } from "./pages/Home/use_section_route";
 
 const AccountSettingsDialog = lazy(() =>
@@ -35,7 +35,7 @@ const SCROLL_STORAGE_KEY = "misty-scroll-positions";
 
 const pageKey = (pathname: string) => {
   if (isHomePath(pathname)) return "/";
-  return isDocsHost() || isDocsPath(pathname) ? "/docs" : pathname;
+  return isDocsPath(pathname) ? "/docs" : pathname;
 };
 
 function forgetScrollPosition(key: string) {
@@ -94,7 +94,7 @@ export default function App() {
       "Chat, files and apps, all shared between you, your friends and your agents.";
     const canonicalUrl = new URL(
       location.pathname,
-      isDocsHost() ? DOCS_URL : SITE_URL,
+      SITE_URL,
     ).toString();
 
     document.title = title;

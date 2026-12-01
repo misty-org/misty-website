@@ -6,18 +6,12 @@ import NotFound from "./pages/NotFound";
 import Pricing from "./pages/Pricing";
 import Docs from "./pages/Docs";
 import { marketingCopy } from "./content/marketing_copy";
-import { isDocsHost, siteLink } from "./lib/site";
 
 function page(load: () => Promise<{ default: ComponentType }>): Pick<RouteObject, "lazy" | "hydrateFallbackElement"> {
   return {
     lazy: () => load().then((module) => ({ Component: module.default })),
     hydrateFallbackElement: <></>,
   };
-}
-
-function toDocs(path: string) {
-  const target = siteLink(path);
-  return redirect("path" in target ? target.path : target.href);
 }
 
 const notFound: RouteObject = {
@@ -33,21 +27,6 @@ const docsHandle = {
   title: "Docs | Misty",
   description: marketingCopy.metadata.docs,
 };
-
-const docsSite: RouteObject[] = [
-  {
-    path: "/",
-    element: <App />,
-    children: [
-      {
-        path: "docs/*",
-        loader: ({ request }) => toDocs(new URL(request.url).pathname),
-      },
-      { index: true, element: <Docs />, handle: docsHandle },
-      { path: "*", element: <Docs />, handle: docsHandle },
-    ],
-  },
-];
 
 const site: RouteObject[] = [
   {
@@ -90,16 +69,11 @@ const site: RouteObject[] = [
         path: "kiri",
         loader: () => redirect("/"),
       },
-      {
-        path: "docs/*",
-        loader: ({ request }) => {
-          const url = new URL(request.url);
-          return toDocs(url.pathname + url.search);
-        },
-      },
+      { path: "docs", element: <Docs />, handle: docsHandle },
+      { path: "docs/*", element: <Docs />, handle: docsHandle },
       {
         path: "self-hosting",
-        loader: () => toDocs("/docs/self-hosting"),
+        loader: () => redirect("/docs/self-hosting"),
       },
       {
         path: "pricing",
@@ -247,4 +221,4 @@ const site: RouteObject[] = [
   },
 ];
 
-export const router = createBrowserRouter(isDocsHost() ? docsSite : site);
+export const router = createBrowserRouter(site);

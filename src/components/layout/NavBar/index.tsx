@@ -14,7 +14,7 @@ import MobileNav from "./MobileNav";
 import { resourceLinks } from "./nav_links";
 import { SiteLink } from "@/components/SiteLink";
 import { DocsNavbarControls } from "@/pages/Docs";
-import { isDocsHost } from "@/lib/site";
+import { isDocsPath } from "@/lib/site";
 import { avatarOutline } from "@/lib/avatar_decoration";
 import { avatarUrl } from "@/pages/AccountSettings/api";
 
@@ -56,14 +56,14 @@ export default function Navbar({
                 className="flex h-12 items-center justify-between px-5"
               >
                 <div className="flex items-center gap-2.5">
-                  <div className="flex min-w-0 items-center gap-0.5">
+                  <div className="flex min-w-0 items-center gap-2.5">
                     <DocsCrumb asChild flush>
                       <SiteLink to="/" trail onClick={() => setMobileOpen(false)} aria-label="Misty home">
                         <BrandLogo className="size-5" />
                         <span>Misty</span>
                       </SiteLink>
                     </DocsCrumb>
-                    {isDocsHost() ? (
+                    {isDocsPath(location.pathname) ? (
                       <>
                         <span aria-hidden="true" className="text-page text-muted-foreground">
                           /

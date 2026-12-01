@@ -1,11 +1,10 @@
 import { useEffect, useRef } from "react";
 import { useLocation, useNavigationType } from "react-router";
 
-import { isDocsHost } from "@/lib/site";
 
 const SECTION_BY_PATH: Record<string, string> = {};
 export const isHomePath = (pathname: string) =>
-  !isDocsHost() && (pathname === "/" || pathname in SECTION_BY_PATH);
+  pathname === "/" || pathname in SECTION_BY_PATH;
 
 const SETTLE_MS = 2000;
 

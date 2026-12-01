@@ -1,0 +1,123 @@
+---
+title: Environment
+order: 1
+updated: 2026-12-01
+---
+
+# Environment
+
+Where Misty keeps its data and settings, and which settings belong to the app on your computer (the client) and which to a server. Read this before you build Misty or run a server.
+
+## Client and server
+
+Misty is two programs with separate settings.
+
+| | Client | Server |
+| --- | --- | --- |
+| What it is | The desktop app, on each person's computer | `misty-server`, one Docker Compose stack |
+| Its settings | `misty.conf`'s `[client]` section, `.env/client/`, and values compiled into a build | `.env/server/`, read by Compose through `MISTY_ENV_DIR` |
+| Its secrets | Engine sign-ins, provider keys, app and storage sign-ins, in the system keychain; MCP server keys in `.env/client/mcp/` | The root secret in the stack's `secrets` volume, and the env files' tokens |
+
+A client value never goes to the server, and a server value never goes in the app. Nothing on the server knows your model keys, and nothing in the app knows the server's Cloudflare or Google secrets.
+
+## The data folder
+
+Everything lives under `~/.misty`, and nothing outside it. `misty.conf` names which folder is in use, its root.
+
+<FileTree
+  items={[
+    {
+      name: "~/.misty",
+      children: [
+        { name: "misty.conf", note: "names the root, plus non-secret defaults" },
+        {
+          name: "rel",
+          children: [
+            {
+              name: "1.0.0",
+              note: "a release's root",
+              children: [
+                {
+                  name: ".env",
+                  children: [
+                    { name: "client", children: [{ name: "mcp", note: "one <server>.env per MCP server" }, { name: "storage.env", note: "cloud storage client ids, for builds" }] },
+                    { name: "server", children: [{ name: "misty.env" }, { name: "cloudflare.env" }, { name: "google.env" }, { name: "mailjet.env", note: "optional" }] },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+        { name: "dev", children: [{ name: "default", note: "a development build's root" }] },
+        { name: "shared", note: "engines, projects, models, shared by every root" },
+      ],
+    },
+  ]}
+/>
+
+- **A release build** uses `rel/<version>`, so each version keeps its own data.
+- **A development build** uses `dev/<kind>`: `dev/default` unless `MISTY_PROFILE` or `misty.conf` names another.
+- **`shared/`** holds what every root uses alike, such as installed engines, project clones and models, so they aren't downloaded twice.
+- **A server** you run on the same machine uses the root of the version you run, with its settings in `.env/server/`.
+
+Folders under `.env` are readable only by you (`0700`), and each file in them only by you (`0600`). Nothing sits beside `misty.conf` but the roots and `shared/`: there is never a `~/.misty/.env`.
+
+## misty.conf
+
+```ini
+[metadata]
+misty.manifest = v1
+misty.root = ~/.misty/rel/1.0.0
+
+[defaults]
+# section.key = value
+
+[client]
+# NAME = value
+```
+
+| Section | What it holds |
+| --- | --- |
+| `[metadata]` | The file's version and `misty.root`, which must be a folder under `~/.misty/rel/` or `~/.misty/dev/`. |
+| `[defaults]` | Settings as `section.key = value`, used only where the app has none of its own yet. They never override a setting you changed. |
+| `[client]`, `[server]`, `[cli]` | Non-secret environment values for the app, the server tools and the command line, used only where the shell leaves a name unset. |
+
+`misty.conf` refuses anything that looks like a secret (a name ending in `_KEY`, `_TOKEN`, `_SECRET` or `_PASSWORD`, or containing `PRIVATE`, `SECRET` or `PASSWORD`). Secrets go in the root's `.env` folder.
+
+## Server settings
+
+A server reads four files from `.env/server/`, which Compose finds through `MISTY_ENV_DIR`. Each has its own page: [misty.env](/docs/self-hosting/misty-env), [cloudflare.env](/docs/self-hosting/cloudflare-env) and [google.env](/docs/self-hosting/google-env), with the optional `mailjet.env` described on the misty.env page. The server's own keys come from one root secret that setup generates into the stack's `secrets` volume, not from any file. See [Advanced options](/docs/self-hosting/advanced).
+
+## Client settings
+
+The app reads most of what it needs from its own settings, kept in its database in the root. Two kinds of client value live in files instead:
+
+- **MCP server keys.** When you add an MCP server that needs a key, Misty writes it to `.env/client/mcp/<server>.env` and hands it only to that server.
+- **Build-time values.** Some values are compiled into the app and can't change after a build. The ones a build of your own may need are below.
+
+### Cloud storage sign-ins
+
+Files signs in to Google Drive, OneDrive and Dropbox with Misty's own public clients, whose ids are compiled into the app. A build without a provider's values doesn't offer that sign-in, so you can leave them out.
+
+| Value | What it is |
+| --- | --- |
+| `MISTY_GDRIVE_CLIENT_ID`, `MISTY_GDRIVE_CLIENT_SECRET` | A Google OAuth client of the Desktop app type. Google calls its secret a secret, but a desktop client's isn't kept private. |
+| `MISTY_ONEDRIVE_CLIENT_ID` | An Azure app registration as a public client, with `http://localhost` as its redirect. |
+| `MISTY_DROPBOX_CLIENT_ID` | A Dropbox app whose redirect is exactly `http://127.0.0.1:53682/callback`. |
+
+Keep them in `.env/client/storage.env`, under the root `~/.misty/misty.conf` names, never in a repository or in `.env/server/`. Every build reads that file, `npm run tauri dev` and `misty release` alike, and picks up a change to it on the next build. A value set in the shell you build from wins over the file's.
+
+```bash
+MISTY_GDRIVE_CLIENT_ID=…
+MISTY_GDRIVE_CLIENT_SECRET=…
+MISTY_ONEDRIVE_CLIENT_ID=…
+MISTY_DROPBOX_CLIENT_ID=…
+```
+
+<Callout kind="warning" title="Google Drive needs Google's review">
+Misty asks for Drive's full `drive` scope, which Google restricts. A build for anyone beyond your own test users needs Google's app verification and its security assessment first.
+</Callout>
+
+### Pointing a build at a server
+
+The app has no server until you choose one in it. To start a development build against a server's API instead, set `MISTY_PUBLIC_API_URL` in the shell you build from. See [Build Misty](/docs/contributing/build-misty).

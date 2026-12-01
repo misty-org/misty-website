@@ -22,6 +22,13 @@ export default defineConfig({
     include: ["src/**/*.test.{ts,tsx}"],
     clearMocks: true,
     restoreMocks: true,
+    coverage: {
+      provider: "v8",
+      reporter: ["text-summary", "html", "json-summary"],
+      reportsDirectory: "coverage",
+      include: ["src/**/*.{ts,tsx}"],
+      exclude: ["**/*.test.{ts,tsx}", "**/*.test_*.{ts,tsx}", "**/tests/**", "**/test/**"],
+    },
     server: {
       deps: {
         inline: [/misty-ui\/node_modules\//],

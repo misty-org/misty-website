@@ -21,7 +21,7 @@ const STEPS: AuthStep[] = [
     text: "Choose your engine, such as Claude Code or Codex. It runs on your own plan with that AI, and Misty never charges for AI.",
     action: (
       <Button asChild>
-        <SiteLink to="/docs/choose-agent">Choose your engine</SiteLink>
+        <SiteLink to="/docs/get-started/first-agent">Choose your engine</SiteLink>
       </Button>
     ),
   },
@@ -36,7 +36,7 @@ export default function CloudWelcome() {
             aria-label="Subscription help"
             className="flex flex-wrap justify-center gap-x-6 gap-y-2"
           >
-            <SiteLink to="/docs/quickstart" className={footerLinkClass}>
+            <SiteLink to="/docs/get-started/install" className={footerLinkClass}>
               Setup guide
             </SiteLink>
             <SiteLink to={SUBSCRIPTION_SETTINGS_PATH} className={footerLinkClass}>

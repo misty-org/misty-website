@@ -72,3 +72,6 @@ artifacts/
 
 # TypeScript build cache
 *.tsbuildinfo
+
+coverage/
+.sources

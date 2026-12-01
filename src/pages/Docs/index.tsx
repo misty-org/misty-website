@@ -2,14 +2,14 @@ import { lazy, Suspense } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { PaneLoading } from "@misty/ui";
 
-const DocsSite = lazy(() => import("@misty/docs").then((module) => ({ default: module.DocsSite })));
+const DocsSite = lazy(() => import("@/docs/DocsSite").then((module) => ({ default: module.DocsSite })));
 const DocsNavControls = lazy(() =>
-  import("@misty/docs").then((module) => ({ default: module.DocsNavControls })),
+  import("@/docs/DocsSite").then((module) => ({ default: module.DocsNavControls })),
 );
 
 const componentStyles = () => import("./components.css");
 
-const docsRoute = (pathname: string) => pathname.replace(/^\/+|\/+$/g, "");
+const docsRoute = (pathname: string) => pathname.replace(/^\/docs(?=\/|$)/, "").replace(/^\/+|\/+$/g, "");
 
 export default function Docs() {
   const navigate = useNavigate();
@@ -19,7 +19,7 @@ export default function Docs() {
       <Suspense fallback={<PaneLoading label="Loading the docs" what="the docs" />}>
         <DocsSite
           route={docsRoute(pathname)}
-          onNavigate={(route) => navigate(`/${route}`)}
+          onNavigate={(route) => navigate(route ? `/docs/${route}` : "/docs")}
           top="calc(var(--site-nav-height) - 1rem + 2px)"
           bar={false}
           gutter="var(--site-gutter)"
@@ -36,7 +36,7 @@ export function DocsNavbarControls() {
   const { pathname } = useLocation();
   return (
     <Suspense fallback={null}>
-      <DocsNavControls route={docsRoute(pathname)} onNavigate={(route) => navigate(`/${route}`)} />
+      <DocsNavControls route={docsRoute(pathname)} onNavigate={(route) => navigate(route ? `/docs/${route}` : "/docs")} />
     </Suspense>
   );
 }
