@@ -1,39 +1,47 @@
 import { expect, test } from "@playwright/test";
 
+test.beforeEach(async ({ page }) => {
+  await page.route("https://api.github.com/**", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: "[]" }),
+  );
+});
+
 test("the homepage ends with a call to download", async ({ page }, info) => {
-  await page.goto("/download");
+  await page.goto("/");
   const section = page.locator("#download");
+  await section.scrollIntoViewIfNeeded();
   await expect(section.getByRole("heading", { level: 2, name: "Ready to build together with AI?" })).toBeInViewport();
   const button = info.project.name === "mobile-chromium"
     ? section.getByRole("link", { name: "Download Misty" })
-    : section.getByRole("link", { name: /^Download Misty( for (macOS|Windows))?$/ });
+    : section.getByRole("link", { name: /^Download (Misty|for macOS|for Windows)$/ });
   await expect(button).toBeVisible();
   await expect(section.getByRole("link")).toHaveCount(1);
 });
 
-test("/download opens the homepage at its section and /self-hosting goes to the docs", async ({ page }) => {
+test("/download is its own page for macOS and Windows, and /self-hosting goes to the docs", async ({ page }) => {
   await page.goto("/self-hosting");
-  await expect(page).toHaveURL(/\/self-hosting\/set-up-a-server$/);
-  await expect(page).toHaveTitle(/^Docs/);
+  await expect(page).toHaveURL(/\/docs\/self-hosting(\/|$)/);
   await expect(page.locator(".mist-hero")).toHaveCount(0);
 
   await page.goto("/download");
   await expect(page).toHaveTitle(/^Download Misty/);
-  await expect(page.locator("#download h2")).toBeInViewport();
+  await expect(page.getByRole("heading", { level: 1, name: "Download" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 3, name: "macOS" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 3, name: "Windows" })).toBeVisible();
+  await expect(page.getByText("Linux")).toHaveCount(0);
 });
 
-test("navbar links scroll the homepage to its sections without reloading it", async ({ page }, info) => {
+test("the navbar opens the download page and the logo goes back to the top of home", async ({ page }, info) => {
   test.skip(info.project.name === "mobile-chromium", "Desktop navigation");
   await page.goto("/");
-  await page.locator(".mist-hero").evaluate(el => ((window as unknown as { hero: Element }).hero = el));
   const nav = page.getByRole("navigation", { name: "Primary navigation" });
 
   await nav.getByRole("link", { name: "Download" }).click();
   await expect(page).toHaveURL(/\/download$/);
-  await expect(page.locator("#download h2")).toBeInViewport();
+  await expect(page.getByRole("heading", { level: 1, name: "Download" })).toBeVisible();
 
   await nav.getByRole("link", { name: "Misty home" }).click();
   await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator(".mist-hero")).toBeVisible();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
-  expect(await page.locator(".mist-hero").evaluate(el => (window as unknown as { hero: Element }).hero === el)).toBe(true);
 });

@@ -27,16 +27,21 @@ test("the navbar theme toggle persists across navigation and reload", async ({ p
 
   await expect(page.locator("html")).toHaveClass(/(^|\s)light(\s|$)/);
   await expect(page.getByRole("button", { name: "Switch to dark theme" })).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await expect.poll(() => page.evaluate(() => localStorage.getItem("misty-ui-theme"))).toBe("light");
-  await expect(page.locator(".mist-home")).toHaveCSS("background-color", "rgb(243, 243, 241)");
-  await expect(page.locator(".mist-cloud")).toHaveCSS("filter", "invert(1)");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(251, 251, 252)");
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#fbfbfc");
 
   await page.getByRole("link", { name: "Misty home" }).click();
   await page.reload();
 
   await expect(page.locator("html")).toHaveClass(/(^|\s)light(\s|$)/);
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href", "/misty-white.png");
-  await expect(page.getByRole("button", { name: "Switch to dark theme" })).toBeVisible();
+  await page.getByRole("button", { name: "Switch to dark theme" }).click();
+  await expect(page.locator("html")).toHaveClass("dark");
+  await expect(page.locator("html")).not.toHaveAttribute("data-theme", "light");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(15, 15, 17)");
 });
 
 test("the desktop theme toggle sits after the social links and a divider", async ({
@@ -58,7 +63,7 @@ test("the desktop theme toggle sits after the social links and a divider", async
   expect(divider!.height).toBeLessThan(26);
 });
 
-test("the primary links include Download, Pricing and GitHub, with Docs under Resources", async ({
+test("the primary links are Download and Pricing, with GitHub beside them and Docs under Resources", async ({
   page,
 }, testInfo) => {
   const mobile = testInfo.project.name === "mobile-chromium";
@@ -77,7 +82,7 @@ test("the primary links include Download, Pricing and GitHub, with Docs under Re
     .filter({ hasText: /^(Download|Pricing|GitHub)$/ })
     .allTextContents();
 
-  expect(labels).toEqual(["Download", "Pricing", "GitHub"]);
+  expect(labels).toEqual(mobile ? ["Download", "Pricing", "GitHub"] : ["Download", "Pricing"]);
   if (mobile) {
     await expect(linkContainer.getByRole("link", { name: "Docs", exact: true })).toBeVisible();
   } else {
@@ -85,7 +90,7 @@ test("the primary links include Download, Pricing and GitHub, with Docs under Re
     await expect(page.getByRole("menuitem").first()).toHaveText("Docs");
   }
   await expect(
-    linkContainer.getByRole("link", { name: "GitHub", exact: true }),
+    linkContainer.getByRole("link", { name: mobile ? "GitHub" : "Misty on GitHub", exact: true }),
   ).toHaveAttribute("href", "https://github.com/misty-org/misty");
   await expect(
     linkContainer.getByRole("link", { name: "Features", exact: true }),
@@ -122,7 +127,7 @@ test("the mobile menu opens, navigates, and closes", async ({ page }, testInfo) 
 
   await page.locator("#mobile-navigation").getByRole("link", { name: "Docs" }).click();
 
-  await expect(page).toHaveURL(/\/\/docs\.[^/]+\/?$/);
+  await expect(page).toHaveURL(/\/docs\/?$/);
   await expect(page.locator("#mobile-navigation")).toBeHidden();
   await expect(page.getByRole("button", { name: "Open navigation menu" })).toBeVisible();
 });

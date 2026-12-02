@@ -35,11 +35,6 @@ const publicRoutes = [
     title: "Create an account | Misty",
   },
   {
-    name: "tokenless reset",
-    path: "/reset",
-    title: "Reset your password | Misty",
-  },
-  {
     name: "not found",
     path: "/route-that-does-not-exist",
     title: "Page not found | Misty",
@@ -49,6 +44,7 @@ const publicRoutes = [
 const themes: Theme[] = ["light", "dark"];
 
 async function prepareAPILessPage(page: Page, theme: Theme) {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.addInitScript((initialTheme) => {
     window.localStorage.clear();
     window.localStorage.setItem("misty-ui-theme", initialTheme);

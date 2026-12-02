@@ -2,6 +2,9 @@ import { expect, test } from "@playwright/test";
 
 test.beforeEach(async ({ page }, info) => {
   test.skip(info.project.name !== "mobile-chromium", "Phone interactions");
+  await page.route("https://api.github.com/**", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: "[]" }),
+  );
   await page.goto("/");
 });
 
@@ -18,7 +21,7 @@ test("the full homepage fits phone widths", async ({ page }) => {
 
 test("phone visitors have a download CTA and the feature tiles", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(page.locator(".mist-hero").getByRole("link", { name: "Download Misty" })).toHaveAttribute("href", "https://github.com/misty-org/misty/releases");
+  await expect(page.locator(".mist-hero").getByRole("link", { name: "Download Misty" })).toHaveAttribute("href", "/download");
   await page.locator(".mist-tile").last().scrollIntoViewIfNeeded();
   await expect(page.locator(".mist-tile")).toHaveCount(4);
 });

@@ -38,6 +38,8 @@ export default defineConfig({
       use: {
         browserName: "chromium",
         viewport: { width: 390, height: 844 },
+        userAgent:
+          "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Mobile Safari/537.36",
         hasTouch: true,
         isMobile: true,
       },
@@ -45,8 +47,9 @@ export default defineConfig({
   ],
   webServer: {
     command: "npm run dev -- --host 127.0.0.1 --port 5184 --strictPort",
+    env: { MISTY_PUBLIC_API_URL: "/api" },
     url: "http://127.0.0.1:5184",
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: false,
     timeout: 120_000,
   },
 });

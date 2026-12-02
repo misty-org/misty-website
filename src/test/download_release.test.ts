@@ -72,7 +72,7 @@ const github = {
 };
 
 describe("toRelease", () => {
-  it("keeps the installers and names their platform, architecture, package and size", () => {
+  it("keeps the macOS and Windows installers and names their platform, architecture, package and size", () => {
     const release = toRelease({
       ...github,
       assets: [
@@ -103,9 +103,6 @@ describe("toRelease", () => {
       ["macOS", "Universal", "PKG", "120 MB"],
       ["Windows", "x64", "EXE", "800 KB"],
       ["Windows", "ARM64", "MSI", "120 MB"],
-      ["Linux", "x64", "AppImage", "120 MB"],
-      ["Linux", "x64", "DEB", "1 KB"],
-      ["Linux", "", "RPM", "120 MB"],
       ["macOS", "", "ZIP", "120 MB"],
     ]);
     expect(release.builds[0].href).toMatch(/Misty_0\.9\.0_aarch64\.dmg$/);

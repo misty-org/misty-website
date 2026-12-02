@@ -29,9 +29,10 @@ The `manifest` is what Misty writes around the release:
 - `entry`, the page that opens. It may hold `{version}`, for a release whose page is named after its version.
 - `logo`, a path inside the bundle.
 - `opens`, the kinds of file it opens.
-- `permissions`: any of `files`, `chat.post`, `rooms` and `members`.
+- `permissions`: any of `files`, `chat.post`, `rooms`, `members`, `agents` and `local`.
 - `platforms`: `macos`, `windows` or `linux`. None means all.
 - `network`, the hosts the app may reach. A host that spends money is written `{ "host": "api.example.com", "paid": true }`.
+- `local_server`, for an app that is a front end to a server the person runs themselves on this computer, such as Moku's Tsunagu: `{ "name": "Tsunagu", "port": 6007 }`, with `local` in `permissions`. Once the person allows it, the app may reach that one port on `127.0.0.1` and `localhost`, over HTTP and WebSocket. The port is 1024 or above. Misty never installs, starts or stops the server, and a private address on any other computer is never reachable.
 - `own_origin`, `inline_scripts` and `shim`.
 - `eval_scripts`, only for an app whose own code builds functions from strings, such as a bundled parser.
 - `brief`, the app's brief for agents, at most 2000 characters: what the app is for, where its main controls are, the files it opens and saves, and how to do the few things people ask most with its tools. Misty hands it to agents with the app's tools.

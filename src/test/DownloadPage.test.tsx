@@ -92,7 +92,7 @@ describe("the download page", () => {
     await renderDownload();
     expect(await screen.findByRole("link", { name: "View on GitHub" })).toHaveAttribute("href", preview.html_url);
     expect(screen.getByRole("link", { name: "Download Misty 1.0.0-beta.1 for macOS, Universal (ZIP)" })).toBeInTheDocument();
-    expect(screen.getAllByText("Coming soon")).toHaveLength(2);
+    expect(screen.getAllByText("Coming soon")).toHaveLength(1);
   });
 
   it("says when a release has nothing for a supported platform", async () => {
@@ -105,7 +105,7 @@ describe("the download page", () => {
     answer([draft]);
     await renderDownload();
     expect(await screen.findByRole("button", { name: "No releases yet" })).toBeInTheDocument();
-    expect(screen.getAllByText("Coming soon")).toHaveLength(3);
+    expect(screen.getAllByText("Coming soon")).toHaveLength(2);
   });
 
   it("points to GitHub when the releases can't be read", async () => {

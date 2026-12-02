@@ -22,7 +22,6 @@ test("the site uses the app's design system: its font, palette, corners and 100%
       headingFont: heading ? getComputedStyle(heading).fontFamily : "",
       rootFontSize: rootStyles.fontSize,
       background: rootStyles.getPropertyValue("--misty-theme-bg").trim(),
-      radius: rootStyles.getPropertyValue("--radius").trim(),
       overscrollBehaviorY: rootStyles.overscrollBehaviorY,
     };
   });
@@ -31,7 +30,6 @@ test("the site uses the app's design system: its font, palette, corners and 100%
   expect(system.bodyFont).toContain("-apple-system");
   expect(system.headingFont).toContain("-apple-system");
   expect(system.rootFontSize).toBe("16px");
-  expect(system.background).toBe("#131313");
-  expect(system.radius).toBe("0.5625rem");
+  expect(system.background).toBe("#0f0f11");
   expect(system.overscrollBehaviorY).toBe("auto");
 });

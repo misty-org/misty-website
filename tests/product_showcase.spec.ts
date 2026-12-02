@@ -15,8 +15,10 @@ test("the homepage tells its story, then answers questions", async ({ page }) =>
   await expect(page.locator(".mist-tile")).toHaveCount(4);
   await expect(page.locator(".mist-feature-label")).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Ready to build together with AI?" })).toBeVisible();
-  await expect(page.locator("#features + #faq + #download")).toHaveCount(1);
-  await expect(page.locator(".mist-faq-item summary")).toHaveCount(7);
+  const order = await page.locator(".mist-home [id]").evaluateAll((nodes) => nodes.map((node) => node.id));
+  expect(order.indexOf("features")).toBeLessThan(order.indexOf("faq"));
+  await expect(page.locator("#faq + #download")).toHaveCount(1);
+  await expect(page.locator(".mist-faq-item summary")).toHaveCount(8);
 });
 
 test("the homepage stays dark and accessible for either system appearance", async ({ page }) => {

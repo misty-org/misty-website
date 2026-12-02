@@ -15,14 +15,13 @@ import {
 } from "@misty/ui";
 
 import { PublicPage } from "@/components/marketing";
-import { AppleMark, GithubMark, LinuxMark, WindowsMark, type MarkIcon } from "@/components/brand/SocialMarks";
+import { AppleMark, GithubMark, WindowsMark, type MarkIcon } from "@/components/brand/SocialMarks";
 import { RELEASES_URL } from "@/lib/site";
 import { useReleases, type PlatformName, type Release } from "./releases";
 
 const PLATFORMS: { name: PlatformName; icon: MarkIcon; supported: boolean }[] = [
   { name: "macOS", icon: AppleMark, supported: true },
   { name: "Windows", icon: WindowsMark, supported: false },
-  { name: "Linux", icon: LinuxMark, supported: false },
 ];
 
 const releaseDate = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric" });
@@ -105,8 +104,7 @@ export default function Download() {
       {releases.status === "loading" ? (
         <div aria-hidden="true" className="grid gap-4 pt-5">
           <Skeleton className="h-7 w-40" />
-          <div className="grid gap-4 md:grid-cols-3">
-            <Skeleton className="h-40 rounded-xl" />
+          <div className="grid gap-4 md:grid-cols-2">
             <Skeleton className="h-40 rounded-xl" />
             <Skeleton className="h-40 rounded-xl" />
           </div>
@@ -114,7 +112,7 @@ export default function Download() {
       ) : releases.status === "none" ? (
         <DisclosureList>
           <Disclosure title="No releases yet" defaultOpen>
-            <div className="grid gap-4 md:grid-cols-3">
+            <div className="grid gap-4 md:grid-cols-2">
               {PLATFORMS.map((platform) => (
                 <PlatformCard key={platform.name} platform={platform} />
               ))}
@@ -151,7 +149,7 @@ export default function Download() {
                 </span>
               }
             >
-              <div className="grid gap-4 md:grid-cols-3">
+              <div className="grid gap-4 md:grid-cols-2">
                 {PLATFORMS.map((platform) => (
                   <PlatformCard key={platform.name} platform={platform} release={release} />
                 ))}

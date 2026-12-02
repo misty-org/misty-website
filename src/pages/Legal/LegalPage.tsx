@@ -160,7 +160,7 @@ export function LegalTable({
   rows: ReactNode[][];
 }) {
   return (
-    <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+    <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0" role="region" aria-label={columns.join(", ")} tabIndex={0}>
       <table className="w-full min-w-[32rem] border-collapse text-left text-control leading-6">
         <thead>
           <tr className="border-b border-border">

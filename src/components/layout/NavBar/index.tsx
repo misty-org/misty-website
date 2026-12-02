@@ -6,6 +6,7 @@ import { Menu, X } from "lucide-react";
 import { useAuth } from "@/AuthContext";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import NavbarSocials from "./NavbarSocials";
+import ThemeToggle from "./ThemeToggle";
 import { Collapsible, CollapsibleTrigger, DocsCrumb, IconButton } from "@misty/ui";
 import { toInitials } from "@/lib/format";
 import { useUserStore } from "@/store/user_store";
@@ -82,6 +83,10 @@ export default function Navbar({
                   </div>
                   <span aria-hidden="true" className="ml-1 hidden h-5 w-px bg-border md:block" />
                   <NavbarSocials />
+                  <div className="hidden items-center gap-2.5 md:flex">
+                    <span aria-hidden="true" className="h-5 w-px bg-border" />
+                    <ThemeToggle />
+                  </div>
                 </div>
 
                 <DesktopNav
@@ -96,6 +101,7 @@ export default function Navbar({
                 />
 
                 <div className="flex items-center gap-1 md:hidden">
+                  <ThemeToggle />
                   <CollapsibleTrigger asChild>
                     <IconButton
                       label={

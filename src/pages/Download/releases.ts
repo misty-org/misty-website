@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 import { REPO_URL } from "@/lib/site";
 
-export type PlatformName = "macOS" | "Windows" | "Linux";
+export type PlatformName = "macOS" | "Windows";
 
 export type ReleaseBuild = {
   platform: PlatformName;
@@ -35,13 +35,12 @@ type GithubRelease = {
 
 const RELEASES_API = `${REPO_URL.replace("https://github.com/", "https://api.github.com/repos/")}/releases?per_page=30`;
 
-const INSTALLER = /\.(dmg|pkg|exe|msi|zip|appimage|deb|rpm)$/i;
+const INSTALLER = /\.(dmg|pkg|exe|msi|zip)$/i;
 const UPDATER_ONLY = /\.(app\.tar\.gz|nsis\.zip|msi\.zip)$/i;
 
 function platformOf(name: string): PlatformName | undefined {
   if (/\.(dmg|pkg)$/i.test(name) || /mac|darwin|osx|apple/i.test(name)) return "macOS";
   if (/\.(exe|msi)$/i.test(name) || /win/i.test(name)) return "Windows";
-  if (/\.(appimage|deb|rpm)$/i.test(name) || /linux/i.test(name)) return "Linux";
   return undefined;
 }
 
@@ -53,8 +52,7 @@ function architectureOf(name: string, platform: PlatformName): string {
 }
 
 function packageTypeOf(name: string): string {
-  const extension = name.split(".").pop()!;
-  return extension.toLowerCase() === "appimage" ? "AppImage" : extension.toUpperCase();
+  return name.split(".").pop()!.toUpperCase();
 }
 
 function formatSize(bytes: number): string {

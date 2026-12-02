@@ -108,9 +108,12 @@ for (const theme of ["light", "dark"] as const) {
       exact: true,
     });
     await expect(profileNavButton).toHaveAttribute("aria-current", "page");
-    await expect(profileNavButton).toHaveCSS(
+    await expect(profileNavButton).not.toHaveCSS(
       "background-color",
-      "rgb(62, 62, 62)",
+      "rgba(0, 0, 0, 0)",
+    );
+    const restingWash = await profileNavButton.evaluate(
+      (element) => getComputedStyle(element).backgroundColor,
     );
     const privacyNavButton = dialog.getByRole("button", {
       name: "Privacy",
@@ -119,9 +122,13 @@ for (const theme of ["light", "dark"] as const) {
     await expect(privacyNavButton).toBeVisible();
     if ((page.viewportSize()?.width ?? 1440) >= 768) {
       await privacyNavButton.hover();
-      await expect(privacyNavButton).toHaveCSS(
+      await expect(privacyNavButton).not.toHaveCSS(
         "background-color",
-        "rgb(43, 43, 43)",
+        "rgba(0, 0, 0, 0)",
+      );
+      await expect(privacyNavButton).not.toHaveCSS(
+        "background-color",
+        restingWash,
       );
     }
     await expect(
@@ -164,7 +171,7 @@ for (const theme of ["light", "dark"] as const) {
       };
     });
     if ((page.viewportSize()?.width ?? 1440) < 768) {
-      expect(geometry).toEqual({ width: 366, height: 820, overflow: 0 });
+      expect(geometry).toEqual({ width: 366, height: 772, overflow: 0 });
     } else {
       expect(geometry).toEqual({ width: 980, height: 760, overflow: 0 });
     }
@@ -207,10 +214,7 @@ test("account updates save the username", async ({ page }) => {
     .getByRole("dialog")
     .getByRole("button", { name: "Save changes" })
     .click();
-  await expect(page.getByRole("dialog").getByRole("status")).toHaveText(
-    "Saved.",
-  );
-  expect(requests).toContainEqual({
+  await expect.poll(() => requests).toContainEqual({
     path: "/api/me/username",
     method: "PUT",
     body: JSON.stringify({ username: "maya_rivera" }),

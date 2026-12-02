@@ -9,7 +9,7 @@
       name="description"
       content="Chat, files and apps, all shared between you, your friends and your agents."
     />
-    <meta name="theme-color" content="#131313" />
+    <meta name="theme-color" content="#0f0f11" />
     <link rel="canonical" href="https://mistysys.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Misty" />
@@ -39,6 +39,18 @@
       content="Chat, files and apps, all shared between you, your friends and your agents."
     />
     <meta name="twitter:image" content="https://mistysys.com/og.png" />
+    <script>
+      (() => {
+        try {
+          if (localStorage.getItem("misty-ui-theme") !== "light") return;
+          const root = document.documentElement;
+          root.classList.replace("dark", "light");
+          root.style.colorScheme = "light";
+          root.dataset.theme = "light";
+          document.querySelector('meta[name="theme-color"]').content = "#fbfbfc";
+        } catch {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

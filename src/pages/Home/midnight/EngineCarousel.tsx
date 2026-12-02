@@ -20,7 +20,7 @@ export function EngineCarousel() {
         <h2 id="engines-title" data-reveal>Works with your favorite engines</h2>
       </div>
       <div className="mist-container">
-        <div className="brand-marquee">
+        <div className="brand-marquee" role="region" aria-label="Engines Misty works with" tabIndex={0}>
           <div className="brand-marquee-track" style={{ ["--brand-marquee-duration" as string]: "48s" }}>
             {[0, 1].map(copy => (
               <ul key={copy} className="brand-marquee-list" aria-hidden={copy === 1 || undefined}>
