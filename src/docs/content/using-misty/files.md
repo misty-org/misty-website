@@ -70,7 +70,7 @@ Right-click a folder and choose **Export as archive**. Misty writes it as one `.
 
 ## Your other computers
 
-Your computers signed in to the same account reach each other directly, through your own Misty server's relay when they must. Nothing is shared until you turn it on.
+Your computers signed in to the same account reach each other directly when they are on the same network. Nothing is shared until you turn it on.
 
 - **Share a place**: right-click it and choose **Show on my other computers**.
 - **Let them change it**: also turn on **Let my other computers change this**. Otherwise they can only read it. Deletes from another computer go to this computer's Trash.

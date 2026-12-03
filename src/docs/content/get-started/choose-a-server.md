@@ -1,7 +1,7 @@
 ---
 title: Choose a server
 order: 4
-updated: 2026-12-01
+updated: 2026-12-02
 description: Pick Misty Cloud or your own server, sign in, and move between servers and accounts.
 ---
 
@@ -44,11 +44,11 @@ The address must be an `https://` domain. Misty doesn't connect to plain `http:/
 ### The first account on a new server
 
 A new server takes its first account without an invitation. After that, new accounts need an invitation from
-someone who uses the server, unless whoever runs it opened sign-up or listed the emails it accepts.
+someone who uses the server, unless whoever runs it opened sign-up.
 
 The server's owner is whoever signs in with Google using the email set as `MISTY_OWNER_EMAIL` in the server's
 settings. Signing up with a password at that address doesn't make you the owner. See
-[misty.env](/docs/self-hosting/misty-env).
+[Server settings](/docs/self-hosting/server-settings).
 
 ## Use a sign-in link
 
@@ -67,7 +67,6 @@ private, like a password.
 ## Troubleshooting
 
 - **"Misty couldn't reach a Misty server there."** Check the address, and that the server is up.
-- **"This server takes new accounts by invitation."** Ask someone who uses the server to invite you.
 - **"This email isn't on this server's list."** Ask whoever runs the server to add your email.
 
 See [Troubleshooting](/docs/reference/troubleshooting) for more.

@@ -1,7 +1,7 @@
 ---
 title: Updates and backups
 order: 7
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # Updates and backups
@@ -10,17 +10,32 @@ Keep your server up to date, check its backups, and restore one when you need to
 
 ## Update your server
 
-Pull the new version and start the stack again. Database migrations run on every start.
+Point the stack at a newer commit's images and start it again. Database migrations run on every start.
+
+1. Pick the commit: the newest on `main`, or a release tag such as `v1.2.3`. Each has published images, `ghcr.io/misty-org/misty-server-api:<commit>` and `ghcr.io/misty-org/misty-server-tools:<commit>`.
+2. Set `MISTY_API_IMAGE` and `MISTY_TOOLS_IMAGE` in `[server]` to them.
+3. Check out the same commit for its `compose.yml`, then pull and start:
 
 ```bash
 cd misty-server
-git pull
-MISTY_SERVER_VERSION=$(git rev-parse HEAD) docker compose up -d --build
+git fetch && git checkout <commit>
+misty_env
+docker compose pull
+docker compose up -d
 ```
 
-`MISTY_SERVER_VERSION` is optional: it makes `/health` report the commit you built. Add `--profile calls` or `--profile relay` if you use them. To run published images instead of building, see [Advanced options](/docs/self-hosting/advanced).
+`misty_env` loads your settings into the shell ([Set up a server](/docs/self-hosting/set-up-a-server)). Published images report their own commit in `/health`.
 
-Update the Misty app on each computer too. A much older app may not work with a newer server. To turn away apps older than a version, set `MISTY_MIN_APP_VERSION` ([misty.env](/docs/self-hosting/misty-env)).
+Update the Misty app on each computer too. A much older app may not work with a newer server. To turn away apps older than a version, raise `MISTY_MIN_APP_VERSION` ([Server settings](/docs/self-hosting/server-settings)).
+
+## Move an older server to the new settings
+
+An older server kept its settings in `misty.env` and turned calls and a relay on with Compose profiles. The new version reads what Misty decides from `misty.conf`'s `[server]` and each provider's values from its own file, always runs calls, has no relay, and stops with a message naming anything missing. Before you update:
+
+1. **Write the `[server]` section and the provider files.** Move `MISTY_URL`, and `MISTY_OWNER_EMAIL` if you set it, from `misty.env` into a `[server]` section of `~/.misty/misty.conf`, add the other values [Server settings](/docs/self-hosting/server-settings) lists there (the images), and write `database.env` (`DB_NAME=misty`, `DB_USER=misty_app`, `DB_MIGRATION_USER=misty`) and `livekit.env` (the three ports) in your settings folder. Keep `GOOGLE_CLIENT_ID` in `oauth.env`. If you used `MISTY_ALLOWED_EMAILS`, `MISTY_OPEN_SIGNUP` or `MISTY_SIGNUP_LIMITS`, they're gone: anyone who can reach the server can sign up, and accounts start with no limits.
+2. **Tidy the secrets folder.** Delete `misty.env`. Remove `CLOUDFLARE_ZONE_ID` and `CLOUDFLARE_ACCOUNT_ID` from `cloudflare.env`. If you send email, set `MISTY_EMAIL=on` and move `MAILJET_FROM_EMAIL`'s address into `MISTY_EMAIL_FROM` in `mailjet.env`, and delete `MAILJET_FROM_NAME`. If you don't, delete `mailjet.env` and set `MISTY_EMAIL=off`. Drop `MISTY_TUNNEL_EXTRA_INGRESS` from wherever you set it.
+3. **Open the ports.** Open TCP `7881` and UDP `3478` and `7882` for calls in your provider's firewall ([Calls](/docs/self-hosting/calls)), and close TCP `443` and UDP `7842` if you opened them for the relay.
+4. **Update.** Add the `misty_env` function to your profile, then pull and start the stack as above, without `--profile` or `--build`. You can delete the old `relay.MISTY_URL` DNS records and the relay's certificate volume.
 
 ## Backups
 
@@ -54,8 +69,8 @@ The restore replaces what's in the database. Practise it on a spare server, so y
 ## Stop or remove your server
 
 - `docker compose down` stops the server. Data and secrets are kept.
-- `docker compose down --volumes` deletes the database, the secrets and any files kept on the server's disk. This can't be undone.
-- The tunnel, DNS record and R2 buckets stay in your Cloudflare account until you delete them there. A server set up before live co-editing moved into the API may also have left a Worker named `misty-<host>-collab`, which you can delete.
+- `docker compose down --volumes` deletes the database and the secrets. This can't be undone.
+- The tunnel, DNS records and R2 buckets stay in your Cloudflare account until you delete them there. A server set up before live co-editing moved into the API may also have left a Worker named `misty-<host>-collab`, which you can delete.
 
 ## Change the server's code
 

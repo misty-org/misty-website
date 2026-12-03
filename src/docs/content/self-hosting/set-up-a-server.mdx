@@ -1,12 +1,12 @@
 ---
 title: Set up a server
 order: 2
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # Set up a server
 
-Install your own Misty server and connect the app to it. You write three settings files, start one Compose stack, and a setup container does the rest on each start.
+Install your own Misty server and connect the app to it. You write the server's settings and two secrets files, open a few ports, start one Compose stack, and a setup container does the rest on each start.
 
 ## Before you start
 
@@ -15,28 +15,37 @@ Install your own Misty server and connect the app to it. You write three setting
 
 ## The settings folder
 
-Every setting lives in plain `NAME=value` files in your server's settings folder, outside any repository, so none of it lands in Git. The folder is `.env/server/` inside the root that `~/.misty/misty.conf` names, one root per version you run.
+The server's settings live in two places outside any repository, so none of it lands in Git:
 
-<FileTree items={[{ name: "~/.misty", children: [{ name: "misty.conf", note: "names the root, such as ~/.misty/rel/1.0.0" }, { name: "rel/1.0.0/.env/server", children: [{ name: "misty.env", note: "the server's own settings" }, { name: "cloudflare.env", note: "the Cloudflare API token" }, { name: "google.env", note: "the Google sign-in client" }, { name: "mailjet.env", note: "optional, to send email" }] }] }]} />
+- The `[server]` section of `~/.misty/misty.conf` holds what Misty itself decides: the hostname, the owner, who may sign up, email, limits. None of it is secret.
+- `.env/server/` inside the root that `misty.conf` names holds one file per provider, as plain `NAME=value` files readable only by you, one root per version you run. Each holds everything about its provider, secret or not.
 
-Compose can't read `misty.conf`, so it takes the folder from `MISTY_ENV_DIR` and won't start without it. Every `docker compose` command in these pages needs it, so export it in your shell's profile.
+<FileTree items={[{ name: "~/.misty", children: [{ name: "misty.conf", note: "names the root, and holds [server]" }, { name: "rel/1.0.0/.env/server", children: [{ name: "cloudflare.env", note: "the Cloudflare API token" }, { name: "oauth.env", note: "the Google sign-in client" }, { name: "database.env", note: "the database's names" }, { name: "livekit.env", note: "the call ports" }, { name: "mailjet.env", note: "only while email is on" }] }] }]} />
 
-| File | What it's for |
+| Where | What it's for |
 | --- | --- |
-| [`misty.env`](/docs/self-hosting/misty-env) | The hostname, who may sign in, the owner, calls and the relay. |
+| [`misty.conf` `[server]`](/docs/self-hosting/server-settings) | The images to run, the hostname, the owner, who may sign up, email, limits and the oldest app accepted. Every value is required. |
 | [`cloudflare.env`](/docs/self-hosting/cloudflare-env) | Publishes the server over HTTPS and stores files and backups in R2. |
-| [`google.env`](/docs/self-hosting/google-env) | Lets people sign in with their Google account. |
+| [`oauth.env`](/docs/self-hosting/oauth-env) | Lets people sign in with their Google account. Required. |
+| [`database.env`](/docs/self-hosting/server-settings) | The database's name and roles. Required. |
+| [`livekit.env`](/docs/self-hosting/server-settings) | The ports calls use. Required. |
+| [`mailjet.env`](/docs/self-hosting/server-settings) | Lets the server send email. Only while `MISTY_EMAIL=on`. |
 
-<Callout>The repository has no example env files. Write each file yourself, from its page.</Callout>
+Compose reads neither place itself. It takes the settings folder from `MISTY_ENV_DIR` and the provider files' and `[server]` values from the environment, and won't start without them. Every `docker compose` command in these pages needs both, so load them with the `misty_env` function below. The `misty` command line loads them on its own.
+
+<Callout>The repository has no example settings files. Write each one yourself, from its page.</Callout>
 
 ## Install
 
 <Steps>
-<Step title="Get the code">
+<Step title="Get the Compose file">
+
+The stack runs published images and builds nothing. Clone the repository for its `compose.yml`, and check out the commit whose images you'll run, the newest on `main` or a release tag:
 
 ```bash
 git clone https://github.com/misty-org/misty-server.git
 cd misty-server
+git checkout <commit>
 ```
 
 </Step>
@@ -47,26 +56,55 @@ Make the folder, readable only by you, and name its root in `~/.misty/misty.conf
 ```bash
 root=~/.misty/rel/1.0.0
 mkdir -p -m 700 "$root/.env/server"
-[ -e ~/.misty/misty.conf ] || printf '[metadata]\nmisty.manifest = v1\nmisty.root = %s\n' "$root" > ~/.misty/misty.conf
-export MISTY_ENV_DIR="$root/.env/server"
+[ -e ~/.misty/misty.conf ] || printf '[metadata]\nMISTY_MANIFEST = v1\nMISTY_ROOT = %s\n' "$root" > ~/.misty/misty.conf
 ```
 
 </Step>
-<Step title="Write the three env files">
+<Step title="Write the settings">
 
-Write `misty.env`, `cloudflare.env` and `google.env` in `$MISTY_ENV_DIR`, following [misty.env](/docs/self-hosting/misty-env), [cloudflare.env](/docs/self-hosting/cloudflare-env) and [google.env](/docs/self-hosting/google-env). Setup stops and names any required value that's missing.
+Add the `[server]` section to `~/.misty/misty.conf`, following [Server settings](/docs/self-hosting/server-settings), with `MISTY_API_IMAGE` and `MISTY_TOOLS_IMAGE` naming that commit's images, `ghcr.io/misty-org/misty-server-api:<commit>` and `ghcr.io/misty-org/misty-server-tools:<commit>`. Then write `cloudflare.env`, `oauth.env`, `database.env` and `livekit.env` in `$root/.env/server`, following [cloudflare.env](/docs/self-hosting/cloudflare-env), [oauth.env](/docs/self-hosting/oauth-env) and [Server settings](/docs/self-hosting/server-settings), and `mailjet.env` too if email is on. Compose stops and names any required value that's missing.
+
+</Step>
+<Step title="Load them in your shell">
+
+Add this to your shell's profile, with your root, and run `misty_env` in each new shell before `docker compose`:
+
+```bash
+misty_env() {
+  export MISTY_ENV_DIR="$HOME/.misty/rel/1.0.0/.env/server"
+  set -a
+  eval "$(sed -n '/^\[server\]/,/^\[/p' ~/.misty/misty.conf | grep -E '^[A-Z_][A-Z0-9_]*=')"
+  for file in database livekit google mailjet; do
+    [ -f "$MISTY_ENV_DIR/$file.env" ] && . "$MISTY_ENV_DIR/$file.env"
+  done
+  set +a
+}
+```
+
+</Step>
+<Step title="Open the ports">
+
+Calls reach the server directly, not through Cloudflare. In your provider's firewall, open SSH and these ports to the internet:
+
+| Port | For |
+| --- | --- |
+| TCP `7881`, UDP `3478` and `7882` | Calls (LiveKit), or the ports you set in `livekit.env` |
+
+Use your provider's firewall, not `ufw`: ports Docker publishes bypass `ufw`'s rules. See [Calls](/docs/self-hosting/calls).
 
 </Step>
 <Step title="Start the stack">
 
-The first start builds the images and takes a few minutes.
+The first start downloads the images and takes a few minutes.
 
 ```bash
-docker compose up -d --build
+misty_env
+docker compose pull
+docker compose up -d
 docker compose logs setup
 ```
 
-Setup logs `ready: https://` and your hostname once Cloudflare is set up. When the tunnel connects, `https://MISTY_HOSTNAME/health` answers.
+Setup logs `ready: https://` and your hostname once Cloudflare is set up. When the tunnel connects, `https://MISTY_URL/health` answers.
 
 </Step>
 <Step title="Keep a copy of the secrets">
@@ -84,7 +122,7 @@ Open the Misty app, choose **Custom Server** and enter your server's address, su
 ## What setup does on each start
 
 - On the first start it makes one root secret in the stack's `secrets` volume and derives every key from it.
-- It finds your Cloudflare zone and account from `MISTY_HOSTNAME`, then creates the tunnel, the DNS record, two R2 buckets and their access keys.
+- It finds your Cloudflare zone and account from `MISTY_URL`, then creates the tunnel, the DNS records, two R2 buckets and their access keys.
 - Later starts find the same resources by name and never replace the root secret.
 - If Cloudflare can't be reached on a start whose settings already worked, it logs a warning and the stack starts on what it made before.
 
@@ -92,6 +130,6 @@ Your data is removed only if you run `docker compose down --volumes` and delete 
 
 ## Next
 
-- Let the server send email, and decide who may sign in: [misty.env](/docs/self-hosting/misty-env).
-- Turn on voice and video calls: [Calls and relay](/docs/self-hosting/calls-and-relay).
+- Let the server send email, and decide who may sign up: [Server settings](/docs/self-hosting/server-settings).
+- Learn how calls reach the server: [Calls](/docs/self-hosting/calls).
 - Learn how backups work: [Updates and backups](/docs/self-hosting/updates-and-backups).

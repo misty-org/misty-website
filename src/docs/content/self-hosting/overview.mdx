@@ -1,7 +1,7 @@
 ---
 title: Overview
 order: 1
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # Overview
@@ -10,7 +10,7 @@ Run your own Misty server to keep your Spaces, chats and files on infrastructure
 
 ## What a server does
 
-A Misty server holds what people share: accounts, Spaces and their chat, Projects and tasks, artifacts and their versions, friends and direct messages, and the rooms where people and agents edit an app's documents together. It also carries calls and, if you turn it on, a relay between a person's own computers.
+A Misty server holds what people share: accounts, Spaces and their chat, Projects and tasks, artifacts and their versions, friends and direct messages, and the rooms where people and agents edit an app's documents together. It also carries calls.
 
 No AI runs on the server. Agents, engines, tools and every model call run on each person's computer, so the server holds no model, search or speech keys. In production it refuses to start if one is set.
 
@@ -18,7 +18,8 @@ No AI runs on the server. Agents, engines, tools and every model call run on eac
 
 - An always-on Linux or macOS computer, such as a VPS, with Docker Engine and Compose v2. Two CPU cores and 2 GB of memory are enough for a small team.
 - Git, to get the code.
-- A domain on Cloudflare. The server is published through a Cloudflare Tunnel, so the app reaches it at a public `https://` address with no open ports.
+- A domain on Cloudflare. The API is published through a Cloudflare Tunnel, so the app reaches it at a public `https://` address.
+- A firewall at your provider that you can open a few ports in, for calls, which reach the server directly.
 - A Google Cloud account, for signing in with Google.
 - A Mailjet account, only if you want the server to send email.
 
@@ -26,19 +27,18 @@ The Misty app connects only to a public domain. A private address, such as a hom
 
 ## The pieces of the stack
 
-The server is one Docker Compose stack from the [misty-server](https://github.com/misty-org/misty-server) repository. You write three settings files and Compose runs the rest.
+The server is one Docker Compose stack from the [misty-server](https://github.com/misty-org/misty-server) repository. You write the server's settings in `misty.conf` and two secrets files, and Compose runs the rest.
 
 | Service | Runs | What it does |
 | --- | --- | --- |
 | `setup` | Once per start | Makes the root secret, checks it against your data, and sets up the tunnel, DNS and R2 on Cloudflare. |
 | `postgres` | Always | The database (PostgreSQL 16 with pgvector). |
 | `migrate` | Once per start | Applies database migrations. |
-| `api` | Always | The server itself, answering at `https://MISTY_HOSTNAME/v1`. |
+| `api` | Always | The server itself, answering at `https://MISTY_URL/v1`. |
 | `cloudflared` | Always | Connects the Cloudflare Tunnel that publishes the API. |
 | `backups` | Always | Encrypted database backups to R2 every night at 03:00 UTC. |
 | `alerts` | Always | Records an alert when the API fails its health check, fails 5% of requests, runs low on disk or misses a backup. The owner sees it in the app. Nothing is emailed. |
-| `livekit` | With calls on | Carries voice and video calls. |
-| `iroh-relay` | With the relay on | Connects a person's computers when they can't reach each other directly. |
+| `livekit` | Always | Carries voice and video calls. |
 
 Files people add to a Space (artifacts, attachments, pictures) are kept in an R2 bucket in your Cloudflare account, and backups in a second one.
 
@@ -46,10 +46,10 @@ Files people add to a Space (artifacts, attachments, pictures) are kept in an R2
 
 <Cards>
 <Card title="Set up a server" href="/docs/self-hosting/set-up-a-server" points={["Settings folder", "Install steps", "Connect the app"]}>Install the stack and create the first account.</Card>
-<Card title="Write misty.env" href="/docs/self-hosting/misty-env" points={["Hostname", "Who may sign in", "Email"]}>The server's own settings.</Card>
+<Card title="Write the server settings" href="/docs/self-hosting/server-settings" points={["Hostname and owner", "Who may sign up", "Email"]}>The server's own settings, in misty.conf.</Card>
 <Card title="Write cloudflare.env" href="/docs/self-hosting/cloudflare-env" points={["API token", "What setup creates"]}>Publish the server and store its files.</Card>
-<Card title="Write google.env" href="/docs/self-hosting/google-env" points={["OAuth client", "Redirect URI"]}>Let people sign in with Google.</Card>
-<Card title="Turn on calls and the relay" href="/docs/self-hosting/calls-and-relay" points={["LiveKit", "Ports", "Relay"]}>Voice and video, and a person's computers reaching each other.</Card>
+<Card title="Write oauth.env" href="/docs/self-hosting/oauth-env" points={["OAuth client", "Redirect URI"]}>Let people sign in with Google.</Card>
+<Card title="Open the ports for calls" href="/docs/self-hosting/calls" points={["LiveKit", "Firewall"]}>Voice and video.</Card>
 <Card title="Update and back up" href="/docs/self-hosting/updates-and-backups" points={["Updates", "Backups", "Restores"]}>Keep the server current and its data safe.</Card>
 <Card title="Change advanced options" href="/docs/self-hosting/advanced" points={["Secrets and rotation", "Accounts and the operator API", "Published images"]}>Settings most servers never need.</Card>
 <Card title="Tell client and server settings apart" href="/docs/contributing/environment" points={["The data folder", "misty.conf", "Client versus server"]}>Where the app's and the server's settings each live.</Card>

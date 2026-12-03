@@ -1,7 +1,7 @@
 ---
 title: Environment
 order: 1
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # Environment
@@ -15,7 +15,7 @@ Misty is two programs with separate settings.
 | | Client | Server |
 | --- | --- | --- |
 | What it is | The desktop app, on each person's computer | `misty-server`, one Docker Compose stack |
-| Its settings | `misty.conf`'s `[client]` section, `.env/client/`, and values compiled into a build | `.env/server/`, read by Compose through `MISTY_ENV_DIR` |
+| Its settings | One file per provider in `.env/client/`, compiled into a build | What Misty decides in `misty.conf`'s `[server]` section, and one file per provider in `.env/server/`, read by Compose through `MISTY_ENV_DIR` |
 | Its secrets | Engine sign-ins, provider keys, app and storage sign-ins, in the system keychain; MCP server keys in `.env/client/mcp/` | The root secret in the stack's `secrets` volume, and the env files' tokens |
 
 A client value never goes to the server, and a server value never goes in the app. Nothing on the server knows your model keys, and nothing in the app knows the server's Cloudflare or Google secrets.
@@ -29,7 +29,7 @@ Everything lives under `~/.misty`, and nothing outside it. `misty.conf` names wh
     {
       name: "~/.misty",
       children: [
-        { name: "misty.conf", note: "names the root, plus non-secret defaults" },
+        { name: "misty.conf", note: "names the root, the server's settings, plus non-secret defaults" },
         {
           name: "rel",
           children: [
@@ -40,8 +40,8 @@ Everything lives under `~/.misty`, and nothing outside it. `misty.conf` names wh
                 {
                   name: ".env",
                   children: [
-                    { name: "client", children: [{ name: "mcp", note: "one <server>.env per MCP server" }, { name: "storage.env", note: "cloud storage client ids, for builds" }] },
-                    { name: "server", children: [{ name: "misty.env" }, { name: "cloudflare.env" }, { name: "google.env" }, { name: "mailjet.env", note: "optional" }] },
+                    { name: "client", children: [{ name: "mcp", note: "one <server>.env per MCP server" }, { name: "release.env", note: "signing, for releases" }] },
+                    { name: "server", children: [{ name: "cloudflare.env" }, { name: "storage.env" }, { name: "oauth.env" }, { name: "database.env" }, { name: "livekit.env" }, { name: "misty.env" }, { name: "metrics.env" }, { name: "mailjet.env", note: "only while email is on" }] },
                   ],
                 },
               ],
@@ -58,7 +58,7 @@ Everything lives under `~/.misty`, and nothing outside it. `misty.conf` names wh
 - **A release build** uses `rel/<version>`, so each version keeps its own data.
 - **A development build** uses `dev/<kind>`: `dev/default` unless `MISTY_PROFILE` or `misty.conf` names another.
 - **`shared/`** holds what every root uses alike, such as installed engines, project clones and models, so they aren't downloaded twice.
-- **A server** you run on the same machine uses the root of the version you run, with its settings in `.env/server/`.
+- **A server** you run on the same machine uses the root of the version you run, with its secrets in `.env/server/` and its settings in `misty.conf`'s `[server]`.
 
 Folders under `.env` are readable only by you (`0700`), and each file in them only by you (`0600`). Nothing sits beside `misty.conf` but the roots and `shared/`: there is never a `~/.misty/.env`.
 
@@ -66,53 +66,66 @@ Folders under `.env` are readable only by you (`0700`), and each file in them on
 
 ```ini
 [metadata]
-misty.manifest = v1
-misty.root = ~/.misty/rel/1.0.0
+MISTY_MANIFEST = v1
+MISTY_ROOT = ~/.misty/rel/1.0.0
 
 [defaults]
 # section.key = value
 
-[client]
-# NAME = value
+[server]
+# NAME=value
+
+[cloud]
+# NAME=value
 ```
+
+`misty.conf` is read first, to find the data folder and what Misty itself decides. Everything about a provider (Google, Cloudflare, the database, LiveKit, Mailjet, a storage service) lives in that provider's own file in the root's `.env` folder, its secrets and its ordinary settings together. Each value is required wherever it applies. `misty doctor` reports a provider's value it finds in `misty.conf`, naming the file it belongs in, and a secret it finds here.
 
 | Section | What it holds |
 | --- | --- |
-| `[metadata]` | The file's version and `misty.root`, which must be a folder under `~/.misty/rel/` or `~/.misty/dev/`. |
+| `[metadata]` | The file's version and `MISTY_ROOT`, which must be a folder under `~/.misty/rel/` or `~/.misty/dev/`. |
 | `[defaults]` | Settings as `section.key = value`, used only where the app has none of its own yet. They never override a setting you changed. |
-| `[client]`, `[server]`, `[cli]` | Non-secret environment values for the app, the server tools and the command line, used only where the shell leaves a name unset. |
+| `[server]` | What Misty decides, every setting required ([Server settings](/docs/self-hosting/server-settings)): the hostname, owner, email and oldest app accepted, and in production the images. Compose reads them from the environment, so load them into the shell along with the provider files. |
 
-`misty.conf` refuses anything that looks like a secret (a name ending in `_KEY`, `_TOKEN`, `_SECRET` or `_PASSWORD`, or containing `PRIVATE`, `SECRET` or `PASSWORD`). Secrets go in the root's `.env` folder.
+`misty.conf` refuses anything that looks like a secret (a name ending in `_KEY`, `_TOKEN`, `_SECRET` or `_PASSWORD`, or containing `PRIVATE`, `SECRET` or `PASSWORD`). Secrets go in the root's `.env` folder, or for Misty Cloud in the root's `.env/cloud/` (`compose.env`, `stripe.env`) and its checkout's `.env/metrics.env`.
 
 ## Server settings
 
-A server reads four files from `.env/server/`, which Compose finds through `MISTY_ENV_DIR`. Each has its own page: [misty.env](/docs/self-hosting/misty-env), [cloudflare.env](/docs/self-hosting/cloudflare-env) and [google.env](/docs/self-hosting/google-env), with the optional `mailjet.env` described on the misty.env page. The server's own keys come from one root secret that setup generates into the stack's `secrets` volume, not from any file. See [Advanced options](/docs/self-hosting/advanced).
+A server reads what Misty decides from `misty.conf`'s `[server]` section ([Server settings](/docs/self-hosting/server-settings)) and everything about a provider from its file in `.env/server/`, which Compose finds through `MISTY_ENV_DIR`: [cloudflare.env](/docs/self-hosting/cloudflare-env), [oauth.env](/docs/self-hosting/oauth-env), `database.env` and `livekit.env`, and `mailjet.env` only while email is on, described on the Server settings page. The server's own keys come from one root secret that setup generates into the stack's `secrets` volume, not from any file. See [Advanced options](/docs/self-hosting/advanced).
+
+The development stack (`misty server up`, from misty-server's `compose.dev.yml`) reads the same `[server]` section, and these files from `.env/server/` in a `dev/` root:
+
+| File | Holds |
+| --- | --- |
+| `cloudflare.env` | `CLOUDFLARE_API_TOKEN`, and in development the tunnel's `CLOUDFLARE_TUNNEL_TOKEN` and `MISTY_DEV_API_ORIGIN` |
+| `storage.env` | The development bucket: `R2_ENDPOINT`, `R2_BUCKET`, `R2_ACCESS_KEY` and `R2_SECRET_KEY` |
+| `oauth.env` | `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` |
+| `mailjet.env` | Only while `MISTY_EMAIL=on`: the two Mailjet keys and `MISTY_EMAIL_FROM` |
+| `database.env` | `DB_NAME`, `DB_USER`, `DB_MIGRATION_USER`, the development database's `DB_PORT`, and its `DB_PASSWORD` and `DB_MIGRATION_PASSWORD` |
+| `livekit.env` | The three call ports and `LIVEKIT_API_SECRET` |
+| `misty.env` | Misty's own keys: `MISTY_AUTH_SIGNING_KEY`, `MISTY_OPERATOR_TOKEN` and `SPACE_LINK_ENCRYPTION_KEY` (it encrypts Space invite links) |
+| `metrics.env` | `MISTY_METRICS_TOKEN`, the bearer token for the server's `/metrics` page |
+
+`misty setup server` writes what is missing (development's defaults are database `misty_server`, roles `misty_app` and `misty`, ports `8081`, `5435`, `7881`, `7882` and `3478`), moves values it finds in older `.env` files, and makes the keys once; `misty server up` makes any key that's missing. A development database made before `database.env` existed keeps its old password, `misty`, and `misty doctor` says so. `misty doctor server` names anything missing or misplaced and anything left over, such as an old `runtime.env`, `database.env` or `compose.env`.
 
 ## Client settings
 
-The app reads most of what it needs from its own settings, kept in its database in the root. Two kinds of client value live in files instead:
+The app reads most of what it needs from its own settings, kept in its database in the root. Two kinds of client value live outside it:
 
 - **MCP server keys.** When you add an MCP server that needs a key, Misty writes it to `.env/client/mcp/<server>.env` and hands it only to that server.
-- **Build-time values.** Some values are compiled into the app and can't change after a build. The ones a build of your own may need are below.
+- **Build-time values.** Some values are compiled into the app and can't change after a build. A build of your own needs the ones below.
 
 ### Cloud storage sign-ins
 
-Files signs in to Google Drive, OneDrive and Dropbox with Misty's own public clients, whose ids are compiled into the app. A build without a provider's values doesn't offer that sign-in, so you can leave them out.
+Files signs in to Google Drive, OneDrive and Dropbox with clients you register yourself. Enter each client's ID in **Settings › Files › Providers**. They're kept on the device in the app's database, take effect the next time you sign in, and can be changed at any time. Nothing is compiled in, so a build needs none of them.
 
-| Value | What it is |
+| Setting | What it is |
 | --- | --- |
-| `MISTY_GDRIVE_CLIENT_ID`, `MISTY_GDRIVE_CLIENT_SECRET` | A Google OAuth client of the Desktop app type. Google calls its secret a secret, but a desktop client's isn't kept private. |
-| `MISTY_ONEDRIVE_CLIENT_ID` | An Azure app registration as a public client, with `http://localhost` as its redirect. |
-| `MISTY_DROPBOX_CLIENT_ID` | A Dropbox app whose redirect is exactly `http://127.0.0.1:53682/callback`. |
+| Google Drive client ID and secret | A Google OAuth client of the Desktop app type. Google calls its secret a secret, but a desktop client's isn't kept private. |
+| OneDrive client ID | An Azure app registration as a public client, with `http://localhost` as its redirect. |
+| Dropbox client ID | A Dropbox app whose redirect is exactly `http://127.0.0.1:53682/callback`. |
 
-Keep them in `.env/client/storage.env`, under the root `~/.misty/misty.conf` names, never in a repository or in `.env/server/`. Every build reads that file, `npm run tauri dev` and `misty release` alike, and picks up a change to it on the next build. A value set in the shell you build from wins over the file's.
-
-```bash
-MISTY_GDRIVE_CLIENT_ID=…
-MISTY_GDRIVE_CLIENT_SECRET=…
-MISTY_ONEDRIVE_CLIENT_ID=…
-MISTY_DROPBOX_CLIENT_ID=…
-```
+`.env/client/agents.env`, from when Misty held model keys, is no longer read: delete it.
 
 <Callout kind="warning" title="Google Drive needs Google's review">
 Misty asks for Drive's full `drive` scope, which Google restricts. A build for anyone beyond your own test users needs Google's app verification and its security assessment first.

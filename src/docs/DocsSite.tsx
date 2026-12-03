@@ -133,7 +133,7 @@ function homeCards() {
     ],
     explore: [
       { title: "Use Misty", line: "Agents, chats, Spaces, Projects, Files and the browser.", points: ["Agents and engines", "Spaces and calls", "Projects"], to: pick("using-misty") },
-      { title: "Run your own server", line: "A Misty server with Docker on your own domain.", points: ["Set up a server", "Calls and relay", "Updates and backups"], to: pick("self-hosting") },
+      { title: "Run your own server", line: "A Misty server with Docker on your own domain.", points: ["Set up a server", "Calls", "Updates and backups"], to: pick("self-hosting") },
       { title: "Build apps for Misty", line: "How apps run inside Misty, and how to bring yours.", points: ["Getting started", "Live rooms", "Integrating apps"], to: pick("sdk") },
       { title: "Design with @misty/ui", line: "Tokens, rules and every component, live.", points: ["The design system", "Components"], to: pick("design") },
       { title: "Contribute to Misty", line: "Build Misty from source and work on its repositories.", points: ["Build Misty", "Environment", "The website and docs"], to: pick("contributing") },

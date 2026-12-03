@@ -46,10 +46,6 @@ get a sign-in link. On your own server, ask whoever runs it for a sign-in link.
 Check the address you entered, and that the server is running. Addresses must be `https://` domains, such as
 `misty.example.com`.
 
-### "This server takes new accounts by invitation"
-
-Ask someone who uses the server to invite you, then create your account with the email they invited.
-
 ### "This server needs a newer version of Misty"
 
 The server you use needs a newer Misty than the one you have. Select **Install and restart** in the
