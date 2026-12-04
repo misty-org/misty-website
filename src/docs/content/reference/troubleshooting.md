@@ -68,16 +68,6 @@ Remove someone or take an agent out first, or ask whoever runs your server to ra
 
 ## The app
 
-### I want to run setup again
-
-Open **Help** from your profile card or the bottom bar, then select **Run setup again**.
-
-### Panes or tabs are in a mess
-
-Open **Help** and select **Reset layout**. Only panes and tabs move, and nothing is deleted. **Recover closed
-tab** brings back the last tab you closed.
-
 ### Misty stopped responding
 
-Open **Help** and select **Reload Misty**. If Help won't open, quit Misty from the menu bar or system tray with
-**Quit Misty** and open it again.
+Quit Misty from the menu bar or system tray with **Quit Misty** and open it again.

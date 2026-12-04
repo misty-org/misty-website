@@ -19,7 +19,6 @@ To set it up, open **Settings › Cursor**:
 - **Agent on the cursor** picks which agent it is. Until you pick, it's your first agent. With no agent yet, it runs on your [default engine](/docs/using-misty/agents-and-engines#choose-a-default-engine).
 - **How it answers** sets its style.
 - Under **Behavior**: **Show at the cursor**, **Teach mode** (one step at a time, checking your work instead of doing it), **Ask before taking control**, its **Color** and **Size**.
-- Under **Tour**, **Take the tour** walks you through it.
 
 ## Talk keys
 
