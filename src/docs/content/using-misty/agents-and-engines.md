@@ -13,7 +13,7 @@ Make an agent, choose the engine it runs on, and set the engine Misty uses for i
 
 An *agent* is what you make in Misty: a name, instructions, a face and a voice, running on one engine, in one Space.
 
-An *engine* is the AI tool that does the thinking: Claude Code, Codex, Gemini CLI, Antigravity, Qwen Code, Kimi CLI, Grok CLI and others. Misty starts the engine's own command-line tool under your own sign-in. You can have several agents on the same engine, and they share that engine's plugins, skills and connectors.
+An *engine* is the AI tool that does the thinking: Claude Code, Codex, Grok CLI or Antigravity, the four Misty supports. Misty starts the engine's own command-line tool under your own sign-in. You can have several agents on the same engine, and they share that engine's plugins, skills and connectors.
 
 Misty has no model of its own. Every run happens on your computer, on the agent's engine.
 
@@ -33,38 +33,46 @@ Misty's own work (reading pages, AI cleanup for dictation, the cursor before you
 
 ## Make an agent
 
-1. Open **Friends** from your profile card at the foot of the sidebar.
+Agents live in a Space, and each Space has its own. To make one:
+
+1. Open the Space's name at the top of the sidebar, then select **Manage agents**.
 2. Select **New agent**.
 3. Pick an **Engine**, type a **Name** and choose a **Voice**.
 4. Select **Create agent**.
 
-The agent opens in a new chat. It belongs to the Space the window shows: in Personal it's yours alone, in a shared Space everyone there sees it.
+In Personal the agent is yours alone and shows under **Direct Messages**. In a shared Space it shows in the member list beside people, and everyone there can mention it. An agent is never copied or moved to another Space, and it knows only the Space it is in. In a shared Space, making agents is a role permission, **Make agents**, which every member has unless the Space's owner turns it off.
+
+## Talk to an agent
+
+- **In Personal**, open the agent under **Direct Messages** and write to it as you would to a friend.
+- **In a shared Space**, mention it with **@** in a channel or a thread. It reads what came before in that channel or thread, then replies there as itself, with a quiet line above its answer that opens to its steps. A thread is an ordinary thread: the agent answers again only when someone mentions it again.
+- **In a group DM**, bring one of your Personal agents in from the chat's agents, then anyone there can mention it.
+
+A mention runs on the computer of whoever wrote it, on their engine and their sign-ins, at the model they chose. The agent can do in the Space only what that person can do.
 
 ## Edit an agent
 
-1. In the agent's chat, select **Profile** in the chat's bar.
-2. Select **Edit agent**.
-3. Change its picture, **Name**, **Instructions**, **Engine** (and model), or **Voice**.
-4. Select **Save changes**.
+1. Open **Manage agents** from the Space's name, and select the agent (in Personal, or **Profile** in its chat).
+2. Change its picture, **Name**, **Instructions**, **Engine**, **Kit** or **Voice**.
+3. Select **Save changes**.
 
-In a shared Space, only the person who made the agent, the Space's owner and members who manage messages (its moderators) can change it. Everyone else sees its settings read only. Every member who talks to it runs it on their own computer, on its engine and their own sign-in.
+In a shared Space, only the person who made the agent, the Space's owner and its moderators can change it. Everyone else sees its settings read only.
 
-To delete an agent, select **Delete agent** at the end of its settings. Its chats are kept.
+To delete an agent, select **Delete agent** at the end of its settings.
+
+## An agent's kit
+
+Under **Kit** you pick the skills, plugins and MCP servers from the registry and the connectors the agent works with. A run uses exactly those. Anyone who runs the agent needs them on their own computer, signed in with their own accounts: until they are, the agent shows **Get ready**, which opens what's missing.
 
 ## Memory and recall
 
-Each agent keeps its own memory. The engine writes it while it works: notes it decides to keep, saved beside the agent's definition on its Space's server, so every member's run starts with the same memory. Claude Code and Codex also keep their own memory, which Misty reads where the engine stores it.
-
-To see what an agent remembers, open **Memory** in the chat's tool rail. You can open a note or delete it.
+Each agent keeps a memory in its Space, one folder for each person who talks to it. While it works for you, the engine writes what it learns into your folder; it reads everyone's folders, and when they disagree it asks you which holds. Every member can open the agent's memory (**Memory** in the chat's tool rail) and edit any folder. In a group DM, the agent keeps a memory of that DM alone. Claude Code and Codex also keep their own memory, which Misty reads where the engine stores it.
 
 An agent can also *recall*: search its own memory and its past chats with you. Recall never reaches another agent's memory or chats.
 
-## Copy an agent into another Space
+## Agents in calls
 
-1. Open the agent's settings (**Profile**, then **Edit agent**).
-2. Under **Space**, select **Copy to a Space** and pick the Space.
-
-The copy gets the agent's name, instructions, face, voice and engine. Its memory and chats stay with the original.
+Bring an agent into a call from the call's bar, or ask it to join by mentioning it. It runs on the computer of whoever brought it in, hears everyone in the call (other agents too) and answers when someone says its name. It leaves when that person leaves.
 
 ## Related
 

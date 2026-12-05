@@ -4,13 +4,7 @@ const ENGINES: readonly { id: string; name: string }[] = [
   { id: "claude", name: "Claude Code" },
   { id: "codex", name: "Codex" },
   { id: "agy", name: "Antigravity" },
-  { id: "gemini", name: "Gemini CLI" },
-  { id: "qwen", name: "Qwen Code" },
-  { id: "kimi", name: "Kimi CLI" },
   { id: "grok", name: "Grok CLI" },
-  { id: "minimax", name: "MiniMax Code" },
-  { id: "qoder", name: "Qoder CLI" },
-  { id: "hermes", name: "Hermes Agent" },
 ];
 
 export function EngineCarousel() {

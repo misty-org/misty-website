@@ -16,7 +16,7 @@ The registry lists apps, engines, speech models, text and picture models, comman
 Misty makes no apps of its own, and apps come only from the reviewed registry. An app is a web build. It is never a pasted address and never a website: a website opens in Misty's browser. A person installs an app on their own computer, and it opens in whichever Space their window shows. Misty runs no server of an app's.
 
 - **A maker's own web build.** The entry names the maker's repository, the version it is pinned to, the address of the maker's release zip (or `.war`) as `source`, the checksum GitHub reports for it, and the maker's own icon. The registry keeps an unchanged copy of that zip at `registry.mistysys.com/apps/<id>-<version>-<first 12 of the checksum>.zip`, the entry's `url`, so every app comes from one place. When a person installs the app, Misty downloads the copy and checks it against the pinned checksum. That checksum is the maker's own, so the copy can't differ from the release. Misty then adds a small wrapper around it (`manifest`, `add_copies`, `strip_top`) and leaves the maker's files unchanged.
-- **A web build the registry makes** (`build: true`). For an app under MIT, Apache-2.0 or both whose maker publishes no web build, a recipe here builds it from one pinned upstream commit. The registry hosts the zip at `registry.mistysys.com/apps/`, pinned by its checksum like any other. A zip is uploaded once and never replaced: its name carries the recipe's version and a fingerprint of its files, so any change to a recipe makes a new zip under a new name. See [Maintaining the registry](/docs/registry/maintaining).
+- **A web build the registry makes** (`build: true`). For an app under MIT, Apache-2.0, GPL-3.0 or AGPL-3.0 whose maker publishes no web build, a recipe here builds it from one pinned upstream commit. The registry hosts the zip at `registry.mistysys.com/apps/`, pinned by its checksum like any other. A zip is uploaded once and never replaced: its name carries the recipe's version and a fingerprint of its files, so any change to a recipe makes a new zip under a new name. See [Maintaining the registry](/docs/registry/maintaining).
 
 An app's name says what is installed, and the makers' trademarks never brand Misty. The icons are the makers' own, loaded from their repositories.
 
@@ -30,7 +30,7 @@ Git holds only what people write: the sources, the apps, the MCP servers, the en
 | --- | --- |
 | `apps/<id>.json` | What the registry says about an app. See [Add an app](/docs/registry/add-an-app). |
 | `builds/<id>/` | How the registry builds an app it makes. |
-| `integrations/`, `apps/<id>/integration.js`, `builds/<id>/integration.js` | Integrations, the scripts Misty loads into a running app. |
+| `integrations/`, `apps/<id>/integration.ts`, `builds/<id>/integration.ts` | Integrations, the scripts Misty loads into a running app. |
 | `pins.json` | Each app's pin, written by `scripts/refresh.ts`. |
 | `sources/`, `mcps/`, `speech/`, `models/`, `engines/`, `tools/`, `ignore/` | Everything else that is listed. See [Other entries](/docs/registry/other-entries). |
 

@@ -42,7 +42,7 @@ Only open models are listed, under Apache-2.0, MIT, CC-BY-4.0 and the like. Noth
 
 ## Text, picture, caption and voice models
 
-`models/text/<id>.json`, `models/picture/<id>.json`, `models/captions/<id>.json` and `models/voice/<id>.json` are optional models that run on the person's computer on ONNX Runtime, in Misty's `misty-models` helper, as each one's `recipe` says. They find documents by what they mean and photos by what they show, describe pictures, and give the voice everything Misty says aloud is spoken in. Nothing is downloaded until someone gets one in Explore.
+`models/text/<id>.json`, `models/picture/<id>.json`, `models/captions/<id>.json` and `models/voice/<id>.json` are optional models that run on the person's computer on ONNX Runtime, in Misty's worker (`misty-agents`), as each one's `recipe` says. They find documents by what they mean and photos by what they show, describe pictures, and give the voice everything Misty says aloud is spoken in. Nothing is downloaded until someone gets one in Explore.
 
 A text or picture model's entry has:
 

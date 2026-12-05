@@ -25,7 +25,7 @@ Everything AI runs on your computer. The server never calls a model.
 Your Misty server (Misty Cloud, or one you run) keeps your account and your Spaces:
 
 - Spaces, their members, channels and messages, Projects and tasks, and artifacts with every version
-- Each agent's definition (name, instructions, face, voice, engine) and its memory notes, so everyone in the Space shares them
+- Each agent's definition (name, instructions, face, voice, engine and the names in its kit) and its memory, one folder per person who talks to it
 - Calls pass through the server's LiveKit, end-to-end encrypted between people's computers with keys the server never sees. Nothing of a call is kept.
 
 Spaces live only on a server, never in the app. See [Choose a server](/docs/get-started/choose-a-server).
@@ -35,7 +35,7 @@ Spaces live only on a server, never in the app. See [Choose a server](/docs/get-
 In a shared Space, the other members see:
 
 - **The agent's state**: its name, whether it's working or waiting, the kind of work, and which files in its project folder its run is changing. Misty builds this in code; a model never writes it.
-- **Its threads**, read only: what was asked, the agent's replies, its steps as one line each, and what it made. Anyone may react, or select **Continue in my thread** to carry on in a thread of their own.
+- **Its replies to mentions**, in the channel or thread where it was asked, with its steps as one line each.
 
 They never see raw tool output, your screen, or anything else. In Personal, nobody else sees anything: it is yours alone.
 

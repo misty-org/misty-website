@@ -14,7 +14,7 @@ This page covers how the registry builds apps, moves pins, publishes the index a
 - `recipe.json`: the upstream repository, the exact commit, its version and license, the folders a sparse checkout needs, and `sdk`, the `misty-sdk` commit an app built on it uses.
 - `build.sh`, run in the checkout with `OUT` to fill.
 - `patches/*.patch`, applied before `build.sh`.
-- The app's `integration.js`.
+- The app's `integration.ts`.
 
 A recipe may pin a commit of the maker's own source while their latest release lacks what agents need. A patch only exposes what the app already has so agents can drive it, such as the Craft apps' `craft-web-api` over their own control channel. It never changes how the app looks or behaves, every file it touches says it was changed, and it is dropped once the maker's release has what it adds. A patch that no longer applies fails the build, so nothing ships half-patched. There are no forks.
 
