@@ -35,8 +35,6 @@ Keys, passwords and sign-ins for cloud storage stay in your system's keychain. T
 
 Turn on **Search what's inside** for a place, when you add it or from its right-click menu. Misty then reads what its documents and code say, so search finds files by their words. Folders you lend to agents are always searched this way.
 
-In the search filter, **Search by** › **Meaning** finds files by what they mean once a search-by-meaning model is installed (see [Explore and apps](/docs/using-misty/explore-and-apps)). To make a video or recording searchable by what's said in it, right-click it and choose **Transcribe**.
-
 ## Versions
 
 Before a file is replaced, by an agent, a sync or a copy, Misty keeps the earlier version. For any other place, turn on **Keep versions** in its right-click menu.

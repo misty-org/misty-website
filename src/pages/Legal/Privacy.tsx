@@ -63,7 +63,7 @@ const sections: LegalSectionDef[] = [
             <>
               <strong className="font-medium text-foreground">Agents in a space:</strong>{" "}
               an agent is defined in a space: its name, instructions, avatar,
-              voice, and engine are stored with the space, so its members see
+              and engine are stored with the space, so its members see
               the same agent. Each agent also keeps its memory with the space,
               as notes its engine writes. While an agent works, your computer
               tells the space's other members what it's doing: its name, a
@@ -79,14 +79,6 @@ const sections: LegalSectionDef[] = [
               written by Misty's code, and what the agent made. Raw tool output
               stays on the computer that ran it. An artifact an agent saves is
               stored like any other, marked with the agent that saved it.
-            </>,
-            <>
-              <strong className="font-medium text-foreground">Voice transcripts:</strong>{" "}
-              when you record and keep a transcript, your computer turns the
-              audio into text with Misty's own hearing model, on your computer,
-              and the transcript is saved to your account.
-              Only you can see it. If you make a note from it, the note goes in
-              your own space. Dictation doesn't save anything to our servers.
             </>,
             <>
               <strong className="font-medium text-foreground">Agent chats:</strong>{" "}
@@ -141,7 +133,7 @@ const sections: LegalSectionDef[] = [
     id: "security",
     title: "Encryption and security",
     inShort:
-      "Spaces, artifacts, agent threads in shared spaces, and voice transcripts are stored on the server you use and aren't end-to-end encrypted, so on Misty Cloud we can technically access them. Calls are end-to-end encrypted. Your prompts, Personal chats, and keys stay on your computer.",
+      "Spaces, artifacts, and agent threads in shared spaces are stored on the server you use and aren't end-to-end encrypted, so on Misty Cloud we can technically access them. Calls are end-to-end encrypted. Your prompts, Personal chats, and keys stay on your computer.",
     body: (
       <>
         <LegalTable
@@ -151,11 +143,6 @@ const sections: LegalSectionDef[] = [
               "Spaces: messages, projects, artifacts, agents and their memory, and what apps save",
               "Encrypted in transit (TLS); stored on the server you use",
               "Yes. Needed for search, previews, sharing, and export",
-            ],
-            [
-              "Voice transcripts saved to your account",
-              "Encrypted in transit (TLS); stored on the server you use. Other Misty users can't read them",
-              "Yes. Needed to show them to you and make notes from them",
             ],
             [
               "What a space shows of your agents: names, state and work codes, file paths, and its activity log",
@@ -195,7 +182,7 @@ const sections: LegalSectionDef[] = [
           ]}
         />
         <p>
-          Because space content, voice transcripts, and what a space keeps of
+          Because space content and what a space keeps of
           its agents are not end-to-end encrypted, we (and anyone who gained
           unauthorized access to our systems) could technically access what
           Misty Cloud holds. Anyone with access to your computer could read the
@@ -223,7 +210,7 @@ const sections: LegalSectionDef[] = [
     body: (
       <LegalList
         items={[
-          "to provide Misty: spaces, sharing, search, voice transcripts, and showing the people in a space its agents and what they are doing;",
+          "to provide Misty: spaces, sharing, search, and showing the people in a space its agents and what they are doing;",
           "to create and manage your account;",
           "to send service emails, such as sign-in and security notices and important changes;",
           "to send product update emails, only if you choose to receive them;",
@@ -249,8 +236,7 @@ const sections: LegalSectionDef[] = [
           content needed for each request straight to its provider. Depending
           on what you ask, this can include your prompt, the chat so far, files
           on your computer or in a space, and web pages and screenshots from
-          Misty's browser. Speech recognition and Misty's voice run on open
-          models on your computer, so your voice isn't sent to any provider.
+          Misty's browser.
         </p>
         <p>
           Provider keys stay on your computer, in your system keychain, and are
@@ -381,7 +367,6 @@ const sections: LegalSectionDef[] = [
             "Spaces and files you delete: kept for 30 days, then removed.",
             "Agent chats on your computer: until you delete them there. Deleting your Misty account doesn't remove them, because we can't reach them.",
             "Agents in a space: an agent's definition, memory, and threads stay with the space until they're deleted there. Its lines in the activity log stay with the space.",
-            "Voice transcripts: until you ask us to delete them or you delete your account.",
             "After you delete your account: it's removed after 30 days. Then we delete your personal information or permanently anonymize it so it can't be linked to you.",
             "After Pro or Max ends, whether cancelled or unpaid: the account and its spaces keep their data on the Free plan. To delete your account and its data, use your account settings or write to us.",
             "Backups: deleted data can remain in encrypted backups for up to 30 more days until they're overwritten.",
@@ -407,7 +392,7 @@ const sections: LegalSectionDef[] = [
             `Get a copy: email ${supportEmail} from your account email and we'll send you a copy of your account data. Agent chats aren't included because they stay on your computer.`,
             "Correct: update your name, email, and profile picture in Account Settings.",
             "Your agents: delete an agent you made, or a thread with it, in its space at any time. Lines it already added to the activity log stay with the space.",
-            "Delete: delete your account in Account Settings → Profile. You will first need to hand off or delete spaces you own that have other members. Delete an agent chat in Misty on the computer that keeps it. To delete a voice transcript, email us.",
+            "Delete: delete your account in Account Settings → Profile. You will first need to hand off or delete spaces you own that have other members. Delete an agent chat in Misty on the computer that keeps it.",
             "Opt out: turn off product update emails in Account Settings, or use the unsubscribe link in any email.",
           ]}
         />
@@ -459,8 +444,7 @@ const sections: LegalSectionDef[] = [
           collected these categories of personal information, for the purposes
           in section 4: identifiers (name, email, IP address); internet
           activity limited to your use of Misty; commercial information, if you
-          subscribe to Pro or Max (your plan and payment history); audio
-          information, limited to the voice transcripts you save; and content
+          subscribe to Pro or Max (your plan and payment history); and content
           you choose to store.
         </p>
         <p>
@@ -541,7 +525,7 @@ export default function Privacy() {
         "We don't sell your data, show ads, or use advertising trackers.",
         "Neither our website nor the app has analytics or crash reporting.",
         "Prompts and model calls go from your computer only to your engine's provider, and Personal chats stay on your computer. A shared space keeps its agents, their memory, and the threads its members have with them.",
-        "Spaces, artifacts, and voice transcripts are stored on the server you use. They aren't end-to-end encrypted. Calls are.",
+        "Spaces and artifacts are stored on the server you use. They aren't end-to-end encrypted. Calls are.",
         "Misty hosts no model. Misty never charges for AI or sees your model keys.",
         "If you subscribe to Pro or Max, Stripe handles your card. We never see the full number.",
         "You can delete your account anytime in Account Settings, or email us for a copy of your data.",

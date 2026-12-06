@@ -117,7 +117,7 @@ const sections: LegalSectionDef[] = [
     body: (
       <>
         <p>
-          Misty includes AI features, such as chat, voice, the Lab, and agents
+          Misty includes AI features, such as chat and agents
           that can read and change files, run commands, work on web pages in
           Misty's browser for agents, use apps you connect, and, if you allow
           it, use your computer's screen, keyboard, and mouse. Misty hosts no
@@ -213,8 +213,8 @@ const sections: LegalSectionDef[] = [
     body: (
       <>
         <p>
-          Spaces, their files, and voice transcripts are protected in transit
-          but are not end-to-end encrypted, and are stored on the server you
+          Spaces and their files are protected in transit but are not
+          end-to-end encrypted, and are stored on the server you
           use. Agent chats are stored on the computer they ran on and don't
           sync, so a lost computer loses them. AI requests go from your
           computer to the provider you chose, not through us. See our{" "}

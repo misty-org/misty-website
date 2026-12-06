@@ -12,8 +12,8 @@ main parts so you know where things are before you start.
 
 ## Agents and engines
 
-An **agent** is something you make: a name, instructions, an avatar and a voice. Each agent runs on one
-**engine**, an AI tool you install and sign in to yourself, such as Claude Code, Codex or Antigravity.
+An **agent** is something you make: a name, instructions and an avatar. Each agent runs on one **engine**, an AI
+tool you install and sign in to yourself, such as Claude Code, Codex or Antigravity.
 
 Misty has no AI model of its own and holds no AI keys. Every agent run happens on your computer, under your own
 sign-in to the engine. You pay the engine's maker, if anything, on your own plan.
@@ -47,8 +47,8 @@ Under **Search** in the sidebar are four places you can reach from any Space:
 - **Files** browses this computer's folders, drives, network shares, cloud storage and your other computers.
 - **Apps** opens the apps installed on this computer.
 - **Browser** is Misty's built-in web browser. Agents use the browser too, in tabs of their own.
-- **Explore** is where you get apps, engines, speech and other models, skills, plugins and MCP servers, all from
-  Misty's reviewed registry.
+- **Explore** is where you get apps, engines, skills, plugins and MCP servers, all from Misty's
+  reviewed registry.
 
 ## What runs where
 

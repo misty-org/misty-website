@@ -6,7 +6,7 @@ export const legalInfo = {
   governingState: "California",
   supportEmail: SUPPORT_EMAIL,
   siteUrl: "https://mistysys.com",
-  lastUpdated: "December 1, 2026",
+  lastUpdated: "December 6, 2026",
   minimumAge: 13,
   minimumAgeEeaUk: 16,
 } as const;

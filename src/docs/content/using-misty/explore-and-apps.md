@@ -16,8 +16,6 @@ Open **Explore** in the sidebar, or press ⌘⇧E (Ctrl+Shift+E on Windows). Its
 - **Apps**: open-source apps that run inside Misty.
 - **Skills**, **Plugins** and **MCP**: add-ons for your engines.
 - **Engines**: Claude Code, Codex and the rest, plus the **Tools** Misty uses, such as Git and the GitHub CLI.
-- **Speech**: hearing models for dictation, voice chat and calls, and **Voices** for everything Misty says aloud.
-- **Models**: models for **Search by meaning**, **Pictures** and **Descriptions**. Models is offered on Apple silicon Macs only.
 - **Installed**: what you have, what's downloading and what has **Updates**, with **Update all** when several are ready.
 
 Use the search field at the top, or the sort and filter buttons beside it. Select **See all** to see a whole section.
@@ -26,12 +24,11 @@ Everything in Explore comes from Misty's registry: one open, reviewed list. Expl
 
 ## Get something
 
-Each item ends in one action when there's something to do: **Get**, **Update**, **Open**, **Use**, **Sign in** or **Remove**. Select anywhere else on it to open its details, where everything about it lives, including **Remove** (or **Uninstall** for an engine).
+Each item ends in one action when there's something to do: **Get**, **Update**, **Open**, **Sign in** or **Remove**. Select anywhere else on it to open its details, where everything about it lives, including **Remove** (or **Uninstall** for an engine).
 
 - **Skills and plugins** go into each engine on this computer, so every agent on that engine can use them. Install an engine first.
 - **MCP servers** go into each engine's own settings. A hosted one connects when you select **Get**; one that runs on this computer may ask for its settings first.
 - **Engines** show whether they're **Signed in**. Their details have **Sign in**, **Check for updates** and the agents that use them. See [Agents and engines](/docs/using-misty/agents-and-engines).
-- **Models and voices** download from their makers' releases and run on this computer. Select **Use** to switch to a downloaded one.
 
 ## Install an app
 

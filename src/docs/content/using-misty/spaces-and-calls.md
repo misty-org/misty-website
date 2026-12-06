@@ -71,7 +71,7 @@ To add words to it, choose **Set custom status**, write what you're up to, and p
 - **Call a friend**: in a direct message, select **Voice call** or **Video call** in the chat's bar. The other person sees **Incoming call** and can answer or **Decline**.
 - **Voice channels**: open a voice channel and select **Join**. Who is in a voice channel shows as faces on its row in the sidebar.
 
-During a call the bar under the people has **Mute**, **Deafen**, **Turn camera on**, **Share screen**, **Raise hand**, **Turn captions on**, **Full screen**, **Picture in picture** and **Leave**. The arrows beside the microphone and camera pick your devices.
+During a call the bar under the people has **Mute**, **Deafen**, **Turn camera on**, **Share screen**, **Raise hand**, **Full screen**, **Picture in picture** and **Leave**. The arrows beside the microphone and camera pick your devices.
 
 A screen is shared only when you select **Share screen**. Right-click someone in a call to **Mute for me**; moderators also see **Mute for everyone** and **Remove from call**.
 

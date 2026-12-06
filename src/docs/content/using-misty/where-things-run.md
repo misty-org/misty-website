@@ -16,7 +16,6 @@ Everything AI runs on your computer. The server never calls a model.
 - **Agent runs.** Every chat turn runs on your computer, on the agent's engine and your own sign-in. When someone in a shared Space talks to an agent, the run happens on their computer, not yours.
 - **Agent chats.** Your chats with agents are kept on this computer. Older messages load as you scroll up.
 - **Engines and their sign-ins**, plus the engines' plugins, skills, connectors and their own memory.
-- **Speech.** Hearing, dictation and the voices agents speak with run on open models downloaded to this computer.
 - **Settings.** Settings belong to each computer and never sync.
 - **Tool output.** What an agent's tools return, such as a command's output or a page's text, stays on the computer that ran it.
 
@@ -25,7 +24,7 @@ Everything AI runs on your computer. The server never calls a model.
 Your Misty server (Misty Cloud, or one you run) keeps your account and your Spaces:
 
 - Spaces, their members, channels and messages, Projects and tasks, and artifacts with every version
-- Each agent's definition (name, instructions, face, voice, engine and the names in its kit) and its memory, one folder per person who talks to it
+- Each agent's definition (name, instructions, face, engine and the names in its kit) and its memory, one folder per person who talks to it
 - Calls pass through the server's LiveKit, end-to-end encrypted between people's computers with keys the server never sees. Nothing of a call is kept.
 
 Spaces live only on a server, never in the app. See [Choose a server](/docs/get-started/choose-a-server).
@@ -41,7 +40,7 @@ They never see raw tool output, your screen, or anything else. In Personal, nobo
 
 ## Keys Misty holds and doesn't
 
-Misty holds no model keys, and no search, speech or transcription keys. The only secrets on your computer are:
+Misty holds no model keys and no search keys. The only secrets on your computer are:
 
 - An engine's sign-in, or a provider key you set up for an engine, kept in the system keychain and handed only to that engine.
 - Sign-in tokens for an app's own MCP server, sent only to that app.

@@ -9,7 +9,7 @@ Misty's registry is the one open, reviewed list of what a person can add to Mist
 
 ## What it lists
 
-The registry lists apps, engines, speech models, text and picture models, command-line tools, skills, plugins and MCP servers. It is open source under the AGPL-3.0-or-later. Explore shows only what the registry lists. Search over the wider world of skills, such as skills.sh, is not part of Explore, and nothing is read from an engine's own marketplace.
+The registry lists apps, engines, command-line tools, skills, plugins and MCP servers. It is open source under the AGPL-3.0-or-later. Explore shows only what the registry lists. Search over the wider world of skills, such as skills.sh, is not part of Explore, and nothing is read from an engine's own marketplace.
 
 ## Two kinds of app
 
@@ -24,7 +24,7 @@ An app's name says what is installed, and the makers' trademarks never brand Mis
 
 The repository holds no app and no binary. The registry hosts every app's zip, both the ones it builds and the unchanged copies of makers' releases, beside the signed index, and none of them is committed.
 
-Git holds only what people write: the sources, the apps, the MCP servers, the engines, the tools, the speech, text and picture models, and `pins.json`, each app's pin. Everything else, the crawl of the sources and the index itself, is made afresh at every publish, at least once a day.
+Git holds only what people write: the sources, the apps, the MCP servers, the engines, the tools, and `pins.json`, each app's pin. Everything else, the crawl of the sources and the index itself, is made afresh at every publish, at least once a day.
 
 | Path | What it holds |
 | --- | --- |
@@ -32,7 +32,7 @@ Git holds only what people write: the sources, the apps, the MCP servers, the en
 | `builds/<id>/` | How the registry builds an app it makes. |
 | `integrations/`, `apps/<id>/integration.ts`, `builds/<id>/integration.ts` | Integrations, the scripts Misty loads into a running app. |
 | `pins.json` | Each app's pin, written by `scripts/refresh.ts`. |
-| `sources/`, `mcps/`, `speech/`, `models/`, `engines/`, `tools/`, `ignore/` | Everything else that is listed. See [Other entries](/docs/registry/other-entries). |
+| `sources/`, `mcps/`, `engines/`, `tools/`, `ignore/` | Everything else that is listed. See [Other entries](/docs/registry/other-entries). |
 
 ## Where everything comes from
 
@@ -42,9 +42,8 @@ Git holds only what people write: the sources, the apps, the MCP servers, the en
 | `plugins` | Bundles of skills, agents, commands, hooks or tools, with what each `includes` | The sources' marketplaces |
 | `skills` | A folder with a `SKILL.md` | The sources |
 | `mcps` | MCP servers: hosted at the maker's address, run from the maker's package, or both | Picked by hand (`mcps/<id>.json`) |
-| `engines`, `speech` | Engines, speech models and voices | Picked by hand |
+| `engines` | Engines | Picked by hand |
 | `tools` | Command-line programs Misty runs for the person (the GitHub CLI, Git on Windows) | Picked by hand, pinned to the maker's release |
-| `models` | Optional text and picture models, for search by meaning and photo search | Picked by hand |
 | `ignore` | `.mistyignore` templates Files offers, not shown in Explore | Picked by hand |
 
 Plugins, skills and MCP servers are listings, and listings share one shape: `id`, `name`, `description`, `maker`, one of the registry's categories, a `rank` to sort by, and where the listing came from. Nothing of a listing is kept in the repository. Files from a source are pinned at one full commit with their `license`. An MCP server carries no license, since nothing of it is copied. `scripts/kinds.ts` holds the kinds, the categories and the size limits.
@@ -53,7 +52,7 @@ Plugins, skills and MCP servers are listings, and listings share one shape: `id`
 
 `index.min.json` is the one file Misty starts from. It holds nothing but pointers, so it stays small however much is listed. Each pointer is a shard's path with its checksum and size:
 
-- One shard per section Misty reads whole at launch: `sections.categories`, `apps`, `engines`, `tools`, `speech`, `models` and `ignore`, at `index/sections/<name>.<checksum>.json`.
+- One shard per section Misty reads whole at launch: `sections.categories`, `apps`, `engines`, `tools`, `picks` and `ignore`, at `index/sections/<name>.<checksum>.json`.
 - For each kind of listing, a top shard and one shard per category (`listings.<kind>`), read only when someone opens that listing.
 
 A shard is named by its own checksum, so it never changes under its name, and Misty checks it against the root. Publishing signs the exact bytes of the root with the registry's key into `index.min.json.sig`, and that one signature covers every shard.
@@ -66,7 +65,6 @@ Everything else Misty fetches from the registry is a blob: a file at `registry.m
 
 - Each plugin and skill carries `bundle: { url, sha256, size }`, a tar.gz of exactly what it is at its pinned commit: the skill's or plugin's folder at the top, with the repository's `LICENSE` beside it when that is the license it takes. Bundles are made deterministically (sorted paths, time and owner 0), so the same files always make the same blob.
 - Each app's `logo`, `banner` and `screenshots`, and each listing's maker's face (`avatar`, their GitHub picture), are copies in the blob store. An app keeps the addresses they were copied from as `logo_source`, `banner_source` and `screenshots_source`.
-- Speech, text and picture models' files are copied into the blob store too.
 
 ## How it reaches people
 

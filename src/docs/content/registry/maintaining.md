@@ -54,8 +54,7 @@ The bundles are this repository's own code, so they are never copied into the re
 2. Builds the index, checks it, and uploads the integration bundles.
 3. Crawls the sources (`--jobs 8`).
 4. Bundles each plugin and skill at its commit, copies the apps' pictures and the makers' faces, and uploads the new blobs (`scripts/ship_blobs.ts`).
-5. Copies each speech, text and picture model into the blobs.
-6. Checks what the blobs added to the index, signs the index and uploads it.
+5. Checks what the blobs added to the index, signs the index and uploads it.
 
 The blob steps write `work/blobs/`, `work/bundles.json` and `work/images.json`, which `build` reads. An entry they have nothing for has none. `publish.yml` keeps those files between runs, so what didn't change isn't made again.
 
@@ -72,7 +71,6 @@ The blob steps write `work/blobs/`, `work/bundles.json` and `work/images.json`, 
 | `npm run crawl` | Reads the sources into `work/crawled/`. |
 | `npm run bundle` | Bundles each plugin and skill, after the crawl. |
 | `npm run images` | Copies the apps' pictures and the makers' faces. |
-| `npm run mirror:speech` | Copies the speech, text and picture models' files into the blob store. |
 | `npm run add:mcp` | Writes an MCP server's file from the official MCP registry. |
 | `npm run discover` | Finds repositories to add as sources. |
 | `npm run keygen` | Makes the signing key. |
