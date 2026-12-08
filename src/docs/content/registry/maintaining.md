@@ -52,11 +52,10 @@ The bundles are this repository's own code, so they are never copied into the re
 
 1. Copies each maker's release zip that isn't in the bucket yet (`scripts/ship_mirrors.ts`). It downloads the pin's `source`, keeps it only if it is the file the pin's checksum names, and uploads it once under a name made of that checksum, never replaced.
 2. Builds the index, checks it, and uploads the integration bundles.
-3. Crawls the sources (`--jobs 8`).
-4. Bundles each plugin and skill at its commit, copies the apps' pictures and the makers' faces, and uploads the new blobs (`scripts/ship_blobs.ts`).
-5. Checks what the blobs added to the index, signs the index and uploads it.
+3. Copies the apps' pictures and the makers' faces, and uploads the new blobs (`scripts/ship_blobs.ts`).
+4. Checks what the blobs added to the index, signs the index and uploads it.
 
-The blob steps write `work/blobs/`, `work/bundles.json` and `work/images.json`, which `build` reads. An entry they have nothing for has none. `publish.yml` keeps those files between runs, so what didn't change isn't made again.
+The blob steps write `work/blobs/` and `work/images.json`, which `build` reads. An entry they have nothing for has none. `publish.yml` keeps those files between runs, so what didn't change isn't made again.
 
 ## Commands
 
@@ -68,11 +67,8 @@ The blob steps write `work/blobs/`, `work/bundles.json` and `work/images.json`, 
 | `npm run ship:apps [id...]` | Builds and uploads what isn't hosted yet, then pins it in `pins.json`. |
 | `npm run check:builds` | Checks every recipe's zip is the pinned one and hosted at its size. |
 | `npm run refresh [id...]` | Moves pins to the makers' latest releases. |
-| `npm run crawl` | Reads the sources into `work/crawled/`. |
-| `npm run bundle` | Bundles each plugin and skill, after the crawl. |
 | `npm run images` | Copies the apps' pictures and the makers' faces. |
-| `npm run add:mcp` | Writes an MCP server's file from the official MCP registry. |
-| `npm run discover` | Finds repositories to add as sources. |
+| `npm run add:mcp` | Writes a connector's file from the official MCP registry. |
 | `npm run keygen` | Makes the signing key. |
 
 ## The signing key

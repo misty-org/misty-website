@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router";
 
 import { useAuth } from "@/AuthContext";
-import { Button, Skeleton } from "@misty/ui";
+import { Button, PaneLoading } from "@misty/ui";
 import { redeemWebHandoff } from "../Auth/api";
 import AuthCard from "../Auth/AuthCard";
 import AuthShell from "../Auth/AuthShell";
@@ -56,7 +56,7 @@ export default function ContinueFromApp() {
             </Button>
           </div>
         ) : (
-          <Skeleton aria-hidden="true" className="mx-auto h-7 w-3/4" />
+          <PaneLoading label="Signing you in" inline />
         )}
       </AuthCard>
     </AuthShell>

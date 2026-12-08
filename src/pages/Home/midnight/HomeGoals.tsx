@@ -1,6 +1,6 @@
 import {
-  Bot, ChefHat, Cloud, Code, Compass, CreditCard, Cpu, FlaskConical, Folder, Gamepad2, GraduationCap,
-  KeyRound, Laptop, MessagesSquare, Music, Percent, Presentation, Server, Unlock,
+  Bot, ChefHat, Cloud, Code, Compass, CreditCard, Cpu, Gamepad2, GraduationCap,
+  KeyRound, Laptop, MessagesSquare, Music, Percent, Presentation, Server, Shapes, SquareKanban, Unlock,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { Bar, Person } from "./ShotSketches";
@@ -22,8 +22,8 @@ function LearnPanel() {
       <Bar icon={<Person name="Learning AI" />} title="Learning AI" note="214 members" />
       <div className="mist-mock-thread">
         <Message from="Maya">How do I get an agent to sum up a long PDF?</Message>
-        <Message from="Jordan">Drop it in Files, then ask in chat. Here's the prompt I use.</Message>
-        <Message from="Jordan's agent" agent>Summed up all 38 pages. The five key points are in the Lab.</Message>
+        <Message from="Jordan">Attach it in your agent's chat and ask. Here's what I type.</Message>
+        <Message from="Jordan's agent" agent>Summed up all 38 pages. The five key points are in our artifacts.</Message>
         <Message from="Maya">Oh, that's easy. Trying it on my notes now.</Message>
       </div>
     </div>
@@ -60,9 +60,8 @@ function TeamPanel() {
       <Bar icon={<Person name="Product" />} title="Product" note="6 people and 3 agents" />
       <div className="mist-mock-groups">
         <div className="mist-mock-row"><MessagesSquare size={16} /><b>Chat</b><small>3 new messages</small></div>
-        <div className="mist-mock-row"><Folder size={16} /><b>Files</b><small>12 shared files</small></div>
-        <div className="mist-mock-row"><FlaskConical size={16} /><b>Lab</b><small>Signup chart updated</small></div>
-        <div className="mist-mock-row"><Code size={16} /><b>Code</b><small>2 projects</small></div>
+        <div className="mist-mock-row"><SquareKanban size={16} /><b>Projects</b><small>2 projects, 14 tasks</small></div>
+        <div className="mist-mock-row"><Shapes size={16} /><b>Artifacts</b><small>Signup chart updated</small></div>
         <div className="mist-mock-row"><Presentation size={16} /><b>DeckCraft</b><small>Launch deck, Sam and his agent</small></div>
       </div>
     </div>
@@ -110,7 +109,7 @@ const GOALS: readonly Goal[] = [
   },
   {
     title: "Teamwork without the setup",
-    body: "Every space comes with a group chat, shared files, notebooks and code. Any other tool is an open-source app you add from its GitHub link, and your agents work in it beside you, so your team starts working together in minutes instead of wiring tools together.",
+    body: "Every space comes with channels, calls and projects, where tasks, agents and shared files live together. Any other tool is a reviewed open-source app from Explore, where people and agents edit the same document live, so your team starts working together in minutes instead of wiring tools together.",
     panel: <TeamPanel />,
   },
   {

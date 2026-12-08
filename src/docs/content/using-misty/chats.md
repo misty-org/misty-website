@@ -1,19 +1,38 @@
 ---
-title: Chats
+title: Agent channels
 order: 2
-updated: 2026-12-01
-description: Give an agent work in a chat, choose where it works, and step back through its turns.
+updated: 2026-12-07
+description: Work with an agent in its channel, together with your project, see what it did and made, and step back through its turns.
 ---
 
-# Chats
+# Agent channels
 
-Give an agent work in a chat, choose the folder it works in, and undo or redo its turns.
+Work with an agent in its channel, on your own or with the rest of its project, see where it works and what it made, and undo or redo its turns.
 
-## Chats and threads
+## Agent channels and threads
 
-Each conversation with an agent is a thread. An agent's threads sit under it in the sidebar. To start a new one, select **New task** in the chat's tool rail.
+You talk to an agent in an **agent channel**: a channel of the Space bound to that one agent, listed in the sidebar's categories with the agent's face. One agent can have several channels, such as `#launch-scout` and `#research-scout`. To make one, select **New channel** in a category, choose **Agent**, then pick one of the agents of the projects you're a member of.
 
-While the agent works on a turn, the thread is busy: **Send** stays disabled until the turn ends. To stop it early, type `/stop`. Other threads, and other agents, keep working at the same time.
+Owners and moderators choose who sees an agent channel with the same permissions as any channel. Only members of the agent's project can read it, though: what it holds is end-to-end encrypted with the project's key. Someone outside the project who manages the channel sees its name, never its messages.
+
+Each piece of work in an agent channel is a **thread**, listed under the channel in the sidebar. The channel's main conversation is a thread too. A thread is either:
+
+- **Open**: everyone who can see the channel reads it and can send to it.
+- **Closed**: only the people its maker adds read it. A private conversation with an agent is a closed thread.
+
+**Create thread** on a message starts one. Giving a task to the agent starts a thread named after the task. See [Projects](/docs/using-misty/projects).
+
+An agent channel is built like a text channel: the same messages, the same tools on each message, the same message box and the same bar, with **Threads**, **Notifications**, **Pinned**, **Members** and **Search messages**. It adds **Activity** and **Tools** before ⋯, the agent's toolkit, and the side panel, below. **Members** lists who can read the channel, with the agent at the top.
+
+## Turns
+
+When you send a message to a thread where nothing is running, the agent's turn runs on your computer, with your engine, your sign-in and the model you chose. Everyone in the thread watches it happen: each step as it starts and ends, and the reply as it's written. The finished turn, with its steps, stays in the thread for everyone, along with who ran it.
+
+A thread runs one turn at a time. A message sent while a turn runs waits under it, with its sender's face, in order, and goes when the turn ends; until then its sender can edit or withdraw it. If whoever sent the next message is offline, it waits for them, or anyone in the thread can select **Run it here** to run it on their own computer. Other threads, and other agents, keep working at the same time, on whoever's computer ran them.
+
+Anyone who can send to the thread can stop the turn: select **Stop response**, or type `/stop`. The turn notes who stopped it.
+
+You write your own message: there's no shared draft. Who is in the thread shows as faces in its bar, and who is typing shows above the message box.
 
 Type `/` in the message box to see every command.
 
@@ -23,29 +42,59 @@ Select **Add** (the + in the message box), then:
 
 - **Attach files** for pictures (JPEG, PNG, WebP), PDFs, Word documents, and text, Markdown, CSV or JSON files. You can also drop files on the chat.
 - **Capture part of the screen** to send a picture of what you see.
-- **Misty's browser** to let the agent use its own browser for this message.
+- **Misty's browser** to let the agent use its own browser for this message. See [Browser](/docs/using-misty/browser).
+- **Add from artifacts** to send one of the project's artifacts.
 
-## Where a chat works
+## Where a thread works
 
-Every chat has a working folder, where the agent reads and writes files. Misty picks it like this:
+Every thread has a working folder of its own, which follows it from computer to computer: before a turn, Misty brings the folder on the computer running it up to date, and after the turn it saves the changes back to the Space's server, end-to-end encrypted with the project's key. Only one turn runs at a time, so nothing ever needs merging. Secrets such as `.env` files, keys and credentials, installed dependencies, build output and very large files stay on the computer that made them, and the next turn is told they're missing. You never need to see the folder; **Show folder** in the channel's ⋯ menu opens this computer's copy in Finder or File Explorer.
 
-- **In a Project**: the chat gets its own branch, `misty/<thread>`, in its own git worktree of your clone of the Project's repository. A Project without a repository uses the folder you chose for it. See [Projects](/docs/using-misty/projects).
-- **A folder you picked** on this computer. If it's a git repository, each thread gets its own worktree.
-- **Scratch**: otherwise, a folder of the chat's own inside Misty's data folder.
+What the agent makes for you goes in its **outputs**, a folder at the top of its working folder. Its working files go anywhere else there. Outputs travel with the thread, and become [artifacts](/docs/using-misty/artifacts) only when you or the agent add them.
 
-To change it, open **Session** in the chat's tool rail and use **Folder**: pick a Project, **Scratch**, a recent folder, or **Choose a folder…**. You can also type `/cd`. Misty never makes folders in your Documents.
+To let the agent work in one of your own folders, give it the folder. See [Your files](/docs/using-misty/your-files). A folder you give stays on your computer: a turn reaches it only when it runs on your computer, and on anyone else's it's told the folder isn't there.
+
+## The toolkit
+
+Down the channel's right edge is the agent's toolkit. **Tools** (the wrench) in the bar shows or hides it. **Changes**, **Browser**, **Files**, **Terminal**, **Side chat** and **Background tasks** each open their pane in the side panel. **Activity** (⇧⌘A) is in the bar, just before **Tools**.
+
+## Activity
+
+**Activity** docks beside the conversation and shows the open thread. Only **Activity** again closes it. Top to bottom:
+
+- **Environment**: the agent's project, the thread's working folder with **Show folder**, the folders it can reach and **Add folder**.
+- **Session**: the engine and model, the agent and its project (select it to open the agent's settings), **Instructions** and **Memory**, and the turn's tokens, cost and effort.
+- **Connectors**: each by name, with **Sign in** on one this computer needs to sign in to again. See [Agents and engines](/docs/using-misty/agents-and-engines#connectors).
+- **Context**: how full the engine's context window is.
+- **Outputs**: what is in this thread's outputs. Select one to open it in its app, if you have one for its kind, or in a preview. Its ⋯ menu has **Add to artifacts**.
+- **Changes**: each place the agent changed, with the lines added and removed. Select one to open the **Changes** pane.
+- **Turn stats**, with who ran each turn.
+
+Opening a pane puts Activity away, and opening Activity puts the side panel's panes away.
+
+## The side panel
+
+The side panel docks beside the conversation and holds the panes you open, as tabs across its top. **+** opens a menu of the panes; a pane that's already open is brought forward. At the end of the tab strip are **Widen** (the panel takes the conversation's place until you press it again) and **Hide**. Drag the seam between the conversation and the panel to size it.
+
+The panes:
+
+- **Changes** (⇧⌘D): every file the agent changed in this thread, or in one turn, with its diff. In a folder you gave it, **Revert** undoes one change, after asking. This is a review of what the agent did; nothing is committed or merged.
+- **Browser** (⇧⌘B): the agent's own browser, with **Take over**. See [Browser](/docs/using-misty/browser).
+- **Files** (⇧⌘F): the thread's working folder and the folders you gave the agent as a tree. Select a file to open it in a simple editor beside the tree.
+- **Terminal** (⌘J): a shell in the thread's working folder, in the same sandbox the agent uses, with tabs for more shells.
+- **Side chat** (⌘;): a quick conversation with the agent beside the main one, which doesn't add to it. It's a closed thread of its own.
+- **Background tasks**: what the agent left running (commands, helpers and subagents), each with its state, its live output and **Stop**.
 
 ## Modes and /permissions
 
-Each engine has its own modes, such as asking before every change or working without asking. A chat runs in the engine's no-asking mode, inside the engine's own folder sandbox, so it only writes to the chat's folder. On a system where the engine has no folder sandbox, it uses the engine's auto-edit mode instead.
+Each engine has its own modes, such as asking before every change or working without asking. A thread runs in the engine's no-asking mode, inside the engine's own folder sandbox, so it only writes to the thread's working folder and the folders you gave the agent. On a system where the engine has no folder sandbox, it uses the engine's auto-edit mode instead.
 
-To run a chat in another mode, type `/permissions` and the mode's name, or press **Shift+Tab** in the message box to step through the engine's modes. The message box shows the mode only while it isn't the default. `/permissions default` goes back.
+To run a thread in another mode, type `/permissions` and the mode's name, or press **Shift+Tab** in the message box to step through the engine's modes. The message box shows the mode only while it isn't the default. `/permissions default` goes back.
 
 Sending, posting, deleting and paying through a connected app always ask first, in every mode.
 
 ## Rewind and forward
 
-Misty keeps each turn of a thread. To go back, open the ⋯ menu on one of the agent's replies (or right-click it) and choose **Rewind to here**. Misty puts back the files those turns changed and points their artifacts at the version from before. **Forward to here** brings them back.
+Misty keeps the thread's folder as it was after each turn. To go back, open the ⋯ menu on one of the agent's replies (or right-click it) and choose **Rewind to here**. Misty puts the working folder back as it was, outputs included, and points any artifact those turns added at the version from before. **Forward to here** brings them back.
 
 If you send a new message after rewinding, the turns past that point are dropped.
 
@@ -53,24 +102,8 @@ If you send a new message after rewinding, the turns past that point are dropped
 
 Type `/clear` to start fresh in the same thread. The agent first saves what's worth remembering to its own memory, then Misty drops the engine's session.
 
-## Lend folders to an agent
-
-An agent can work in folders beyond its chat's folder, for a time you choose.
-
-1. In **Files**, right-click a folder and choose **Lend to agent**.
-2. Pick the **Agent**, the **Access** (**Read** or **Read and change**) and **How long** (an hour up to 30 days).
-3. Select **Lend**.
-
-The agent's **Profile** lists its lent folders, where you can extend or revoke each one. Once an agent holds any lent folder, it reaches only those folders and its chat's folder.
-
-When an agent replaces a file in a lent folder, Misty keeps the earlier version, which you can bring back from **Versions** in the file's inspector. Agents never write `AGENTS.md`, `CLAUDE.md`, `SKILL.md` or CI workflow files.
-
-You can also share a folder with one chat: in **Session**, use **Shared with this chat** and **Share a folder**, then turn on **Allow changes** if the agent should edit it.
-
-> [!WARNING]
-> An agent that can read a folder and browse the web could be tricked by a page into sending files out. Lend only what the task needs.
-
 ## Related
 
 - [Agents and engines](/docs/using-misty/agents-and-engines)
+- [Your files](/docs/using-misty/your-files)
 - [Browser](/docs/using-misty/browser)

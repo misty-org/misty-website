@@ -14,7 +14,7 @@ import {
   Button,
   FieldError,
   OptionSelect,
-  SkeletonList,
+  PaneLoading,
 } from "@misty/ui";
 import { fetchAccountProof, postProofForm } from "@/lib/account_proof";
 import { ACCOUNT_PORTAL_URL } from "@/lib/site";
@@ -130,13 +130,7 @@ export function SubscriptionPanel({ onClose }: { onClose: () => void }) {
   if (!state) {
     return (
       <Section title="Plan">
-        <SkeletonList
-          label="Your plan"
-          variant="settings"
-          rows={3}
-          trailing="button"
-          rowClassName="px-5"
-        />
+        <PaneLoading label="Your plan" inline />
       </Section>
     );
   }

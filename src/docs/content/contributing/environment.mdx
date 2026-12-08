@@ -16,7 +16,7 @@ Misty is two programs with separate settings.
 | --- | --- | --- |
 | What it is | The desktop app, on each person's computer | `misty-server`, one Docker Compose stack |
 | Its settings | One file per provider in `.env/client/`, compiled into a build | What Misty decides in `misty.conf`'s `[server]` section, and one file per provider in `.env/server/`, read by Compose through `MISTY_ENV_DIR` |
-| Its secrets | Engine sign-ins, provider keys, app and storage sign-ins, in the system keychain; MCP server keys in `.env/client/mcp/` | The root secret in the stack's `secrets` volume, and the env files' tokens |
+| Its secrets | Engine sign-ins, provider keys and app sign-ins, in the system keychain; MCP server keys in `.env/client/mcp/` | The root secret in the stack's `secrets` volume, and the env files' tokens |
 
 A client value never goes to the server, and a server value never goes in the app. Nothing on the server knows your model keys, and nothing in the app knows the server's Cloudflare or Google secrets.
 
@@ -115,21 +115,7 @@ The app reads most of what it needs from its own settings, kept in its database 
 - **MCP server keys.** When you add an MCP server that needs a key, Misty writes it to `.env/client/mcp/<server>.env` and hands it only to that server.
 - **Build-time values.** Some values are compiled into the app and can't change after a build. A build of your own needs the ones below.
 
-### Cloud storage sign-ins
-
-Files signs in to Google Drive, OneDrive and Dropbox with clients you register yourself. Enter each client's ID in **Settings › Files › Providers**. They're kept on the device in the app's database, take effect the next time you sign in, and can be changed at any time. Nothing is compiled in, so a build needs none of them.
-
-| Setting | What it is |
-| --- | --- |
-| Google Drive client ID and secret | A Google OAuth client of the Desktop app type. Google calls its secret a secret, but a desktop client's isn't kept private. |
-| OneDrive client ID | An Azure app registration as a public client, with `http://localhost` as its redirect. |
-| Dropbox client ID | A Dropbox app whose redirect is exactly `http://127.0.0.1:53682/callback`. |
-
 `.env/client/agents.env`, from when Misty held model keys, is no longer read: delete it.
-
-<Callout kind="warning" title="Google Drive needs Google's review">
-Misty asks for Drive's full `drive` scope, which Google restricts. A build for anyone beyond your own test users needs Google's app verification and its security assessment first.
-</Callout>
 
 ### Pointing a build at a server
 

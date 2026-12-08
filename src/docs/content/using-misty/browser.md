@@ -1,58 +1,36 @@
 ---
 title: Browser
 order: 7
-updated: 2026-12-01
-description: Browse the web in Misty, and decide where your agents may act.
+updated: 2026-12-07
+description: Watch your agents work on the web in their own browser, and take over when you need to.
 ---
 
 # Browser
 
-Browse the web in a Misty tab, let an agent act on a site you choose, and send a marked-up page to a chat.
+Your agents work on the web in a browser of their own, signed out of everything. You watch them, or take over.
 
-## Open a page
+## The agents' own browser
 
-Select **Browser** in the sidebar. A web page opens as an ordinary tab beside your chats and Files, starting on Google. The address field searches Google too, and suggests your open tabs, your history and Google's own suggestions. To turn Google's off, go to **Settings › General › Browser** and turn off **Search suggestions**.
+When an agent browses, it works in tabs of its own. Each tab is signed out of everything and keeps its cookies and site data in a store of its own, which is gone when the tab closes. So an agent never uses your accounts on a site.
 
-## What it has
+To let the agent use the browser for a message, select **Add** (the + in the message box) and choose **Misty's browser**.
 
-Open a tab's **More** menu (⋯) for:
+## Watch and take over
 
-- **Find on page**, **Zoom**, **Print** and **Translate page**
-- **Save page**, which saves into Files
-- **Picture in picture**, **Copy link** and **Open in default browser**
-- **Web Inspector**
-- **History**, with **Show all history** and **Clear history**
-- **Annotate page**, below
+Open the chat's side panel and its **Browser** pane (⇧⌘B). It shows the agent's tab, with back, forward, reload and the address field. A new tab shows the pages the agent opened in this chat.
 
-Downloads go to this computer's Downloads folder. The lock in the address field opens the site's information, including whether it may use your camera, microphone and location. Each site asks once.
+- **Watch**: while the agent works, the page glows in its color, and your clicks and typing are held so nothing knocks it off course. You can still scroll, select and copy.
+- **Take over**: select **Take over** to use the page yourself, such as to sign in on a site the agent needs or to answer a question it can't. The page is yours until you hand it back.
 
-Misty's browser has no bookmarks, vertical tabs, saved passwords, autofill, extensions, reader view or import from other browsers, and it never asks to be your default browser.
+You can also type in the agent's browser yourself, in a tab you open there. It stays the agent's browser: signed out, and gone when the tab closes.
 
-## Agents' own tabs
+## Your own links
 
-When an agent browses, it works in a tab of its own. That tab is signed out of everything and keeps its cookies and site data in a store of its own, which is gone when the tab closes. Open **Browser** in the chat's tool rail to watch it. Select **Take over** to use the page yourself.
+Misty doesn't browse the web for you. A link you click in a chat, a channel or a task opens in your own browser, the one your computer uses.
 
-## Let an agent act in your tab
+## What leaves your computer
 
-An agent may also read or act on a page in one of your own tabs, where you are signed in. The first time it tries on a site, the chat asks:
-
-- **Allow once** lets it use that site for this task.
-- **Always allow** lets this agent use that site from now on.
-- **Deny** stops it. Nothing is done there.
-
-If nobody answers within 3 minutes, the agent stops and tells you the step is waiting.
-
-## Sites agents never act on
-
-In your own tabs, agents never read or act on banking, crypto, payment or adult sites. The agent asks you to do that step yourself.
-
-## Mark up a page for a chat
-
-1. In the tab's **More** menu, choose **Annotate page**.
-2. Draw on it with **Pen**, **Line**, **Rectangle** or **Ellipse**, in the color you pick.
-3. Select **Add to chat**.
-
-The marked-up picture is added to the message box of the chat you have open, ready to send. Open a chat first.
+The agent's browser runs on your computer. The pages it reads go to your engine as part of the agent's work, like anything else the agent reads. See [Where things run](/docs/using-misty/where-things-run).
 
 ## Related
 

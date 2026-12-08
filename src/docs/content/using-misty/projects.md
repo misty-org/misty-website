@@ -1,47 +1,56 @@
 ---
 title: Projects
 order: 4
-updated: 2026-12-01
+updated: 2026-12-07
 ---
 
 # Projects
 
-Track a Space's work as tasks in projects, link a project to a GitHub repository, and hand tasks to agents whose pull requests move them along.
+Keep a Space's shared work in projects: their members, tasks, agents, memory and artifacts.
 
 ## What a project is
 
-A project is a name, a short key and its tasks, kept in the Space on its server. People and agents file, move and comment on its tasks. Every Space has **Projects**, Personal included.
+A project is a name, a short key, the person who made it, its members, its tasks, its agents, its memory and its artifacts, kept in the Space on its server. People and agents file, move and comment on its tasks. A project holds nothing else: no folder, no repository and no code.
 
-A project can be linked to one GitHub repository. Misty stores nothing of the repository: each member works in their own clone, with their own Git and GitHub sign-in.
+Its parts:
+
+- **Members**: the people who can see the project and everything in it.
+- **Tasks**: the project's work, given to a member or one of the project's agents.
+- **Agents**: each agent lives in one project. See [Agents and engines](/docs/using-misty/agents-and-engines).
+- **Memory**: what the project's agents remember, and how the team wants them to work. See [Memory](#memory).
+- **Artifacts**: the project's shared files, every version kept. See [Artifacts](/docs/using-misty/artifacts).
 
 ## Make a project
 
-1. Open **Projects** in the sidebar and select **New project**.
+1. Open **Projects** in the sidebar, open the project picker at the top of its rail, and choose **New project**.
 2. Enter a **Name**.
-3. Optionally, enter a **GitHub repository** as `owner/repository`, or paste its GitHub address.
-4. Select **Create project**.
+3. Select **Create project**.
 
-Misty makes the project's key from its name (the first letters of its words, or its first three letters), so tasks read `WEB-31`.
+Misty makes the project's key from its name (the first letters of its words, or its first three letters), so tasks read `WEB-31`. You can change the key later in the project's **Preferences**.
 
-Before keeping a repository, Misty checks it with Git and the GitHub CLI. If they're missing, get them from **Tools** on Explore's **Engines** page ([Explore and apps](/docs/using-misty/explore-and-apps)). If Misty can't reach the repository, select **Sign in to GitHub** and enter the code on GitHub's page.
+Who may make projects is up to the Space's owner, through the roles in the Space's **Preferences**.
 
-### Link a repository later
+The project's menu, at the top of its rail, has **Preferences**, **Memory**, **Labels**, **Copy key**, your other projects, **New project**, **Archive project** and **Delete project**.
 
-Open the project's menu in the Projects rail and choose **Link repository**. Only the person who made the project, the Space's owner, or someone whose role can manage tasks sees it. Once linked, the repository is fixed.
+## Members
 
-The same menu has **Project settings**, **Copy key**, **Move to Space**, **Archive project** and **Delete project**.
+Joining a Space doesn't open its projects. A project's admins add members in **Preferences** › **Members**, with **Add someone from the Space**. The person who made the project is its first admin, and a project always keeps one.
+
+Only members see a project's tasks, agents, memory and artifacts, and the server checks membership on every read and write. Removing a member, or a member leaving the Space, shuts them out at once.
 
 ## Tasks
+
+The rail lists the project's tools: **Tasks** (as a list or a board), **Backlog**, **Schedule** (a calendar or a timeline) and **Artifacts**.
 
 Open a task to set its properties:
 
 - **Status**: Backlog, Todo, In progress, In review, Done or Canceled.
 - **Priority**: Urgent, High, Medium, Low or No priority.
-- **Assignee**: a member who can see the project, or one of the Space's agents.
+- **Assignee**: a member of the project, or one of its agents.
 - **Labels**, **Start date**, **Due date** and **Repeats**.
-- **Subtasks**, with **Add subtask**, plus **Relations** (blocked by, blocks, related), **Links** and **Files**.
+- **Subtasks**, plus **Relations** (blocked by, blocks, related), **Links** and **Files**.
 
-Comments go in the task's **Activity**, under **Leave a comment…**. A checklist lives in the task's description. A project can add its own fields in **Project settings** › **Fields**.
+Comments go in the task's **Activity**. A checklist lives in the task's description. A project can add its own fields and task templates in **Preferences**.
 
 ## Views
 
@@ -49,36 +58,27 @@ Select **Display** (⇧V) to choose a **Layout**: **List**, **Board**, **Calenda
 
 On the board, drag a card to another column to change its status.
 
-## Your own clone
-
-The first time you open a chat in a project, Misty sets up your copy:
-
-- **With a repository**: Misty checks for Git, then whether your GitHub account can reach the repository. It offers **Get Git**, **Get GitHub CLI** or **Sign in to GitHub** for whatever is missing. Then select **Choose folder** and Misty clones the repository there, or choose **Use a clone I have**.
-- **Without a repository**: select **Choose folder** to pick the folder on this computer the project's chats work in.
-
-Your clone or folder stays on your computer and is never shared through the Space. Each chat in a project with a repository works on its own branch, `misty/<thread>`, in a Git worktree of your clone.
-
-The GitHub CLI signs in through GitHub's own browser sign-in, so Misty holds no GitHub keys and registers nothing with GitHub.
-
 ## Give a task to an agent
 
-Set the task's **Assignee** to one of the Space's agents. The agent starts at once in a thread named after the task, working in the project's clone. If you don't have a clone yet, Misty asks for one first.
+Set the task's **Assignee** to one of the project's agents. The agent starts at once in a new thread of its agent channel, named after the task, with a working folder of its own, running on your computer.
 
-The task's **Work** section then links the agent's thread and, once it opens one, its pull request. Nothing lands by itself: you commit, push and merge when you choose.
+The task's **Work** section links the agent's thread. What the agent makes stays in its outputs on your computer until you or the agent add it to the project's artifacts; what the thread adds to artifacts then shows on the task. See [Chats](/docs/using-misty/chats).
 
-## Pull requests move tasks
+## Memory
 
-A pull request that names a task's key in its title, body or branch is linked to that task:
+Open **Memory** from the project's menu. The project keeps its own memory, gathered from every member, beside each agent's: every agent in the project reads it before it starts.
 
-| When | The task moves |
-| --- | --- |
-| The pull request opens (not as a draft) | From Backlog or Todo to **In progress** |
-| A review is requested | To **In review** |
-| It merges and says "Fixes WEB-31" | To **Done** |
+When you make a project, Misty starts its memory with a topic called **How we work**. It holds the team's own rules for its agents, with sensible defaults:
 
-Any of fix, fixes, fixed, close, closes, closed, resolve, resolves or resolved before the key closes the task on merge. A merge without one of these words leaves the task where it is.
+- **Artifacts**: when agents add their outputs to artifacts (by default, only when a person asks), and how they name and organize them.
+- **Asking first**: what an agent checks with a person before doing it.
+- **Format and tone**: the formats to make, which app opens what, and how to write.
+- **Working together**: whether agents check with each other before starting work another agent may already be doing, and how they hand work on.
 
-To change these moves, open **Project settings** and set **Pull request opened** and **Pull request merged** to a column, or **Don't move**.
+Any member can change it, and every agent in the project follows it. See [Agents and engines](/docs/using-misty/agents-and-engines#how-agents-behave).
 
-> [!NOTE]
-> Misty reads a project's pull requests through the GitHub CLI of whoever in the Space has Projects open, so tasks move while someone is looking.
+## Privacy
+
+A project's artifacts, memory and the notes its agents send each other are sealed on members' computers with the project's own key before they reach the server, so the server keeps them without being able to read them. Each member's computers hold that key once they're confirmed: a new computer is confirmed by another of your computers, or with your recovery key (**Settings** › **Profile**).
+
+Tasks and the agents' definitions are stored on the server like a channel's messages.

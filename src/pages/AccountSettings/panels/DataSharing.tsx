@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { FieldError, SkeletonList, Switch } from "@misty/ui";
+import { FieldError, PaneLoading, Switch } from "@misty/ui";
 
 import { DesktopSettingsRow } from "@/components/settings";
 import {
@@ -86,14 +86,7 @@ export function DataSharing() {
 
   if (!settings) {
     return (
-      <SkeletonList
-        label="Preferences"
-        variant="settings"
-        rows={PREFERENCES.length}
-        lines={2}
-        trailing="switch"
-        rowClassName="px-5"
-      />
+      <PaneLoading label="Preferences" inline />
     );
   }
 

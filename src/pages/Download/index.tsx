@@ -10,7 +10,7 @@ import {
   DisclosureButton,
   DisclosureList,
   InlineLink,
-  Skeleton,
+  PaneLoading,
   Text,
 } from "@misty/ui";
 
@@ -102,13 +102,7 @@ export default function Download() {
       <h1 className="pb-10 text-center marketing-heading text-foreground">Download</h1>
 
       {releases.status === "loading" ? (
-        <div aria-hidden="true" className="grid gap-4 pt-5">
-          <Skeleton className="h-7 w-40" />
-          <div className="grid gap-4 md:grid-cols-2">
-            <Skeleton className="h-40 rounded-xl" />
-            <Skeleton className="h-40 rounded-xl" />
-          </div>
-        </div>
+        <PaneLoading label="Loading releases" inline />
       ) : releases.status === "none" ? (
         <DisclosureList>
           <Disclosure title="No releases yet" defaultOpen>

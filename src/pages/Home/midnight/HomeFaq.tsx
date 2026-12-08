@@ -22,7 +22,7 @@ const START: Faq[] = [
   },
   {
     q: "Can my agent edit photos and videos?",
-    a: "Yes. Open a photo or a video in a space's Media and ask in its Agent tab: cut the pauses, add captions, cut to the beat of a song, add an animated title, or brighten and crop a batch of photos. Each change shows as it lands and can be undone. Your own agent does the work, so there's no separate AI editing plan to pay for.",
+    a: "Yes. Get a photo or video app from Explore, open the picture or clip from your project's artifacts, and ask your agent: it works in the app beside you, and each change shows as it lands. Your own agent does the work, so there's no separate AI editing plan to pay for.",
   },
   {
     q: "Which computers does Misty run on?",
@@ -32,7 +32,7 @@ const START: Faq[] = [
 const TRUST: Faq[] = [
   {
     q: "Can Misty read my data?",
-    a: "Agents, their model calls and their chats stay on your computer. A Misty server stores your spaces, with their messages and files, and your account details, and whoever runs it can read them. On Misty Cloud, that's us. There are no ads, analytics or data sales.",
+    a: "Agents, their model calls and their chats stay on your computer. A Misty server stores your spaces, with their messages and tasks, and your account details, and whoever runs it can read them. On Misty Cloud, that's us. A project's artifacts and memory are sealed with the project's own key, so the server can't read them. There are no ads, analytics or data sales.",
   },
   {
     q: "Can an agent act without asking me?",
@@ -40,7 +40,7 @@ const TRUST: Faq[] = [
   },
   {
     q: "Do my files go through your servers?",
-    a: "It depends on where the file is. Moving a file between your own computers doesn't: they connect directly, on the same network or through a public tunnel. Files you add to a space's Media are stored on your server, which on Misty Cloud is ours.",
+    a: "Only the ones you share. Your own files, and what your agents make in their chats, stay on your computer. A file goes to your server only when you attach it to a message in a channel, or when you or an agent add it to a project's artifacts. On Misty Cloud that server is ours, and artifacts are sealed so we can't read them.",
   },
 ];
 

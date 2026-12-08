@@ -7,13 +7,13 @@ export function PrivacyPanel() {
       <Section title="Data">
         <div className={`${customRowClass} flex flex-col gap-2`}>
           <p className="text-control font-medium text-foreground">
-            Private Files and shared space content are handled differently.
+            Your files stay on your computer.
           </p>
           <p className="text-control leading-relaxed text-muted-foreground">
-            Private Files operations stay local unless you connect a provider or
-            explicitly add content to a space. Shared Media content is stored
-            for that space, and agents may use context you are permitted to
-            access.
+            Your chats with agents, what they make in them, and the folders you
+            lend them stay on this computer. Only what you or an agent adds to a
+            project's artifacts is stored for that project's members, and agents
+            may use what you are permitted to access.
           </p>
         </div>
       </Section>

@@ -1,4 +1,4 @@
-import { FileText, FlaskConical, GitPullRequest, Newspaper } from "lucide-react";
+import { FileText, Newspaper, SquareKanban } from "lucide-react";
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { Chapter } from "./Chapter";
 import { usePinnedSteps } from "./use_pinned_steps";
@@ -22,20 +22,20 @@ const USE_CASES: readonly UseCase[] = [
     thread: [
       { from: "Priya", text: "Where are we on the launch? I was out Friday." },
       { from: "Alex's agent", engine: "claude", text: "From #launch and Gmail: the landing copy is approved, the press embargo moved to Oct 27, and Sam owns the support FAQ." },
-      { from: "Sam", text: "The FAQ draft is in Files if anyone wants to check it." },
+      { from: "Sam", text: "The FAQ draft is in our artifacts if anyone wants to check it." },
     ],
     result: { icon: <FileText size={16} />, name: "Launch plan", note: "Updated with this week's changes" },
   },
   {
-    title: "Ship a fix together.",
-    note: "One person reports it, an agent fixes it, another reviews it.",
+    title: "Turn feedback into tasks.",
+    note: "An agent sorts what customers said, and the team picks up the work.",
     space: "Product", members: "Sam, Priya, Alex and 1 agent",
     thread: [
-      { from: "Sam", text: "Signups with a + in the email are failing." },
-      { from: "Priya's agent", engine: "codex", text: "Found it: the email check drops the +. The fix and three tests are ready for review." },
-      { from: "Alex", text: "Looks good. Merging." },
+      { from: "Sam", text: "We got 40 survey replies this week." },
+      { from: "Priya's agent", engine: "codex", text: "Grouped them into five themes and filed a task for each, with the quotes that back it up." },
+      { from: "Alex", text: "I'll take the pricing one." },
     ],
-    result: { icon: <GitPullRequest size={16} />, name: "Allow + in signup emails", note: "Reviewed by Alex" },
+    result: { icon: <SquareKanban size={16} />, name: "5 new tasks", note: "Filed in Product" },
   },
   {
     title: "Write the weekly update as a team.",
@@ -53,11 +53,11 @@ const USE_CASES: readonly UseCase[] = [
     note: "Everyone adds sources, and an agent sums them up for the group.",
     space: "Vendors", members: "Sam, Priya, Alex and 1 agent",
     thread: [
-      { from: "Sam", text: "I added the three pricing pages and two reviews to the Lab." },
+      { from: "Sam", text: "I added the three pricing pages and two reviews to our artifacts." },
       { from: "Priya's agent", engine: "agy", text: "Compared all three on price, limits and support. The cheapest has no SSO, so the second is the best fit." },
       { from: "Alex", text: "SSO is a must. Let's go with the second." },
     ],
-    result: { icon: <FlaskConical size={16} />, name: "Vendor comparison", note: "Notebook with 5 sources" },
+    result: { icon: <FileText size={16} />, name: "Vendor comparison", note: "From 5 sources" },
   },
   {
     title: "Plan a trip with friends.",
@@ -65,10 +65,10 @@ const USE_CASES: readonly UseCase[] = [
     space: "Lisbon trip", members: "Alex, Sam, Priya and 1 agent",
     thread: [
       { from: "Alex", text: "May, six of us, somewhere near the beach?" },
-      { from: "Sam's agent", engine: "claude", text: "Found three houses in Cascais that sleep six for May 14 to 18. Prices and links are in Files." },
+      { from: "Sam's agent", engine: "claude", text: "Found three houses in Cascais that sleep six for May 14 to 18. Prices and links are in our artifacts." },
       { from: "Priya", text: "The second one, for the pool." },
     ],
-    result: { icon: <FileText size={16} />, name: "Cascais, May 14 to 18", note: "Saved to Files" },
+    result: { icon: <FileText size={16} />, name: "Cascais, May 14 to 18", note: "Saved to artifacts" },
   },
 ];
 

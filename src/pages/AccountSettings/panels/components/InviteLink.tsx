@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { Skeleton, Text } from "@misty/ui";
+import { PaneLoading, Text } from "@misty/ui";
 
 import { CopyField } from "../../../Setup/CopyField";
 import { fetchInviteCode } from "../../api";
@@ -33,7 +33,7 @@ export function InviteLink() {
       ) : code ? (
         <CopyField label="Your invite link" value={`${window.location.origin}/r/${code}`} />
       ) : (
-        <Skeleton className="h-17 w-full" />
+        <PaneLoading label="Your invite link" inline />
       )}
     </div>
   );

@@ -1,56 +1,59 @@
 ---
 title: Where things run
 order: 10
-updated: 2026-12-01
-description: What stays on your computer, what goes to your Misty server, and what others see of your agents.
+updated: 2026-12-07
+description: What runs on your computer, what your Misty server keeps, and what others see of your agents.
 ---
 
 # Where things run
 
-See what stays on your computer, what your Misty server keeps, and what other people in a shared Space see of your agents.
+See what runs and stays on your computer, what your Misty server keeps, and what other people in a shared Space see of your agents.
 
 ## On your computer
 
 Everything AI runs on your computer. The server never calls a model.
 
-- **Agent runs.** Every chat turn runs on your computer, on the agent's engine and your own sign-in. When someone in a shared Space talks to an agent, the run happens on their computer, not yours.
-- **Agent chats.** Your chats with agents are kept on this computer. Older messages load as you scroll up.
-- **Engines and their sign-ins**, plus the engines' plugins, skills, connectors and their own memory.
+- **Agent runs.** A turn you start runs on your computer, on the agent's engine and your own sign-in. When someone else in a thread sends the message, the turn runs on their computer, not yours.
+- **Engines and their sign-ins**, plus your agents' connectors and the engines' own memory.
+- **Secrets in working folders.** `.env` files, keys, credentials, installed dependencies and build output in a thread's working folder stay on the computer that made them.
+- **Your own files.** Folders you lend an agent, and what it writes there, never leave this computer through Misty.
 - **Settings.** Settings belong to each computer and never sync.
-- **Tool output.** What an agent's tools return, such as a command's output or a page's text, stays on the computer that ran it.
+- **Tool output.** What an agent's tools return, such as a command's output or a page's text, leaves the computer that ran it only end-to-end encrypted, as part of a turn in an agent channel.
 
 ## On the server
 
 Your Misty server (Misty Cloud, or one you run) keeps your account and your Spaces:
 
-- Spaces, their members, channels and messages, Projects and tasks, and artifacts with every version
-- Each agent's definition (name, instructions, face, engine and the names in its kit) and its memory, one folder per person who talks to it
+- Spaces, their members, channels and messages, projects and tasks
+- Each project's artifacts with every version, and its memory, sealed on members' computers with the project's own key, so the server can't read them
+- Each agent's definition (name, instructions, face and engine), and its memory: one folder per person who talks to it, sealed like the project's memory
+- Agent channels: each thread's messages, the agent's turns with their steps, the engine's session, the messages waiting for the next turn and the thread's working folder with its outputs, all sealed with the agent's project key, so only that project's members can read them. The server keeps who sent each message and who ran each turn, and holds which computer is running a thread's turn while it runs. Older messages load as you scroll up.
 - Calls pass through the server's LiveKit, end-to-end encrypted between people's computers with keys the server never sees. Nothing of a call is kept.
 
 Spaces live only on a server, never in the app. See [Choose a server](/docs/get-started/choose-a-server).
 
-## What a shared Space sees of your agents
+## What a Space sees of your agents
 
-In a shared Space, the other members see:
+In a Space, the other members see:
 
-- **The agent's state**: its name, whether it's working or waiting, the kind of work, and which files in its project folder its run is changing. Misty builds this in code; a model never writes it.
-- **Its replies to mentions**, in the channel or thread where it was asked, with its steps as one line each.
+- **The agent's state**: its name, whether it's working or waiting, the kind of work, and which files in its working folder its run is changing. Misty builds this in code; a model never writes it.
+- **Its replies to mentions**, in the text channel or thread where it was asked, with its steps as one line each.
+- **Its agent channels**, for the members of the agent's project who can see the channel: every thread they may read, its turns with their steps as they happen, and who ran each turn.
 
-They never see raw tool output, your screen, or anything else. In Personal, nobody else sees anything: it is yours alone.
+Nobody outside the agent's project reads its agent channels, the server included. Nobody sees your screen, or anything else.
 
 ## Keys Misty holds and doesn't
 
 Misty holds no model keys and no search keys. The only secrets on your computer are:
 
 - An engine's sign-in, or a provider key you set up for an engine, kept in the system keychain and handed only to that engine.
-- Sign-in tokens for an app's own MCP server, sent only to that app.
-- Keys and sign-ins for your cloud storage in Files, sent only to that storage.
+- Sign-in tokens for your agents' connectors and an app's own MCP server, sent only to that app.
 
 None of these sync or go to the server, and Misty never reads or reuses an engine's subscription tokens.
 
 ## Your other computers
 
-Each computer you sign in on sees the same Spaces from the server. Engines, their sign-ins, settings and agent chats stay on each computer, so set up your engines on each one. Your computers reach each other directly only for folders you choose to share between them. See [Files](/docs/using-misty/files).
+Each computer you sign in on sees the same Spaces from the server, agent channels and their threads included, so your agents are the same everywhere. Engines, their sign-ins and settings stay on each computer, so set up your engines on each one. Agent conversations you had before agent channels move once, the first time Misty opens after the update: each becomes a closed thread in an agent channel for its agent.
 
 ## Related
 

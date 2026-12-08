@@ -1,10 +1,10 @@
-import { AppWindow, Armchair, Bot, Code, FlaskConical, Folder, Hand, History, Layers, MessagesSquare, Package, Plug, Presentation, Puzzle, Users } from "lucide-react";
+import { AppWindow, Armchair, Bot, FileText, Hand, History, Layers, MessagesSquare, Plug, Presentation, Shapes, SquareKanban, Users } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 import { Mark } from "@misty/ui";
 import { Chapter } from "./Chapter";
 import {
-  AgentsApps, AgentsPlugins, AgentsSkills, ChatsHistory, ChatsNeedsYou, ChatsRunning, SpaceAppSession, SpaceApps,
-  SpaceChat, SpaceFiles, SpaceLab, Studio, StudioRoom, StudioTeam, StudioYours,
+  AgentsApps, ChatsHistory, ChatsNeedsYou, ChatsRunning, SpaceAppSession, SpaceApps,
+  SpaceChat, Studio, StudioRoom, StudioTeam, StudioYours,
 } from "./ShotSketches";
 import { BentoTiles, type Feature } from "./Tiles";
 
@@ -35,11 +35,10 @@ function Chats() {
 function Space() {
   return (
     <div className="mist-tile-sheet" aria-hidden="true">
-      <Row index={0} icon={<MessagesSquare size={16} />} name="Chat" note="Group and direct" />
-      <Row index={1} icon={<Folder size={16} />} name="Files" note="On your computer too" />
-      <Row index={2} icon={<FlaskConical size={16} />} name="Lab" note="Notebooks" />
-      <Row index={3} icon={<Code size={16} />} name="Code" note="Projects" />
-      <Row index={4} icon={<AppWindow size={16} />} name="Apps" note="Open source, from GitHub" />
+      <Row index={0} icon={<MessagesSquare size={16} />} name="Chat" note="Channels and calls" />
+      <Row index={1} icon={<SquareKanban size={16} />} name="Projects" note="Tasks, agents and memory" />
+      <Row index={2} icon={<Shapes size={16} />} name="Artifacts" note="Every version kept" />
+      <Row index={3} icon={<AppWindow size={16} />} name="Apps" note="Open source, reviewed" />
     </div>
   );
 }
@@ -50,7 +49,7 @@ function AgentsPage() {
       <Row index={0} icon={<Mark of="gmail" size={16} />} name="Gmail" note="Signed in" />
       <Row index={1} icon={<Mark of="google-docs" size={16} />} name="Google Docs" note="Signed in" />
       <Row index={2} icon={<Mark of="slack" size={16} />} name="Slack" note="Signed in" />
-      <Row index={3} icon={<Puzzle size={16} />} name="Release notes" note="Skill" />
+      <Row index={3} icon={<FileText size={16} />} name="Launch plan.pdf" note="Output" />
     </div>
   );
 }
@@ -70,13 +69,11 @@ const FEATURES: readonly Feature[] = [
   },
   {
     span: 5, sketch: <Space />,
-    title: "Spaces. A group chat, shared files, notebooks and code, plus any open-source app you add, for everyone you invite and their agents.",
+    title: "Spaces. Channels, calls and projects with their tasks, agents and shared artifacts, plus open-source apps where people and agents edit together, live.",
     shots: [
       shot("space-chat.webp", "A Space's group chat", "Chat", <MessagesSquare size={14} />, <SpaceChat />),
-      shot("space-files.webp", "A Space's shared files", "Files", <Folder size={14} />, <SpaceFiles />),
-      shot("space-apps.webp", "Open-source apps added to a Space from GitHub", "Apps", <AppWindow size={14} />, <SpaceApps />),
+      shot("space-apps.webp", "Open-source apps from Misty's registry", "Apps", <AppWindow size={14} />, <SpaceApps />),
       shot("space-app-session.webp", "An agent working in DeckCraft beside its person", "In an app", <Presentation size={14} />, <SpaceAppSession />),
-      shot("space-lab.webp", "A notebook in a space's Lab", "Lab", <FlaskConical size={14} />, <SpaceLab />),
     ],
   },
   {
@@ -90,11 +87,9 @@ const FEATURES: readonly Feature[] = [
   },
   {
     span: 7, sketch: <AgentsPage />,
-    title: "The Agents page. The apps your agents sign in to and the skills they learn, in one place.",
+    title: "Activity. Where each agent works, the apps it's connected to, what it made and what it changed, one click from its chat.",
     shots: [
-      shot("agents-apps.webp", "Apps your agents are signed in to", "Apps", <Plug size={14} />, <AgentsApps />),
-      shot("agents-skills.webp", "Skills your agents have learned", "Skills", <Puzzle size={14} />, <AgentsSkills />),
-      shot("agents-plugins.webp", "Plugins that add apps and skills for your agents", "Plugins", <Package size={14} />, <AgentsPlugins />),
+      shot("agents-apps.webp", "Apps an agent is connected to", "Connectors", <Plug size={14} />, <AgentsApps />),
     ],
   },
 ];

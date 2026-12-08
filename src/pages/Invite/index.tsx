@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 
 import { SiteLink } from "@/components/SiteLink";
-import { Button, Skeleton } from "@misty/ui";
+import { Button, PaneLoading } from "@misty/ui";
 import { apiBase } from "@/lib/api_base";
 import AuthCard from "../Auth/AuthCard";
 import AuthShell from "../Auth/AuthShell";
@@ -53,7 +53,7 @@ export default function Invite() {
 
   const title =
     inviter === undefined ? (
-      <Skeleton aria-label="Loading who invited you" className="mx-auto h-9 w-72 max-w-full" />
+      <PaneLoading label="Loading who invited you" row />
     ) : inviter ? (
       `${inviter} invited you to Misty`
     ) : (

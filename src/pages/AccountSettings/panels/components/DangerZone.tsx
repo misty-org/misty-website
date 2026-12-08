@@ -66,7 +66,7 @@ export function DangerZone({ onDeleted }: { onDeleted: () => void }) {
   return (
     <div className={`${customRowClass} flex flex-col gap-3`}>
       <Text wrap size="control" tone="muted">
-        Deleting your account removes your profile, private files, and space
+        Deleting your account removes your profile, your files in Spaces, and space
         memberships after a 30-day recovery window. This cannot be undone once
         the window closes.
       </Text>

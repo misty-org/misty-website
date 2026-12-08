@@ -349,9 +349,9 @@ const sections: LegalSectionDef[] = [
     body: (
       <p>
         Misty can install and run AI tools made by others, such as Claude Code
-        and Codex, open websites in its browser for agents, add plugins and
-        skills, and connect to apps and services you sign in to, such as
-        Gmail, Slack, and Google Calendar. Those tools, websites, plugins, apps, and services
+        and Codex, open websites in its browser for agents, and connect your
+        agents to apps and services you sign in to, such as
+        Gmail, Slack, and Google Calendar. Those tools, websites, apps, and services
         are run by others under their own terms and privacy policies. We don't control or review them and
         aren't responsible for their content, security, availability, or what
         they do with your data, including any malware, phishing, or other harm

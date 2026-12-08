@@ -2,7 +2,7 @@ import { Check } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
 import { PublicPage } from "@/components/marketing";
-import { Button, Disclosure, DisclosureList, InlineLink, SkeletonControl, Text } from "@misty/ui";
+import { Button, Disclosure, DisclosureList, InlineLink, PaneLoading, Text } from "@misty/ui";
 import { marketingCopy } from "@/content/marketing_copy";
 import { DISCORD_URL, SUBSCRIPTION_SETTINGS_PATH, SUPPORT_EMAIL } from "@/lib/site";
 import { usePlanCheckout } from "./use_plan_checkout";
@@ -148,7 +148,7 @@ function PaidAction({
   yearly: boolean;
 }) {
   if (checkout.checking) {
-    return <SkeletonControl kind="button" className="h-9 w-40" />;
+    return <PaneLoading label="Checking your plan" row />;
   }
   if (checkout.plan === "pro" || checkout.plan === "max") {
     return (

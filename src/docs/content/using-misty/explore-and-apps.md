@@ -1,54 +1,47 @@
 ---
 title: Explore and apps
 order: 8
-updated: 2026-12-01
+updated: 2026-12-07
 ---
 
 # Explore and apps
 
-Get apps, skills, plugins, MCP servers, engines and models from Explore, then open apps and work in them with your agents.
+Get open-source apps from Explore, then open them and work in them with other people and your agents.
 
 ## Explore
 
-Open **Explore** in the sidebar, or press ⌘⇧E (Ctrl+Shift+E on Windows). Its rail lists what you can get:
+Open **Explore** in the sidebar, or press ⌘⇧E (Ctrl+Shift+E on Windows). Explore is a store of apps: reviewed, open-source apps that run inside Misty, to get, open and uninstall.
 
-- **All**: featured picks, then apps, popular skills, plugins and MCP servers.
-- **Apps**: open-source apps that run inside Misty.
-- **Skills**, **Plugins** and **MCP**: add-ons for your engines.
-- **Engines**: Claude Code, Codex and the rest, plus the **Tools** Misty uses, such as Git and the GitHub CLI.
-- **Installed**: what you have, what's downloading and what has **Updates**, with **Update all** when several are ready.
-
-Use the search field at the top, or the sort and filter buttons beside it. Select **See all** to see a whole section.
+- Browse apps by category, or use the search field at the top and the sort and filter buttons beside it. Select **See all** to see a whole section.
+- **Installed** shows the apps you have, what's downloading and what has **Updates**, with **Update all** when several are ready.
 
 Everything in Explore comes from Misty's registry: one open, reviewed list. Explore shows nothing from anywhere else. See [How the registry works](/docs/registry/how-it-works).
 
-## Get something
-
-Each item ends in one action when there's something to do: **Get**, **Update**, **Open**, **Sign in** or **Remove**. Select anywhere else on it to open its details, where everything about it lives, including **Remove** (or **Uninstall** for an engine).
-
-- **Skills and plugins** go into each engine on this computer, so every agent on that engine can use them. Install an engine first.
-- **MCP servers** go into each engine's own settings. A hosted one connects when you select **Get**; one that runs on this computer may ask for its settings first.
-- **Engines** show whether they're **Signed in**. Their details have **Sign in**, **Check for updates** and the agents that use them. See [Agents and engines](/docs/using-misty/agents-and-engines).
+Explore has only apps. Engines are set up in **Settings › Agents**, and connectors are added to an agent from its channel's **Activity**. See [Agents and engines](/docs/using-misty/agents-and-engines).
 
 ## Install an app
 
-1. In Explore, open **Apps** and select **Get** on an app.
-2. Misty asks **What {app} can do**. Each line is something it may do in your Spaces, such as opening and saving the Space's files or posting messages.
+1. In Explore, select **Get** on an app.
+2. Misty asks **What {app} can do**. Each line is something it may do in your Spaces, such as opening and saving a project's artifacts or posting messages.
 3. Select **Allow**. The app downloads, and its button turns to **Open**.
+
+Select anywhere else on an app to open its details, where everything about it lives, including **Uninstall**.
 
 Apps are installed on your computer, not in a Space. An update asks again only for anything new it wants to do. While an app runs, it asks once before it uses your camera, microphone or location.
 
-Each app runs from its maker's pinned release, on its own origin, and reaches only the hosts the registry lists for it. Misty runs no server for an app.
+Each app runs from its maker's pinned release, on its own origin, and reaches only the hosts the registry lists for it.
 
-To remove an app, open its details and select **Remove**. What it saved stays in each Space.
+To remove an app, open its details and select **Uninstall**. What it saved stays in each project's artifacts.
 
 ## Open an app
 
-Select **Apps** in the sidebar, or press ⌘⇧A (Ctrl+Shift+A on Windows). Your apps are grouped by what they work on, such as text, canvas, image or timeline. Type to narrow them, and press Return to open the first.
+Open **Search** (⌘T) to see every app, grouped by what it works on, such as text, canvas, image or timeline. Type to narrow them, and press Return to open one.
 
-An app opens in the Space the window shows, and works with that Space's [artifacts](/docs/using-misty/artifacts). **Add app** at the end opens Explore's apps.
+An app opens in the Space the window shows, and works with its projects' [artifacts](/docs/using-misty/artifacts). **Get apps** at the end opens Explore.
 
-## Agents in apps
+## Work together in an app
+
+Open an artifact in an app, and everyone who opens it, people and agents, edits the same document live. Each save is a new version of the artifact.
 
 Your agents can work in an app's page beside you. Each agent has its own pointer, wearing its face and name, with a line saying what it's doing.
 
@@ -58,4 +51,4 @@ While an agent works, the page glows in its color and holds your clicks and typi
 - **Take over**: gives the page back to you.
 - **Stop**: stops the agents and they leave the app.
 
-People in the same Space work in an app together through its live documents, each on their own copy. Nothing of one person's screen goes to another.
+Nothing of one person's screen goes to another: each person works on their own copy of the live document.

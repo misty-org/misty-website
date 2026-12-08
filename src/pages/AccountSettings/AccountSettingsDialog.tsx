@@ -7,7 +7,7 @@ import {
   DialogDescription,
   DialogTitle,
   ErrorState,
-  SkeletonList,
+  PaneLoading,
 } from "@misty/ui";
 import { AccountPanel } from "./panels/AccountPanel";
 import { PrivacyPanel } from "./panels/PrivacyPanel";
@@ -80,7 +80,7 @@ export function AccountSettingsDialog({
                 onDeleted={finishDeletion}
               />
             ) : loading ? (
-              <SkeletonList label="Account details" variant="settings" rows={3} trailing="field" />
+              <PaneLoading label="Account details" inline />
             ) : (
               <ErrorState
                 inline

@@ -1,7 +1,7 @@
 ---
 title: Make your first agent
 order: 3
-updated: 2026-12-01
+updated: 2026-12-07
 description: Set up an engine, make an agent on it, and give it its first task.
 ---
 
@@ -16,8 +16,7 @@ engine is already installed and you can start at step 2.
 An engine is the AI tool your agent runs on, such as Claude Code, Codex or Antigravity. It runs on your computer
 under your own sign-in.
 
-1. Open **Settings › Engines** and go to **Installed**. You can also find engines in **Explore** under
-   **Engines**.
+1. Open **Settings › Agents** and go to **Installed**.
 2. Next to the engine you want, select **Install**.
 3. Select **Sign in to** the engine and sign in on its maker's page.
 4. Wait until the engine shows **Ready**. If it doesn't, select **Check again**.
@@ -25,11 +24,11 @@ under your own sign-in.
 </Step>
 <Step title="Make an agent">
 
-1. Open your profile card from your name at the foot of the sidebar and choose **Friends**.
-2. Select **New agent**.
+1. Select **Create channel** beside the channel list and choose **Agent**.
+2. In the agent picker, choose **New agent**, then pick the project it belongs to.
 3. Pick its **Engine**. Only engines installed on this computer can be picked.
-4. Give it a **Name**.
-5. Select **Create agent**. Its chat opens.
+4. Give it a **Name** and select **Create agent**.
+5. Name the channel and create it. It shows in the sidebar with the agent's face, and opens.
 
 </Step>
 <Step title="Give it instructions and a face">
@@ -37,7 +36,7 @@ under your own sign-in.
 Instructions tell the agent how to work and what to know about you. The agent's face is how it shows up in
 chats, lists and calls, the same way a person's does.
 
-1. In the agent's chat, open its profile from the chat's tools and select **Edit agent**.
+1. In the agent's channel, open **Activity** (⇧⌘A) and select the agent at the top to open its settings.
 2. Point at the face at the top and select **Change face**.
 3. Write its **Instructions**.
 4. Under **Engine**, you can also change its engine or model.
@@ -46,11 +45,11 @@ chats, lists and calls, the same way a person's does.
 </Step>
 <Step title="Send a task">
 
-1. Type what you want done in the message box at the foot of the chat, such as "List the biggest files in my
-   Downloads folder."
+1. Type what you want done in the message box at the foot of the channel, such as "Write a one-page plan for
+   our team offsite."
 2. Press Enter to send. Shift+Enter starts a new line.
-3. The agent works on your computer. Each run of steps folds behind one line you can open, and the line under
-   the turn says what it's doing now.
+3. The agent works on your computer, and everyone in the thread watches it. Each run of steps folds behind one
+   line you can open, and the line under the turn says what it's doing now.
 4. To stop it, select **Stop response**.
 
 </Step>
@@ -58,7 +57,7 @@ chats, lists and calls, the same way a person's does.
 
 <Callout kind="tip">
 
-If the agent's engine isn't ready on this computer, the chat says so above the message box ("Codex isn't signed
+If the agent's engine isn't ready on this computer, the channel says so above the message box ("Codex isn't signed
 in", for example) with **Install** or **Sign in to** the engine next to it. You can send once the engine is
 ready.
 
@@ -66,12 +65,16 @@ ready.
 
 ## Where the agent works
 
-A chat works in its own scratch folder in Misty's data folder, unless you start it in a project or pick a folder
-on your computer. The engine runs in its own no-asking mode inside its sandbox, writing only to that folder. To
-use another of the engine's modes for a chat, type `/permissions`.
+Every thread works in a folder of its own, which you never need to see. It follows the thread to whichever
+computer runs its next turn, end-to-end encrypted on the Space's server. What the agent makes for you lands in its
+**Outputs**, under **Activity**, and becomes one of the project's artifacts only when you add it. To let it work in one of your own folders, lend it the folder
+([Your files](/docs/using-misty/your-files)).
+
+The engine runs in its own no-asking mode inside its sandbox, writing only to the thread's folder and the folders
+you lent it. To use another of the engine's modes for a thread, type `/permissions`.
 
 ## Next steps
 
 - [Agents and engines](/docs/using-misty/agents-and-engines) covers engines, models and the default engine.
-- [Chats](/docs/using-misty/chats) covers threads, attachments, rewinding and handing off.
+- [Agent channels](/docs/using-misty/chats) covers threads, turns, attachments, rewinding and handing off.
 - [Spaces and calls](/docs/using-misty/spaces-and-calls) covers working with other people and their agents.

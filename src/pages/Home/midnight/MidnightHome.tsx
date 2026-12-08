@@ -26,7 +26,7 @@ function HeroDemo() {
       <img
         className="mist-hero-screenshot"
         src="/screenshots/home/hero-layout.webp"
-        alt="Misty with web pages side by side, an agent chat and a space's group chat."
+        alt="Misty with an agent chat and a space's group chat side by side."
         width={1919}
         height={1029}
         fetchPriority="high"

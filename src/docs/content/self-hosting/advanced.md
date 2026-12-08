@@ -69,7 +69,7 @@ curl -s -H "Authorization: Bearer $token" "http://127.0.0.1:8081/operator/v1/acc
 curl -s -X POST -H "Authorization: Bearer $token" "http://127.0.0.1:8081/operator/v1/accounts/ACCOUNT_ID/setup-key"
 ```
 
-- `POST /operator/v1/accounts` with an `email`, and optional `limits`, creates an account. Limits are `storage_bytes`, `devices`, `shared_spaces`, `space_members`, `spaces`, `upload_bytes`, `friend_requests_per_day`, `integrations_per_space` and `tasks_per_space`, each unlimited unless set.
+- `POST /operator/v1/accounts` with an `email`, and optional `limits`, creates an account. Limits are `storage_bytes`, `devices`, `shared_spaces`, `space_members`, `spaces`, `upload_bytes`, `integrations_per_space` and `tasks_per_space`, each unlimited unless set.
 - Creating an account, or `POST …/setup-key`, returns a single-use `setup_link`. Send it to the person: the same link sets a first password or resets a forgotten one. With [email](/docs/self-hosting/server-settings) on, the server sends it for you.
 - `PATCH …/accounts/ACCOUNT_ID` changes limits, and `…/suspend`, `…/resume` and `…/close` suspend, resume and close an account. A closed account is read-only, then deleted with its data after the given number of days unless it is resumed.
 

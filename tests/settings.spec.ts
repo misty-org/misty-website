@@ -153,7 +153,7 @@ for (const theme of ["light", "dark"] as const) {
     ).toBeVisible();
     await expect(
       dialog.getByText(
-        "Private Files and shared Space content are handled differently.",
+        "Your files stay on your computer.",
       ),
     ).toBeVisible();
     expect(await dialog.innerText()).not.toMatch(/\b(?:max|mika|credits?)\b/i);

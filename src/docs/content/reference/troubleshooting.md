@@ -14,7 +14,7 @@ Find the message or problem you see, then follow the fix. If nothing here helps,
 
 ### An engine doesn't show Ready
 
-1. Open **Settings › Engines** and go to **Installed**.
+1. Open **Settings › Agents** and go to **Installed**.
 2. If the engine isn't installed, select **Install**.
 3. Select **Sign in to** the engine and sign in on its maker's page.
 4. Select **Check again**.
@@ -27,7 +27,7 @@ run Misty's own work, such as Claude Code or Codex.
 ### An engine shows "Can't run Misty's own work"
 
 That engine can't be your default engine, because the default needs to take images, use Misty's tools and search
-the web. Agents can still run on it. Pick another engine as **Default engine** in **Settings › Engines**.
+the web. Agents can still run on it. Pick another engine under **Engine** in **Settings › Agents**.
 
 ### A chat says the engine "isn't installed" or "isn't signed in"
 

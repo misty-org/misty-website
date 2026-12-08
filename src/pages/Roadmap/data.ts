@@ -22,19 +22,15 @@ export const phases: RoadmapPhase[] = [
       },
       {
         title: "Space chat",
-        description: "Shared, group, and direct messages.",
+        description: "Text channels, voice channels and private categories.",
       },
       {
-        title: "Lab and Code",
-        description: "Notebooks from your sources, and your projects.",
+        title: "Projects",
+        description: "Members, tasks, agents, memory and artifacts.",
       },
       {
         title: "Artifacts",
-        description: "Everything your agents make, with every version kept.",
-      },
-      {
-        title: "Private files",
-        description: "Local and connected files stay private until shared.",
+        description: "A project's shared files, with every version kept.",
       },
       {
         title: "Public desktop builds",
@@ -52,7 +48,7 @@ export const phases: RoadmapPhase[] = [
       },
       {
         title: "Open-source apps",
-        description: "Added to a space from their GitHub link.",
+        description: "From Misty's reviewed registry, edited together live.",
       },
       {
         title: "Slack and Notion connections",
