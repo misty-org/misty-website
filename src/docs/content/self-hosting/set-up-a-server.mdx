@@ -1,7 +1,7 @@
 ---
 title: Set up a server
 order: 2
-updated: 2026-12-02
+updated: 2026-12-11
 ---
 
 # Set up a server
@@ -11,6 +11,7 @@ Install your own Misty server and connect the app to it. You write the server's 
 ## Before you start
 
 - Read [Overview](/docs/self-hosting/overview) for what you need: an always-on computer with Docker and Compose v2, Git, a domain on Cloudflare and a Google Cloud account.
+- Make sure the computer's disk is encrypted. The database keeps most of what people store in the clear ([Stored data](/docs/self-hosting/overview#stored-data)).
 - Pick the server's hostname on your Cloudflare domain, such as `misty.example.com`. The app will reach the server at `https://misty.example.com`.
 
 ## The settings folder
@@ -109,7 +110,7 @@ Setup logs `ready: https://` and your hostname once Cloudflare is set up. When t
 </Step>
 <Step title="Keep a copy of the secrets">
 
-The first start makes the server's root secret. Copy it off the server now, as [Advanced options](/docs/self-hosting/advanced) shows. Without it, a lost server can't read its own data.
+The first start makes the server's root secret. Copy it off the server now, as [Advanced options](/docs/self-hosting/advanced) shows, and keep the copy secret. Without it, a lost server can't read its own data, agent channels included.
 
 </Step>
 <Step title="Connect the app">

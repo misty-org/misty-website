@@ -1,7 +1,7 @@
 ---
 title: Agents and engines
 order: 1
-updated: 2026-12-07
+updated: 2026-12-11
 description: Make agents, pick the engines they run on, connect them to apps, and shape how they work.
 ---
 
@@ -78,17 +78,17 @@ Connector sign-ins stay on your computer, in your system keychain. Anyone else w
 
 How an agent works comes from three places. When they disagree, the first wins over the second, and the second over the third.
 
-1. **Misty's own rules**, which always hold: the agent puts what it makes for you in its outputs; it never overwrites a newer version of an artifact; sending, posting, deleting and paying through a connected app ask first; and a folder you lend it stays yours, with nothing written there shared.
-2. **The project's memory**: how the team works, shared by every member. It starts with the **How we work** topic, which says when agents add their outputs to artifacts, what they check with a person first, the formats and tone to use, and how agents work together. See [Projects](/docs/using-misty/projects#memory).
-3. **The agent's memory for you**: how you like to work with it, kept in your own folder of its memory.
+1. **Misty's own rules**, which always hold: the agent puts what it makes for you in its outputs; it never overwrites a newer version of an artifact; sending, posting, deleting and paying through a connected app ask first; and a folder you give it stays yours, with nothing written there shared.
+2. **The agent's instructions**, set by whoever made it.
+3. **Its memory in the channel**: how you like to work with it, kept in your own folder of its memory.
 
-When the project's memory and a note of yours disagree, the agent asks you which holds.
+When its instructions and a note of yours disagree, the agent asks you which holds.
 
 ## Memory and recall
 
-Each agent keeps a memory in its project, one folder for each person who talks to it. While it works for you, the engine writes what it learns into your folder; it reads everyone's folders, and the project's own memory, before it starts.
+Each agent keeps a memory in each of its channels, one folder for each person who talks to it there. While it works for you, the engine writes what it learns into your folder; it reads everyone's folders in the channel before it starts. A project has no memory of its own.
 
-To see it, select **Memory** in an agent channel's **Activity**, or open **Memory** from the project's menu. Topics are listed by who saved them: the project's, then each agent's, then each person's. Select a topic to read it, see who saved it and when, and **Edit** or **Delete** it. Every member of the project can open and edit any folder.
+To see it, select **Memory** in an agent channel's **Activity**. Select a topic to read it, see who saved it and when, and **Edit** or **Delete** it. Everyone who can read the channel can open and edit any folder in it.
 
 An agent can also *recall*: search its own memory and the threads of its channels that this computer has opened. Recall never reaches another agent's memory or threads.
 

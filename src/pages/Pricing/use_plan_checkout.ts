@@ -5,7 +5,7 @@ import { useAuth } from "@/AuthContext";
 import { fetchAccountProof, postProofForm } from "@/lib/account_proof";
 import { CLOUD_CHECKOUT_URL, SUBSCRIPTION_SETTINGS_PATH } from "@/lib/site";
 import { fetchSubscription } from "@/pages/AccountSettings/api";
-import { isCheckoutPlan, type CheckoutPlan, type PlanId } from "./plans";
+import { isCheckoutPlan, isPaidPlan, type CheckoutPlan, type PlanId } from "./plans";
 
 export function usePlanCheckout() {
   const { user, sessionReady } = useAuth();
@@ -25,7 +25,7 @@ export function usePlanCheckout() {
       if (live) setCurrent({ account, plan });
     };
     fetchSubscription().then(
-      (state) => answer(state.subscribed && state.plan && state.plan !== "free" ? state.plan : "free"),
+      (state) => answer(state.subscribed && isPaidPlan(state.plan) ? state.plan : "free"),
       () => answer("free"),
     );
     return () => {
@@ -62,7 +62,7 @@ export function usePlanCheckout() {
     if (checking || resumed.current || !isCheckoutPlan(asked)) return;
     resumed.current = true;
     if (!user) navigate("/signin", { replace: true, state: { from: `/pricing?checkout=${asked}` } });
-    else if (plan === "pro" || plan === "max") navigate(SUBSCRIPTION_SETTINGS_PATH, { replace: true });
+    else if (isPaidPlan(plan)) navigate(SUBSCRIPTION_SETTINGS_PATH, { replace: true });
     else void Promise.resolve().then(() => start(asked));
   }, [checking, navigate, plan, searchParams, start, user]);
 

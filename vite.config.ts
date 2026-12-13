@@ -86,10 +86,12 @@ export default defineConfig(({ command, mode }) => {
             "/api": {
               target: proxyTarget,
               changeOrigin: true,
+              xfwd: true,
             },
             "/v1": {
               target: proxyTarget,
               changeOrigin: true,
+              xfwd: true,
             },
           }
         : undefined,

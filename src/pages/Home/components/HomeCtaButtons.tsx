@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { AppleMark, WindowsMark, type MarkIcon } from "@/components/brand/SocialMarks";
 
-import { Button } from "@misty/ui";
+import { Button, cn } from "@misty/ui";
 import { SiteLink } from "@/components/SiteLink";
-import { cn } from "@/lib/utils";
 import { detectDownloadPlatform } from "@/pages/Download/detect_platform";
 import { useReleases, type PlatformName } from "@/pages/Download/releases";
 

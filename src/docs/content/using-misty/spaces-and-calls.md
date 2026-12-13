@@ -74,7 +74,7 @@ During a call the bar under the people has **Mute**, **Deafen**, **Turn camera o
 A screen is shared only when you select **Share screen**. Right-click someone in a call to **Mute for me**; moderators also see **Mute for everyone** and **Remove from call**.
 
 > [!NOTE]
-> Calls are end-to-end encrypted between the computers in the call, with keys the server never sees. They run through the Space's own server, and nothing of a call is kept.
+> Calls run through the Space's own server. They're encrypted in transit but not end-to-end, so whoever runs that server could access a call while it's happening. On Misty Cloud, that's Misty. Nothing of a call is kept.
 
 ## The Space menu
 

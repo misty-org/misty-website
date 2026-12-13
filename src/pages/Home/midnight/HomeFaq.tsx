@@ -10,7 +10,7 @@ type Faq = { q: string; a: ReactNode };
 const START: Faq[] = [
   {
     q: "Is Misty free?",
-    a: <>Yes. Misty is free and open source under the GNU AGPL-3.0, with every feature included, on Misty Cloud or your own server. Pro adds storage for $10 a month and Max for $20. AI is never charged for, because it runs on your own models. See <Link to="/pricing">pricing</Link>.</>,
+    a: <>Yes. Misty is free and open source under the GNU AGPL-3.0, with every feature included, on Misty Cloud or your own server. Plus and Pro add storage, every Core model and unlimited calls, from $8 a month. Your agents run on your own engines, so Misty never charges for them. See <Link to="/pricing">pricing</Link>.</>,
   },
   {
     q: "Do I need an account?",
@@ -22,7 +22,7 @@ const START: Faq[] = [
   },
   {
     q: "Can my agent edit photos and videos?",
-    a: "Yes. Get a photo or video app from Explore, open the picture or clip from your project's artifacts, and ask your agent: it works in the app beside you, and each change shows as it lands. Your own agent does the work, so there's no separate AI editing plan to pay for.",
+    a: "Yes. Open a photo or video app, open the picture or clip from your project's artifacts, and ask your agent: it works in the app beside you, and each change shows as it lands. Your own agent does the work, so there's no separate AI editing plan to pay for.",
   },
   {
     q: "Which computers does Misty run on?",
@@ -32,15 +32,15 @@ const START: Faq[] = [
 const TRUST: Faq[] = [
   {
     q: "Can Misty read my data?",
-    a: "Agents, their model calls and their chats stay on your computer. A Misty server stores your spaces, with their messages and tasks, and your account details, and whoever runs it can read them. On Misty Cloud, that's us. A project's artifacts and memory are sealed with the project's own key, so the server can't read them. There are no ads, analytics or data sales.",
+    a: "Agents and their model calls run on your computer. A Misty server stores your spaces, with their messages, tasks, artifacts and agent channels, and your account details. It checks who may see each thing, but nothing is end-to-end encrypted, calls included, so whoever runs it can read what it stores and could access a call while it's happening. On Misty Cloud, that's us, or run your own. There are no ads, analytics or data sales.",
   },
   {
     q: "Can an agent act without asking me?",
-    a: "It depends on the chat's mode. Manual pauses before every change. Auto continues with work inside what you gave the chat and any approvals you chose to remember, and asks you about the rest. Payments ask first, even in Auto, unless you turn that off. You can watch an agent work and take over at any point.",
+    a: "Only as far as its mode allows. Misty has four modes, Supervised, Accept edits, Plan and Full access, each set with the engine's own controls and offered only where the engine can hold the agent to it. A new thread starts in Accept edits: the agent changes files in the thread's working folder and the folders you gave it, and asks before running a command or anything else. When it asks, a card waits in its turn until you answer; it never answers itself. Type /permissions to change the mode. Sending, posting, deleting and paying through a connected app always ask first, in every mode. You can stop your turn at any point.",
   },
   {
     q: "Do my files go through your servers?",
-    a: "Only the ones you share. Your own files, and what your agents make in their chats, stay on your computer. A file goes to your server only when you attach it to a message in a channel, or when you or an agent add it to a project's artifacts. On Misty Cloud that server is ours, and artifacts are sealed so we can't read them.",
+    a: "Only the ones you share. Your own folders stay on your computer. A file goes to your server when you attach it to a message in a channel, when you or an agent add it to a project's artifacts, or when an agent makes it in a thread's working folder, which follows the thread between computers. On Misty Cloud that server is ours.",
   },
 ];
 

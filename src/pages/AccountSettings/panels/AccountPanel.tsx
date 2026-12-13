@@ -6,10 +6,11 @@ import { updateUsername, type MeResponse } from "../api";
 import { AvatarUpload } from "./components/AvatarUpload";
 import { DangerZone } from "./components/DangerZone";
 import { InviteLink } from "./components/InviteLink";
+import { Sessions } from "./components/Sessions";
+import { TwoFactor } from "./components/TwoFactor";
 import { SaveFeedback } from "../components/SaveFeedback";
 import {
   customRowClass,
-  GhostRow,
   Row,
   Section,
 } from "../components/SettingsRows";
@@ -105,7 +106,11 @@ export function AccountPanel({
             </InlineLink>
           </Row>
         ) : null}
-        <GhostRow label="Two-factor authentication" value="Coming soon" />
+        <TwoFactor on={Boolean(me.second_factor)} />
+      </Section>
+
+      <Section title="Sessions">
+        <Sessions />
       </Section>
 
       <Section title="Danger">

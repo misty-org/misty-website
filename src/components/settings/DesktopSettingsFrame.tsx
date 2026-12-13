@@ -1,9 +1,7 @@
 import { type ReactNode } from "react";
 import { X, type LucideIcon } from "lucide-react";
 
-import { IconButton, NavGroupHeading, NavList, NavRow, OverflowFadeText, Text } from "@misty/ui";
-
-import { cn } from "@/lib/utils";
+import { cn, IconButton, NavGroupHeading, NavList, NavRow, OverflowFadeText, Text } from "@misty/ui";
 
 interface DesktopSettingsNavEntry<Id extends string = string> {
   id: Id;

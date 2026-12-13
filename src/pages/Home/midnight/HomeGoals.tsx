@@ -109,7 +109,7 @@ const GOALS: readonly Goal[] = [
   },
   {
     title: "Teamwork without the setup",
-    body: "Every space comes with channels, calls and projects, where tasks, agents and shared files live together. Any other tool is a reviewed open-source app from Explore, where people and agents edit the same document live, so your team starts working together in minutes instead of wiring tools together.",
+    body: "Every space comes with channels, calls and projects, where tasks, agents and shared files live together. Any other tool is an open-source app, where people and agents edit the same document live, so your team starts working together in minutes instead of wiring tools together.",
     panel: <TeamPanel />,
   },
   {

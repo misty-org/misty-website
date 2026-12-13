@@ -26,7 +26,7 @@ export const phases: RoadmapPhase[] = [
       },
       {
         title: "Projects",
-        description: "Members, tasks, agents, memory and artifacts.",
+        description: "Members, tasks, agents and artifacts.",
       },
       {
         title: "Artifacts",
@@ -48,7 +48,7 @@ export const phases: RoadmapPhase[] = [
       },
       {
         title: "Open-source apps",
-        description: "From Misty's reviewed registry, edited together live.",
+        description: "Edited together live by people and agents.",
       },
       {
         title: "Slack and Notion connections",

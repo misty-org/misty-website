@@ -12,7 +12,7 @@ How these docs are built and where each page comes from. They are part of the we
 
 | Section | Source |
 | --- | --- |
-| Get started, Using Misty, Self-hosting, Reference, Contributing, Registry | `src/docs/content/<section>/<page>.md` or `.mdx` in misty-website |
+| Get started, Using Misty, Self-hosting, Reference, Contributing | `src/docs/content/<section>/<page>.md` or `.mdx` in misty-website |
 | SDK | `docs/*.md` in [misty-sdk](https://github.com/misty-org/misty-sdk) |
 | Design system | `DESIGN.md` in [misty-ui](https://github.com/misty-org/misty-ui) |
 | Components | `site/content.ts` in misty-ui: each component's live example, props and guidance |

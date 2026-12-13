@@ -36,9 +36,9 @@ function Space() {
   return (
     <div className="mist-tile-sheet" aria-hidden="true">
       <Row index={0} icon={<MessagesSquare size={16} />} name="Chat" note="Channels and calls" />
-      <Row index={1} icon={<SquareKanban size={16} />} name="Projects" note="Tasks, agents and memory" />
+      <Row index={1} icon={<SquareKanban size={16} />} name="Projects" note="Tasks, agents and artifacts" />
       <Row index={2} icon={<Shapes size={16} />} name="Artifacts" note="Every version kept" />
-      <Row index={3} icon={<AppWindow size={16} />} name="Apps" note="Open source, reviewed" />
+      <Row index={3} icon={<AppWindow size={16} />} name="Apps" note="Open source" />
     </div>
   );
 }
@@ -72,7 +72,7 @@ const FEATURES: readonly Feature[] = [
     title: "Spaces. Channels, calls and projects with their tasks, agents and shared artifacts, plus open-source apps where people and agents edit together, live.",
     shots: [
       shot("space-chat.webp", "A Space's group chat", "Chat", <MessagesSquare size={14} />, <SpaceChat />),
-      shot("space-apps.webp", "Open-source apps from Misty's registry", "Apps", <AppWindow size={14} />, <SpaceApps />),
+      shot("space-apps.webp", "Open-source apps", "Apps", <AppWindow size={14} />, <SpaceApps />),
       shot("space-app-session.webp", "An agent working in DeckCraft beside its person", "In an app", <Presentation size={14} />, <SpaceAppSession />),
     ],
   },

@@ -90,7 +90,6 @@ const contentSections: Array<[folder: string, title: string]> = [
   ["self-hosting", "Self-hosting"],
   ["reference", "Reference"],
   ["contributing", "Contributing"],
-  ["registry", "Registry"],
 ];
 
 const inFolder = <T,>(entries: Record<string, T>, folder: string): Record<string, T> =>

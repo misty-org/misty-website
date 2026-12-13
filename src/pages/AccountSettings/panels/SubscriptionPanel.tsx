@@ -21,7 +21,12 @@ import { ACCOUNT_PORTAL_URL } from "@/lib/site";
 import {
   checkoutPlan,
   checkoutPlans,
+  choiceOf,
+  freeCalls,
+  includesLine,
   isCheckoutPlan,
+  isPaidPlan,
+  paidPlans,
   plans,
   type CheckoutPlan,
   type PaidPlanId,
@@ -31,14 +36,11 @@ import {
   changeSubscription,
   fetchSubscription,
   PlanChangeRefused,
+  type CoreUsage,
   type SubscriptionState,
 } from "../api";
-import { failed, longDate, refusalMessages } from "../billing_messages";
+import { callHours, dollars, failed, longDate, refusalMessages } from "../billing_messages";
 import { ErrorRow, Row, Section } from "../components/SettingsRows";
-
-function choiceOf(choice: CheckoutPlan): { plan: PaidPlanId; yearly: boolean } {
-  return { plan: choice.startsWith("max") ? "max" : "pro", yearly: choice.endsWith("_yearly") };
-}
 
 function priceLine(plan: PaidPlanId, yearly: boolean): string {
   return yearly ? `$${plans[plan].yearly} a year` : `$${plans[plan].monthly} a month`;
@@ -60,15 +62,47 @@ function switchDescription(from: CheckoutPlan, to: CheckoutPlan): string {
       ? `You'll pay $${plans[next.plan].yearly} for the year today, less what's left of this month, then $${plans[next.plan].yearly} each year.`
       : `You'll pay $${plans[next.plan].monthly} a month from now on. What's left of your year is credited toward those bills.`;
   }
-  const smaller = next.plan === "pro";
+  const smaller = paidPlans.indexOf(next.plan) < paidPlans.indexOf(now.plan);
   return [
-    `You move to ${name}, with ${storage} of storage, right away, and pay ${priceLine(next.plan, next.yearly)} from now on. What's left of the period you've paid for counts toward it.`,
+    `You move to ${name}, with ${includesLine(next.plan)}, right away, and pay ${priceLine(next.plan, next.yearly)} from now on. What's left of the period you've paid for counts toward it.`,
     smaller
       ? `Nothing is deleted: if you're over ${storage}, you can still open, download and delete everything, but you can't add more until you're under.`
       : "",
   ]
     .filter(Boolean)
     .join(" ");
+}
+
+function CoreSection({
+  plan,
+  core,
+  onRetry,
+}: {
+  plan: PaidPlanId;
+  core: CoreUsage | null | undefined;
+  onRetry: () => void;
+}) {
+  const included = plans[plan].core;
+  return (
+    <Section title="Core">
+      {core ? (
+        <>
+          <Row label="Left this month">
+            {core.allowance_left_cents === null
+              ? "Unlimited"
+              : `${dollars(core.allowance_left_cents)} of ${dollars(included * 100)}`}
+          </Row>
+          <Row label="Spent this month">{dollars(core.spent_cents)}</Row>
+        </>
+      ) : (
+        <ErrorRow
+          title="Your Core usage is unavailable"
+          message="Try again in a few minutes."
+          onRetry={onRetry}
+        />
+      )}
+    </Section>
+  );
 }
 
 export function SubscriptionPanel({ onClose }: { onClose: () => void }) {
@@ -135,14 +169,18 @@ export function SubscriptionPanel({ onClose }: { onClose: () => void }) {
     );
   }
 
-  if (!state.subscribed) {
+  if (!state.subscribed || !isPaidPlan(state.plan)) {
     return (
       <Section title="Plan">
         <Row label="Plan">{plans.free.name}</Row>
-        <Row label="Includes">{`${plans.free.storage} of storage`}</Row>
-        <DesktopSettingsRow
-          label={`More storage: ${plans.pro.storage} with ${plans.pro.name}, ${plans.max.storage} with ${plans.max.name}`}
-        >
+        <Row label="Includes">{includesLine("free")}</Row>
+        <Row label="Core">OpenRouter's free models</Row>
+        {state.core ? (
+          <Row label="Calls this month">
+            {`${callHours(state.core.call_seconds)} of ${freeCalls.hours} hours`}
+          </Row>
+        ) : null}
+        <DesktopSettingsRow label="More storage, every Core model and unlimited calls with Plus or Pro">
           <Button asChild>
             <SiteLink to="/pricing" onClick={onClose}>
               See plans
@@ -153,10 +191,10 @@ export function SubscriptionPanel({ onClose }: { onClose: () => void }) {
     );
   }
 
-  const plan: PaidPlanId = state.plan === "max" ? "max" : "pro";
+  const plan = state.plan;
   const yearly = state.interval === "year";
   const current = checkoutPlan(plan, yearly);
-  const { name, storage } = plans[plan];
+  const { name } = plans[plan];
   const ends = longDate(state.current_period_end);
   const pastDue = state.status === "past_due" || state.status === "unpaid";
 
@@ -164,7 +202,7 @@ export function SubscriptionPanel({ onClose }: { onClose: () => void }) {
     <div className="grid gap-4">
       <Section title="Plan">
         <Row label="Plan">{`${name}, ${yearly ? "yearly" : "monthly"}`}</Row>
-        <Row label="Includes">{`${storage} of storage`}</Row>
+        <Row label="Includes">{includesLine(plan)}</Row>
         <Row label="Billing">{priceLine(plan, yearly)}</Row>
         <Row label={state.cancel_at_period_end ? "Ends on" : "Renews on"}>{ends}</Row>
         <DesktopSettingsRow label="Change plan">
@@ -213,6 +251,8 @@ export function SubscriptionPanel({ onClose }: { onClose: () => void }) {
         )}
       </Section>
 
+      <CoreSection plan={plan} core={state.core} onRetry={() => void load()} />
+
       {error ? (
         <FieldError message={<span role="alert">{error}</span>} className="px-1" />
       ) : null}
@@ -246,7 +286,8 @@ export function SubscriptionPanel({ onClose }: { onClose: () => void }) {
             <AlertDialogTitle>Cancel {name}?</AlertDialogTitle>
             <AlertDialogDescription>
               You keep {name} until {ends}. Then your account moves to Free, with{" "}
-              {plans.free.storage} of storage. Nothing is deleted: if you're over, you can still
+              {plans.free.storage} of storage, Core on OpenRouter's free models and calls up to{" "}
+              {freeCalls.hours} hours a month. Nothing is deleted: if you're over, you can still
               open, download and delete everything, but you can't add more until you're under.
             </AlertDialogDescription>
           </AlertDialogHeader>

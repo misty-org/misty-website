@@ -7,20 +7,20 @@ import {
 
 export const cloudTermsSection: LegalSectionDef = {
   id: "cloud",
-  title: "Pro and Max",
+  title: "Paid plans",
   inShort:
-    "Pro and Max are subscriptions on Misty Cloud, the Misty server we run: each adds storage to your account. We never charge for AI, and you can cancel at any time, effective at the end of the month you've paid for.",
+    "Plus and Pro are subscriptions on Misty Cloud, the Misty server we run: each adds storage and full models for Core, with Core included each month. Core is the only AI we charge for, and you can cancel at any time, effective at the end of the period you've paid for.",
   body: (
     <>
       <p>
         Misty Cloud is a Misty server that we run. Anyone can use it on the
-        Free plan. Pro and Max are paid plans with more storage.
+        Free plan. Plus and Pro are paid plans with more storage and full models for Core.
         You don't need a paid plan to use Misty: the app, Misty Cloud on Free,
         and running your own Misty server are free.
       </p>
       <LegalSubheading>Payment and your account</LegalSubheading>
       <p>
-        Pro and Max are billed monthly or yearly, in advance, in US dollars, through our
+        Plus and Pro are billed monthly or yearly, in advance, in US dollars, through our
         payment processor, Stripe. Sales tax, VAT or GST is added where it
         applies, worked out by Stripe from your billing address. Your billing date is the day of the month you
         subscribed. When you subscribe, you authorize us to charge your payment
@@ -42,8 +42,8 @@ export const cloudTermsSection: LegalSectionDef = {
             subscribe.
           </>,
           "When you reach a limit, Misty Cloud refuses what would go over it, such as a new upload, until you make room. You can always open, download and delete what you have, and the rest of Misty keeps working.",
-          "You can switch between Pro and Max, and between monthly and yearly, in your account settings. A change takes effect right away: a larger one charges the difference for the rest of the billing period, and a smaller one credits it toward your next bills.",
-          "We never charge for AI. Misty hosts no model and doesn't supply model access: AI runs on the models and AI tools you choose, from your own computer, and you pay your provider directly.",
+          "You can switch between Plus and Pro, and between monthly and yearly, in your account settings. A change takes effect right away: a larger one charges the difference for the rest of the billing period, and a smaller one credits it toward your next bills.",
+          "Core, Misty's own assistant, runs on Misty Cloud's model providers. On Free it uses free models only. On a paid plan it can also use the full models, paid for as you use it, at the provider's price plus a margin, from the Core your plan includes each billing month. Included Core doesn't carry over to the next month, and you can't buy more. When it runs out, Core uses free models again: we never bill Core use after the fact. Your agents' engines, such as Claude Code or Codex, run on your own accounts with their providers, and you pay those providers directly.",
         ]}
       />
       <LegalSubheading>Cancelling and refunds</LegalSubheading>

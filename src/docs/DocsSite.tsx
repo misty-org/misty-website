@@ -52,7 +52,7 @@ interface Product {
 }
 
 const guideIds = ["get-started", "using-misty", "self-hosting", "reference"];
-const contributingIds = ["contributing", "registry"];
+const contributingIds = ["contributing"];
 const toGroup = (section: (typeof sections)[number]): Group => ({
   id: section.id,
   title: section.title,

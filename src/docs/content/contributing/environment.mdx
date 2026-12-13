@@ -1,7 +1,7 @@
 ---
 title: Environment
 order: 1
-updated: 2026-12-02
+updated: 2026-12-11
 ---
 
 # Environment
@@ -103,7 +103,7 @@ The development stack (`misty server up`, from misty-server's `compose.dev.yml`)
 | `mailjet.env` | Only while `MISTY_EMAIL=on`: the two Mailjet keys and `MISTY_EMAIL_FROM` |
 | `database.env` | `DB_NAME`, `DB_USER`, `DB_MIGRATION_USER`, the development database's `DB_PORT`, and its `DB_PASSWORD` and `DB_MIGRATION_PASSWORD` |
 | `livekit.env` | The three call ports and `LIVEKIT_API_SECRET` |
-| `misty.env` | Misty's own keys: `MISTY_AUTH_SIGNING_KEY`, `MISTY_OPERATOR_TOKEN` and `SPACE_LINK_ENCRYPTION_KEY` (it encrypts Space invite links) |
+| `misty.env` | Misty's own keys: `MISTY_AUTH_SIGNING_KEY`, `MISTY_OPERATOR_TOKEN` and `SPACE_LINK_ENCRYPTION_KEY` (it encrypts Space invite links, and a key derived from it encrypts agent channels in the database) |
 | `metrics.env` | `MISTY_METRICS_TOKEN`, the bearer token for the server's `/metrics` page |
 
 `misty setup server` writes what is missing (development's defaults are database `misty_server`, roles `misty_app` and `misty`, ports `8081`, `5435`, `7881`, `7882` and `3478`), moves values it finds in older `.env` files, and makes the keys once; `misty server up` makes any key that's missing. A development database made before `database.env` existed keeps its old password, `misty`, and `misty doctor` says so. `misty doctor server` names anything missing or misplaced and anything left over, such as an old `runtime.env`, `database.env` or `compose.env`.

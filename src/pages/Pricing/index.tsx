@@ -9,6 +9,8 @@ import { usePlanCheckout } from "./use_plan_checkout";
 import {
   checkoutPlan,
   includes,
+  isPaidPlan,
+  paidPlans,
   plans,
   pricingQuestions,
   taglines,
@@ -39,7 +41,7 @@ function PlanCard({
   return (
     <section
       aria-labelledby={id}
-      className="flex flex-col rounded-xl border border-border bg-card p-6 md:row-span-4 md:grid md:grid-rows-subgrid md:gap-y-0"
+      className="flex flex-col rounded-xl border border-border bg-card p-6 lg:row-span-4 lg:grid lg:grid-rows-subgrid lg:gap-y-0"
     >
       <div>
         <div className="flex items-center gap-2">
@@ -150,7 +152,7 @@ function PaidAction({
   if (checkout.checking) {
     return <PaneLoading label="Checking your plan" row />;
   }
-  if (checkout.plan === "pro" || checkout.plan === "max") {
+  if (isPaidPlan(checkout.plan)) {
     return (
       <Button size="lg" asChild>
         <SiteLink to={SUBSCRIPTION_SETTINGS_PATH}>
@@ -181,8 +183,7 @@ export default function Pricing() {
   const checkout = usePlanCheckout();
   const [yearly, setYearly] = useState(false);
   const saving = Math.min(
-    yearlySaving(plans.pro.monthly, plans.pro.yearly),
-    yearlySaving(plans.max.monthly, plans.max.yearly),
+    ...paidPlans.map((plan) => yearlySaving(plans[plan].monthly, plans[plan].yearly)),
   );
   return (
     <PublicPage>
@@ -200,7 +201,7 @@ export default function Pricing() {
           />
         </div>
 
-        <div className="grid gap-4 md:grid-cols-3 md:gap-y-0">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-y-0">
           <PlanCard
             name={plans.free.name}
             tagline={taglines.free}
@@ -209,7 +210,8 @@ export default function Pricing() {
             items={[
               ...includes.free,
               <>
-                Or <SiteLink to="/docs/self-hosting">host your own</SiteLink>, with no limits
+                Or <SiteLink to="/docs/self-hosting">host your own</SiteLink>, with no limits, using your own
+                OpenRouter and ElevenLabs keys
               </>,
             ]}
             action={
@@ -218,23 +220,18 @@ export default function Pricing() {
               </Button>
             }
           />
-          <PlanCard
-            name={plans.pro.name}
-            tagline={taglines.pro}
-            price={`$${yearly ? plans.pro.yearly : plans.pro.monthly}`}
-            period={yearly ? "/year plus tax" : "/month plus tax"}
-            items={[...includes.pro]}
-            recommended
-            action={<PaidAction plan="pro" checkout={checkout} yearly={yearly} />}
-          />
-          <PlanCard
-            name={plans.max.name}
-            tagline={taglines.max}
-            price={`$${yearly ? plans.max.yearly : plans.max.monthly}`}
-            period={yearly ? "/year plus tax" : "/month plus tax"}
-            items={[...includes.max]}
-            action={<PaidAction plan="max" checkout={checkout} yearly={yearly} />}
-          />
+          {paidPlans.map((plan) => (
+            <PlanCard
+              key={plan}
+              name={plans[plan].name}
+              tagline={taglines[plan]}
+              price={`$${yearly ? plans[plan].yearly : plans[plan].monthly}`}
+              period={yearly ? "/year plus tax" : "/month plus tax"}
+              items={[...includes[plan]]}
+              recommended={plan === "pro"}
+              action={<PaidAction plan={plan} checkout={checkout} yearly={yearly} />}
+            />
+          ))}
         </div>
 
         <PricingQuestions />

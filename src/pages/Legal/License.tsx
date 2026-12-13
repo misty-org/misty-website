@@ -41,7 +41,9 @@ const sections: LegalSectionDef[] = [
     body: (
       <p>
         Misty includes other open-source software, each licensed under its own
-        terms.
+        terms and credited in its NOTICE file. Parts of Misty are based on the
+        T3 Code source code (unofficial, not affiliated with T3 Tools), and the
+        host that keeps agents running on your computer is based on Herdr.
       </p>
     ),
   },

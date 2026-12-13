@@ -40,6 +40,7 @@ function serve(extra: Record<string, Route> = {}) {
   routes = {
     "/api/me": () => json(me),
     "/api/me/invite-code": () => json({ code: "INVITE9" }),
+    "/api/me/sessions": () => json({ sessions: [] }),
     "/api/me/settings": (init) =>
       init?.method === "PUT"
         ? new Response(null, { status: 204 })

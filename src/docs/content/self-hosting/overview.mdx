@@ -1,7 +1,7 @@
 ---
 title: Overview
 order: 1
-updated: 2026-12-07
+updated: 2026-12-11
 ---
 
 # Overview
@@ -16,7 +16,7 @@ No AI runs on the server. Agents, engines, tools and every model call run on eac
 
 ## What you need
 
-- An always-on Linux or macOS computer, such as a VPS, with Docker Engine and Compose v2. Two CPU cores and 2 GB of memory are enough for a small team.
+- An always-on Linux or macOS computer, such as a VPS, with Docker Engine and Compose v2. Two CPU cores and 2 GB of memory are enough for a small team. Its disk must be encrypted, since the database lives on it. See [Stored data](#stored-data).
 - Git, to get the code.
 - A domain on Cloudflare. The API is published through a Cloudflare Tunnel, so the app reaches it at a public `https://` address.
 - A firewall at your provider that you can open a few ports in, for calls, which reach the server directly.
@@ -41,6 +41,17 @@ The server is one Docker Compose stack from the [misty-server](https://github.co
 | `livekit` | Always | Carries voice and video calls. |
 
 Files people add to a Space (artifacts, attachments, pictures) are kept in an R2 bucket in your Cloudflare account, and backups in a second one.
+
+## Stored data
+
+Misty has no end-to-end encryption, calls included. Your server reads what it stores, and protects it with access checks on every request and with encryption at rest. Whoever runs the server can read what people keep in it, and so can anyone who gets into the server. Plan for that:
+
+- **The database's disk.** Messages, tasks, projects and most of what a Space holds are kept in the database in the clear, so the disk under the `postgres` volume must be encrypted: a provider's encrypted volume, or full-disk encryption on your own computer. Misty doesn't check this for you.
+- **The file store.** Files go to the R2 buckets setup makes, which Cloudflare encrypts at rest. If you point the server at another S3-compatible store, turn on default encryption for its bucket.
+- **Agent channels.** Their messages, turns, waiting messages, engine sessions and working folders' lists of files are also encrypted in the database, with a key derived from the server's `SPACE_LINK_ENCRYPTION_KEY`, each value tied to its own row. Someone who has a copy of the database without that key can't read them; someone who holds both the database and the key can.
+- **The key itself.** `SPACE_LINK_ENCRYPTION_KEY` is derived from the server's root secret and can't be rotated. Keep the root secret secret, and keep a copy of it off the server ([Advanced options](/docs/self-hosting/advanced)): without it, agent channels and people's second factors can't be read again, even from a backup.
+
+People sign in with sessions bound to their device, and can add a second factor. See [Account security](/docs/using-misty/account-security).
 
 ## Set it up
 

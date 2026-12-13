@@ -136,7 +136,7 @@ export function SpaceApps() {
         ))}
         <article className="mist-mock-card" data-add>
           <div className="mist-mock-line"><Plus size={16} /><b>Get apps</b></div>
-          <p>Reviewed open-source apps, from Explore.</p>
+          <p>Open-source apps.</p>
         </article>
       </div>
     </div>

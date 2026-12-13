@@ -1,13 +1,25 @@
 import { apiBase } from "./api_base";
+import { dpopProof, rememberDpopNonce } from "./dpop";
 
 let refreshing: Promise<boolean> | undefined;
 let refreshedAt = 0;
+
+async function boundFetch(url: string, init: RequestInit): Promise<Response> {
+  const method = init.method ?? "GET";
+  const send = async () => {
+    const headers = new Headers(init.headers);
+    headers.set("DPoP", await dpopProof(method, url));
+    return fetch(url, { ...init, headers });
+  };
+  const response = await send();
+  return rememberDpopNonce(url, response) ? send() : response;
+}
 
 async function refreshSession(started: number): Promise<boolean> {
   if (refreshing) return refreshing;
   const run = async () => {
     if (refreshedAt > started) return true;
-    const response = await fetch(`${apiBase}/auth/refresh`, {
+    const response = await boundFetch(`${apiBase}/auth/refresh`, {
       method: "POST",
       credentials: "include",
       headers: { "X-Misty-CSRF": "1" },
@@ -35,7 +47,7 @@ export async function sessionFetch(
   headers.set("X-Misty-CSRF", "1");
   const options = { ...init, credentials: "include" as const, headers };
   const started = Date.now();
-  const response = await fetch(url, options);
+  const response = await boundFetch(url, options);
   if (
     response.status !== 401 ||
     ["/login", "/register", "/logout", "/auth/refresh"].some(
@@ -44,5 +56,5 @@ export async function sessionFetch(
   )
     return response;
   if (!(await refreshSession(started))) return response;
-  return fetch(url, options);
+  return boundFetch(url, options);
 }

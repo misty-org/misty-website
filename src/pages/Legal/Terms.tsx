@@ -127,7 +127,7 @@ const sections: LegalSectionDef[] = [
           computer, as described in our{" "}
           <LegalLink to="/privacy#ai">Privacy Policy</LegalLink>. Your account
           or plan with an AI provider is between you and that provider, and it
-          isn't part of what Pro or Max sell.
+          isn't part of what our paid plans sell.
         </p>
         <LegalList
           items={[
@@ -135,7 +135,7 @@ const sections: LegalSectionDef[] = [
             "Agents act on your instructions, on your computer, and signed in as you. You are responsible for the actions an agent takes on your behalf, including running commands, changing or deleting files, filling in forms, sending messages, making purchases, or changing settings in apps and on websites. Depending on the mode and access you choose, an agent may act without asking you first at each step. Don't give agents tasks you wouldn't do yourself.",
             "Websites, documents, and files can contain hidden instructions that mislead an agent. Pauses, confirmations, access settings, and other safeguards reduce risk, but they can fail and aren't a guarantee.",
             "You must follow the terms and usage policies of the model providers you use, and you may not use AI features to create content that is illegal, infringing, or harmful.",
-            "Your model provider bills you directly for the AI you use. We never charge for AI, on any plan, and aren't responsible for those charges.",
+            "Your model provider bills you directly for the AI your agents use, and we aren't responsible for those charges. The only AI we charge for is Core on Misty Cloud, as our Cloud terms describe.",
           ]}
         />
         <p>
@@ -209,14 +209,14 @@ const sections: LegalSectionDef[] = [
     id: "backups",
     title: "Encryption and backups",
     inShort:
-      "Spaces aren't end-to-end encrypted, and agent chats live only on your computer. Keep your own backups.",
+      "Spaces, agent channels and calls included, aren't end-to-end encrypted. Keep your own backups.",
     body: (
       <>
         <p>
-          Spaces and their files are protected in transit but are not
-          end-to-end encrypted, and are stored on the server you
-          use. Agent chats are stored on the computer they ran on and don't
-          sync, so a lost computer loses them. AI requests go from your
+          Spaces, their files, their agent channels and their calls are
+          protected in transit but are not end-to-end encrypted. Spaces are
+          stored on the server you use, and calls pass through it. Folders you let an agent work in stay on your
+          computer, so a lost computer loses them. AI requests go from your
           computer to the provider you chose, not through us. See our{" "}
           <LegalLink to="/privacy#security">Privacy Policy</LegalLink> for
           details.
@@ -292,7 +292,7 @@ const sections: LegalSectionDef[] = [
           Account Settings. Deleted accounts can be restored for 30 days, after
           which the data is removed as described in our{" "}
           <LegalLink to="/privacy#retention">Privacy Policy</LegalLink>. When
-          Pro or Max ends, section 3 says what happens to the
+          a paid plan ends, section 3 says what happens to the
           account.
         </p>
         <p>
@@ -633,8 +633,8 @@ export default function Terms() {
       intro={
         <p className="text-page leading-7 text-muted-foreground">
           These Terms of Service ("Terms") are a contract between you and{" "}
-          {operatorDescription}. By creating an account, subscribing to Pro
-          or Max, installing the app, or using Misty, you agree to them. If you
+          {operatorDescription}. By creating an account, subscribing to Plus
+          or Pro, installing the app, or using Misty, you agree to them. If you
           don't agree, don't use Misty. Sections 14 to 16 place the risk of using
           Misty on you and limit our liability and your right to bring claims.
           Section 17 requires U.S. users to resolve disputes through individual
@@ -644,7 +644,7 @@ export default function Terms() {
       highlights={[
         "You own your content. We only use it to run Misty for you, and we never sell it or train AI models on it.",
         "The Misty app is open source under the GNU AGPL-3.0. If you run your own server, you're responsible for it.",
-        "Pro and Max are billed in advance, plus tax where it applies. Cancelling takes effect at the end of the period you've paid for, and we never charge for AI.",
+        "Paid plans are billed in advance, plus tax where it applies. Cancelling takes effect at the end of the period you've paid for, and the only AI we charge for is Core on Misty Cloud.",
         "AI can be wrong, and you're responsible for what you ask agents to do.",
         "Misty isn't a backup service. Keep copies of anything important.",
         "We work to keep Misty safe, but we don't guarantee it. You use it at your own risk, including the risk of data loss, stolen data, malware, and software defects.",

@@ -7,13 +7,14 @@ export function PrivacyPanel() {
       <Section title="Data">
         <div className={`${customRowClass} flex flex-col gap-2`}>
           <p className="text-control font-medium text-foreground">
-            Your files stay on your computer.
+            Your folders stay on your computer.
           </p>
           <p className="text-control leading-relaxed text-muted-foreground">
-            Your chats with agents, what they make in them, and the folders you
-            lend them stay on this computer. Only what you or an agent adds to a
-            project's artifacts is stored for that project's members, and agents
-            may use what you are permitted to access.
+            The folders you give agents stay on your computer. Agent channels,
+            with their threads and working folders, and a project's artifacts
+            are kept on your Space's server for the people who may read them,
+            encrypted at rest but not end-to-end, and agents may use what you
+            are permitted to access.
           </p>
         </div>
       </Section>

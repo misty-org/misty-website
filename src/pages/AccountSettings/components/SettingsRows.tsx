@@ -37,16 +37,6 @@ export function Row({
   );
 }
 
-export function GhostRow({ label, value }: { label: string; value: string }) {
-  return (
-    <DesktopSettingsRow label={label}>
-      <Text bare size="control" tone="muted">
-        {value}
-      </Text>
-    </DesktopSettingsRow>
-  );
-}
-
 export function ErrorRow({
   title,
   message,

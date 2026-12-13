@@ -17,7 +17,7 @@ vi.mock("@/lib/account_proof", async (original) => ({
 }));
 
 import Pricing from "@/pages/Pricing";
-import { planName, yearlySaving } from "@/pages/Pricing/plans";
+import { checkoutPlans, choiceOf, yearlySaving } from "@/pages/Pricing/plans";
 import { ACCOUNT_SUBSCRIPTION_URL, CLOUD_CHECKOUT_URL } from "@/lib/site";
 
 function json(body: unknown, status = 200) {
@@ -73,11 +73,14 @@ afterEach(() => {
 
 describe("plans", () => {
   it("names a plan and works out the yearly saving", () => {
-    expect(planName("pro")).toBe("Pro");
-    expect(planName("max")).toBe("Max");
-    expect(planName("free")).toBe("Free");
-    expect(planName(undefined)).toBe("Free");
     expect(yearlySaving(10, 100)).toBe(17);
+    expect(yearlySaving(8, 80)).toBe(17);
+  });
+
+  it("checks out every paid plan monthly or yearly", () => {
+    expect(checkoutPlans).toEqual(["plus", "plus_yearly", "pro", "pro_yearly"]);
+    expect(choiceOf("plus_yearly")).toEqual({ plan: "plus", yearly: true });
+    expect(choiceOf("pro")).toEqual({ plan: "pro", yearly: false });
   });
 });
 
@@ -86,7 +89,11 @@ describe("the pricing page", () => {
     serve();
     renderPricing();
     expect(within(plan("Free")).getByRole("link", { name: "Download Misty" })).toHaveAttribute("href", "/download");
-    expect(within(plan("Pro")).getByText("$10")).toBeInTheDocument();
+    expect(within(plan("Plus")).getByText("$8")).toBeInTheDocument();
+    expect(within(plan("Pro")).getByText("$20")).toBeInTheDocument();
+    expect(within(plan("Free")).getByText("Calls at 720p, 10 hours a month")).toBeInTheDocument();
+    expect(within(plan("Pro")).getByText("$8 of Core each month")).toBeInTheDocument();
+    expect(within(plan("Plus")).getByText("Every Core model, with $3 of Core each month")).toBeInTheDocument();
     fireEvent.click(within(plan("Pro")).getByRole("button", { name: "Get Pro" }));
     expect(await screen.findByText("At /signin from /pricing?checkout=pro")).toBeInTheDocument();
   });
@@ -95,10 +102,11 @@ describe("the pricing page", () => {
     serve();
     renderPricing();
     fireEvent.click(screen.getByRole("radio", { name: /Yearly/ }));
-    expect(within(plan("Max")).getByText("$200")).toBeInTheDocument();
-    expect(within(plan("Max")).getByText("/year plus tax")).toBeInTheDocument();
-    fireEvent.click(within(plan("Max")).getByRole("button", { name: "Get Max" }));
-    expect(await screen.findByText("At /signin from /pricing?checkout=max_yearly")).toBeInTheDocument();
+    expect(within(plan("Plus")).getByText("$80")).toBeInTheDocument();
+    expect(within(plan("Pro")).getByText("$200")).toBeInTheDocument();
+    expect(within(plan("Pro")).getByText("/year plus tax")).toBeInTheDocument();
+    fireEvent.click(within(plan("Pro")).getByRole("button", { name: "Get Pro" }));
+    expect(await screen.findByText("At /signin from /pricing?checkout=pro_yearly")).toBeInTheDocument();
   });
 
   it("holds the plan buttons until the session is known", () => {
@@ -114,42 +122,55 @@ describe("the pricing page", () => {
     renderPricing();
     fireEvent.click(await within(plan("Pro")).findByRole("button", { name: "Get Pro" }));
     await waitFor(() => expect(postProofForm).toHaveBeenCalledWith(CLOUD_CHECKOUT_URL, "proof-1", { plan: "pro" }));
-    expect(within(plan("Max")).getByRole("button", { name: "Get Max" })).toBeDisabled();
+    expect(within(plan("Plus")).getByRole("button", { name: "Get Plus" })).toBeDisabled();
+  });
+
+  it("checks out Plus yearly for a signed-in account on Free", async () => {
+    auth.user = { id: "u1", name: "maya", email: "m@x.dev" };
+    serve();
+    renderPricing();
+    fireEvent.click(screen.getByRole("radio", { name: /Yearly/ }));
+    fireEvent.click(await within(plan("Plus")).findByRole("button", { name: "Get Plus" }));
+    await waitFor(() =>
+      expect(postProofForm).toHaveBeenCalledWith(CLOUD_CHECKOUT_URL, "proof-1", { plan: "plus_yearly" }),
+    );
   });
 
   it("treats an account billing can't answer for as Free", async () => {
     auth.user = { id: "u1", name: "maya", email: "m@x.dev" };
     serve({ subscription: json({}, 500) });
     renderPricing();
-    expect(await within(plan("Max")).findByRole("button", { name: "Get Max" })).toBeEnabled();
+    expect(await within(plan("Pro")).findByRole("button", { name: "Get Pro" })).toBeEnabled();
   });
 
   it("says when checkout can't start, under the plan that was picked", async () => {
     auth.user = { id: "u1", name: "maya", email: "m@x.dev" };
     serve({ proof: json({}, 403) });
     renderPricing();
-    fireEvent.click(await within(plan("Max")).findByRole("button", { name: "Get Max" }));
-    expect(await within(plan("Max")).findByRole("alert")).toHaveTextContent(
+    fireEvent.click(await within(plan("Pro")).findByRole("button", { name: "Get Pro" }));
+    expect(await within(plan("Pro")).findByRole("alert")).toHaveTextContent(
       "Checkout is unavailable right now. Try again in a few minutes.",
     );
-    expect(within(plan("Pro")).queryByRole("alert")).not.toBeInTheDocument();
-    expect(within(plan("Max")).getByRole("button", { name: "Get Max" })).toBeEnabled();
+    expect(within(plan("Plus")).queryByRole("alert")).not.toBeInTheDocument();
+    expect(within(plan("Pro")).getByRole("button", { name: "Get Pro" })).toBeEnabled();
   });
 
   it("sends a subscriber to manage their plan instead of checking out again", async () => {
     auth.user = { id: "u1", name: "maya", email: "m@x.dev" };
-    serve({ subscription: json({ subscribed: true, plan: "pro", cancel_at_period_end: false }) });
+    serve({ subscription: json({ subscribed: true, plan: "plus", cancel_at_period_end: false }) });
     renderPricing();
-    expect(await within(plan("Pro")).findByRole("link", { name: "Manage subscription" })).toHaveAttribute(
+    expect(await within(plan("Plus")).findByRole("link", { name: "Manage subscription" })).toHaveAttribute(
       "href",
       "/settings/subscription",
     );
-    expect(within(plan("Max")).getByRole("link", { name: "Switch to Max" })).toBeInTheDocument();
+    expect(within(plan("Pro")).getByRole("link", { name: "Switch to Pro" })).toBeInTheDocument();
   });
 
   it("answers questions about plans and billing", () => {
     serve();
     renderPricing();
+    fireEvent.click(screen.getByRole("button", { name: "What is Core?" }));
+    expect(screen.getByText(/never billed after the fact/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "How does billing work?" }));
     expect(screen.getByRole("link", { name: "your account settings" })).toHaveAttribute("href", "/settings/subscription");
     expect(screen.getByRole("link", { name: "support@mistysys.com" })).toHaveAttribute("href", "mailto:support@mistysys.com");
@@ -166,14 +187,14 @@ describe("coming back to checkout after signing in", () => {
   it("goes straight on to checkout for an account on Free", async () => {
     auth.user = { id: "u1", name: "maya", email: "m@x.dev" };
     serve();
-    renderPricing("/pricing?checkout=max_yearly");
-    await waitFor(() => expect(postProofForm).toHaveBeenCalledWith(CLOUD_CHECKOUT_URL, "proof-1", { plan: "max_yearly" }));
+    renderPricing("/pricing?checkout=pro_yearly");
+    await waitFor(() => expect(postProofForm).toHaveBeenCalledWith(CLOUD_CHECKOUT_URL, "proof-1", { plan: "pro_yearly" }));
     expect(postProofForm).toHaveBeenCalledTimes(1);
   });
 
   it("sends a subscriber to their subscription settings", async () => {
     auth.user = { id: "u1", name: "maya", email: "m@x.dev" };
-    serve({ subscription: json({ subscribed: true, plan: "max", cancel_at_period_end: false }) });
+    serve({ subscription: json({ subscribed: true, plan: "pro", cancel_at_period_end: false }) });
     renderPricing("/pricing?checkout=pro");
     expect(await screen.findByText("At /settings/subscription from nowhere")).toBeInTheDocument();
     expect(postProofForm).not.toHaveBeenCalled();

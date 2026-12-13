@@ -1,7 +1,7 @@
 ---
 title: Agent channels
 order: 2
-updated: 2026-12-07
+updated: 2026-12-11
 description: Work with an agent in its channel, together with your project, see what it did and made, and step back through its turns.
 ---
 
@@ -13,7 +13,7 @@ Work with an agent in its channel, on your own or with the rest of its project, 
 
 You talk to an agent in an **agent channel**: a channel of the Space bound to that one agent, listed in the sidebar's categories with the agent's face. One agent can have several channels, such as `#launch-scout` and `#research-scout`. To make one, select **New channel** in a category, choose **Agent**, then pick one of the agents of the projects you're a member of.
 
-Owners and moderators choose who sees an agent channel with the same permissions as any channel. Only members of the agent's project can read it, though: what it holds is end-to-end encrypted with the project's key. Someone outside the project who manages the channel sees its name, never its messages.
+Owners and moderators choose who sees an agent channel with the same permissions as any channel. Only members of the agent's project can read it, though: the server checks that on every read. Someone outside the project who manages the channel sees its name, never its messages.
 
 Each piece of work in an agent channel is a **thread**, listed under the channel in the sidebar. The channel's main conversation is a thread too. A thread is either:
 
@@ -30,7 +30,7 @@ When you send a message to a thread where nothing is running, the agent's turn r
 
 A thread runs one turn at a time. A message sent while a turn runs waits under it, with its sender's face, in order, and goes when the turn ends; until then its sender can edit or withdraw it. If whoever sent the next message is offline, it waits for them, or anyone in the thread can select **Run it here** to run it on their own computer. Other threads, and other agents, keep working at the same time, on whoever's computer ran them.
 
-Anyone who can send to the thread can stop the turn: select **Stop response**, or type `/stop`. The turn notes who stopped it.
+Only the person whose message the turn runs can stop it, from any of their devices, and so can whoever took it over with **Run it here**: select **Stop response**, or type `/stop`. The turn notes who stopped it. Stop asks the engine to end the turn and keeps it ready for the next one. Anyone else says what they want in the thread. While a turn runs on your computer, because you sent it or took it over, what you send joins it on an engine that can take it (Claude Code and Codex); otherwise it waits in the queue like any message.
 
 You write your own message: there's no shared draft. Who is in the thread shows as faces in its bar, and who is typing shows above the message box.
 
@@ -47,7 +47,7 @@ Select **Add** (the + in the message box), then:
 
 ## Where a thread works
 
-Every thread has a working folder of its own, which follows it from computer to computer: before a turn, Misty brings the folder on the computer running it up to date, and after the turn it saves the changes back to the Space's server, end-to-end encrypted with the project's key. Only one turn runs at a time, so nothing ever needs merging. Secrets such as `.env` files, keys and credentials, installed dependencies, build output and very large files stay on the computer that made them, and the next turn is told they're missing. You never need to see the folder; **Show folder** in the channel's ⋯ menu opens this computer's copy in Finder or File Explorer.
+Every thread has a working folder of its own, which follows it from computer to computer: before a turn, Misty brings the folder on the computer running it up to date, and after the turn it saves the changes back to the Space's server. Only one turn runs at a time, so nothing ever needs merging. Secrets such as `.env` files, keys and credentials, installed dependencies, build output and very large files stay on the computer that made them, and the next turn is told they're missing. You never need to see the folder; **Show folder** in the channel's ⋯ menu opens this computer's copy in Finder or File Explorer.
 
 What the agent makes for you goes in its **outputs**, a folder at the top of its working folder. Its working files go anywhere else there. Outputs travel with the thread, and become [artifacts](/docs/using-misty/artifacts) only when you or the agent add them.
 
@@ -86,9 +86,11 @@ The panes:
 
 ## Modes and /permissions
 
-Each engine has its own modes, such as asking before every change or working without asking. A thread runs in the engine's no-asking mode, inside the engine's own folder sandbox, so it only writes to the thread's working folder and the folders you gave the agent. On a system where the engine has no folder sandbox, it uses the engine's auto-edit mode instead.
+Misty has four modes: **Supervised** (the agent reads, and asks before every change and command), **Accept edits** (it also changes files in the thread's working folder and the folders you gave it, and asks before running a command or anything else), **Plan** (it reads and writes a plan, and starts the work once you approve it) and **Full access** (it does everything without asking, kept inside those folders). Each is set with the engine's own controls, and a mode is offered only where the engine can hold the agent to it. A new thread starts in Accept edits, or in Supervised on an engine with no Accept edits mode of its own, such as Grok. Full access is offered only where the engine can be kept to the thread's folders.
 
-To run a thread in another mode, type `/permissions` and the mode's name, or press **Shift+Tab** in the message box to step through the engine's modes. The message box shows the mode only while it isn't the default. `/permissions default` goes back.
+To run a thread in another mode, type `/permissions` to step to the next one, or `/permissions` and the mode's name, or press **Shift+Tab** in the message box to step through them. The message box shows the mode only while it isn't the default.
+
+When the agent asks, the question is a card in its turn with **Allow once**, **Allow for this thread**, **Always** and **Deny**. **Allow for this thread** lets the same thing through again in this thread, and **Always** lets it through in this channel for you until Misty quits; neither is written into your folders or the engine's own settings. Typing in the message box while a card waits denies it, and the agent reads what you typed as the reason. A card waits as long as it takes and never answers itself. The person who sent the message answers it, and so can whoever runs the turn and anyone with **Approve agent actions** in the channel, from any computer. If your answer can't reach the agent, the card says so and you can answer again. When you @mention an agent in a text channel, its cards show only to you, in the agent's line at the end of the channel.
 
 Sending, posting, deleting and paying through a connected app always ask first, in every mode.
 

@@ -1,7 +1,7 @@
 ---
 title: Artifacts
 order: 5
-updated: 2026-12-07
+updated: 2026-12-11
 ---
 
 # Artifacts
@@ -12,13 +12,13 @@ Share files with everyone in a project, keep every version, and work on them tog
 
 What an agent makes and what a project shares are two different things:
 
-- **Outputs** are what an agent makes for you: documents, pictures, video, audio, designs, data, reports, a script you asked for. The agent puts them in its thread's outputs, which travel with the thread, sealed for the project. They show under **Outputs** in the thread's **Activity** and never become artifacts by themselves.
+- **Outputs** are what an agent makes for you: documents, pictures, video, audio, designs, data, reports, a script you asked for. The agent puts them in its thread's outputs, which travel with the thread. They show under **Outputs** in the thread's **Activity** and never become artifacts by themselves.
 - **Artifacts** are the project's shared files. Every member of the project sees them, each with all its versions.
 
 An output becomes an artifact only when someone means it to:
 
 - You choose **Add to artifacts** in an output's ⋯ menu, or upload a file on the project's **Artifacts** page.
-- The agent adds it when you ask, or when the project's **How we work** memory says to (by default, only when a person asks). See [Projects](/docs/using-misty/projects#memory).
+- The agent adds it when you ask, or when its memory in the channel says to. See [Agents and engines](/docs/using-misty/agents-and-engines#memory-and-recall).
 
 An output you added remembers its artifact: adding it again makes a new version, not a copy. Removing an output never touches an artifact.
 
@@ -67,10 +67,10 @@ If you rewind a thread, any artifact it added points back at the version from be
 
 ## Work on an artifact together in an app
 
-[Apps](/docs/using-misty/explore-and-apps) open a project's artifacts. Pick an artifact from an app to open it there. While it's open, everyone in it, people and agents, edits the same document live, and the app saves it back as a new version.
+Apps open a project's artifacts. Pick an artifact from an app to open it there. While it's open, everyone in it, people and agents, edits the same document live, and the app saves it back as a new version.
 
 An agent working on a document that's open in an app changes it through the app, where its edits show beside everyone else's as they happen.
 
 ## Privacy
 
-Every version is sealed on the computer that saves it, with the project's own key, before it reaches the server. The server keeps it and counts its size, but can't read it. Only the project's members can open it.
+Every version is kept in the Space's server's file store and counts toward the Space's storage. Only the project's members can open it: the server checks membership on every download. Artifacts aren't end-to-end encrypted, so whoever runs the server can read them. On Misty Cloud, that's Misty.

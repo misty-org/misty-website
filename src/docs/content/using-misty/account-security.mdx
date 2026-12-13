@@ -1,0 +1,97 @@
+---
+title: Account security
+order: 11
+updated: 2026-12-11
+description: How Misty keeps your sign-in tied to your devices, how to see and end your sessions, and how to add a second factor.
+---
+
+# Account security
+
+See where you're signed in and sign out of any device, add a second factor to your account, and ask everyone in a
+Space you run to use one.
+
+## Sessions are tied to the device
+
+Each time you sign in, Misty makes a session for that device and a key that belongs to it. In the app the key is kept
+in your system keychain; on mistysys.com it's kept by your browser, which can't copy it out. Every request Misty sends
+is signed with that key, so a sign-in copied from one device is useless on another.
+
+- A session's access lasts 5 minutes and renews itself while you use Misty. Each renewal replaces the last one, and
+  if an old one is ever used again, Misty ends that whole session and tells you.
+- A session ends after 30 days without use, and after 90 days in any case. Then you sign in again on that device.
+- Signing out ends the session on the server, not only on the device.
+
+## See where you're signed in
+
+Open **Settings › Security**. **Sessions** lists every device signed in to your account, this one marked **This
+device**, with each one's system, Misty's version and when it was last used.
+
+- To sign out of one device, open its ⋯ menu and choose **Sign out**.
+- To sign out of every device but this one, choose **Sign out all…** next to **Sign out of other sessions**. It
+  shows while two or more other devices are signed in; with one, use that device's ⋯ menu.
+- To let a computer running `misty login` in, choose **Enter code** next to **Sign in a device**.
+
+On [mistysys.com](https://mistysys.com/settings/account), the same list is under **Sessions** in your account
+settings' **Profile** page: choose **Sign out** next to a device, or **Sign out all…** for every device but this one.
+
+When your account signs in on a device it hasn't used before, Misty shows a notice on your other devices, with
+**Review** to open your sessions, and emails you if your server sends email. If you don't recognize the device, sign
+it out and change your password.
+
+## Add a second factor
+
+A second factor asks for a 6-digit code from an authenticator app each time you sign in, so your password alone
+isn't enough.
+
+<Steps>
+<Step title="Start">
+
+Open **Settings › Security** and choose **Turn on…** next to **Two-factor**. On
+[mistysys.com](https://mistysys.com/settings/account), choose **Turn on…** next to **Two-factor authentication**
+under **Security** in your account settings.
+
+</Step>
+<Step title="Add the key to your authenticator app">
+
+Copy the key Misty shows into your authenticator app, or on mistysys.com scan its code with the app, then enter
+the 6-digit code the app shows and choose **Turn on**.
+
+</Step>
+<Step title="Save your backup codes">
+
+Misty shows 10 backup codes once. Each one signs you in once without your authenticator app. Copy them somewhere
+safe, such as a password manager, check **I saved these codes somewhere safe**, and choose **Done**.
+
+</Step>
+</Steps>
+
+Turning it on signs out every other device. Each one asks for your password and a code to sign in again.
+
+> [!WARNING]
+> Keep your backup codes apart from the device your authenticator app is on. Without the app or a backup code, you
+> can't get past the code when you sign in.
+
+To turn it off, choose **Turn off…** and enter a code from your authenticator app or a backup code. Your backup codes
+stop working.
+
+To replace your backup codes, on mistysys.com choose **Make new codes…** next to **Backup codes** and enter a code
+from your authenticator app or a backup code. Misty shows 10 new codes once, and the old ones stop working.
+
+## Require a second factor in a Space
+
+An admin of a Space can ask everyone in it to use a second factor. Turn it on for your own account first.
+
+1. Open the Space's menu and choose **Preferences**.
+2. In **General**, under **Security**, turn on **Require two-factor authentication**, then choose **Save changes**.
+
+Members without a second factor can't open the Space until they turn one on. The Space's sidebar tells them, with
+**Turn on** to open their settings.
+
+In the same section, **Approve joins** makes someone who accepts an invitation wait until an admin lets them in. It
+takes effect once you choose **Save changes**.
+Invitations work once, expire, and only work for the account they were made for.
+
+## Related
+
+- [Your data](/docs/reference/your-data)
+- [Where things run](/docs/using-misty/where-things-run)

@@ -12,6 +12,7 @@ export interface MeResponse {
   created_at: string;
   avatar_version?: number;
   avatar_decoration?: unknown;
+  second_factor?: boolean;
 }
 
 async function apiFetch(path: string, init?: RequestInit) {
@@ -47,6 +48,12 @@ export async function fetchInviteCode(): Promise<string> {
   return ((await res.json()) as { code: string }).code;
 }
 
+export interface CoreUsage {
+  spent_cents: number;
+  allowance_left_cents: number | null;
+  call_seconds: number;
+}
+
 export interface SubscriptionState {
   subscribed: boolean;
   plan?: PlanId;
@@ -54,12 +61,14 @@ export interface SubscriptionState {
   status?: string;
   current_period_end?: string;
   cancel_at_period_end: boolean;
+  core?: CoreUsage | null;
 }
 
 export type BillingRefusalCode =
   | "payment_needed"
   | "payment_past_due"
   | "not_subscribed"
+  | "invalid_plan"
   | "other";
 
 export class PlanChangeRefused extends Error {
@@ -72,6 +81,7 @@ const knownRefusals = new Set<string>([
   "payment_needed",
   "payment_past_due",
   "not_subscribed",
+  "invalid_plan",
 ]);
 
 async function postBilling(

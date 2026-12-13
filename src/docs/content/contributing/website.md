@@ -37,7 +37,7 @@ The docs are part of the website, at `/docs`. Their pages are in `src/docs/conte
 ## Setup links and checkout
 
 - `/setup` is where a server's setup email points: `https://mistysys.com/setup#server=<host>&key=<key>`. The page reads the fragment in the browser, keeps it only in memory, clears it from the address bar and offers `misty://setup?server=<host>&key=<key>`. The fragment never reaches the website's server, and nothing on the page sends or logs it.
-- Get Misty Pro posts the signed-in account's proof to `https://billing.mistysys.com/checkout`, which redirects to Stripe Checkout. Stripe returns to `/cloud/welcome`.
+- Get Plus and Get Pro post the signed-in account's proof to `https://billing.mistysys.com/checkout`, which redirects to Stripe Checkout. Stripe returns to `/cloud/welcome`.
 - Hosts and links live in `src/lib/site.ts`. The plan numbers in `src/pages/Pricing/plans.ts` must match the Cloud server's account limits and [Plans](/docs/reference/plans).
 
 ## Deploy

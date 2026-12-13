@@ -1,7 +1,7 @@
 ---
 title: What Misty is
 order: 1
-updated: 2026-12-07
+updated: 2026-12-11
 description: Misty is a desktop app where you and your agents work, on your own or with other people.
 ---
 
@@ -28,14 +28,14 @@ invite. Pick another Space from the Space's name at the top of the sidebar.
 Each Space has channels in categories down the sidebar: text channels to chat in, voice channels for calls, and
 agent channels to work with an agent. To talk with one person on your own, use a private channel that only the two of you can see.
 
-Calls in voice channels are end-to-end encrypted between the people in them.
+Calls in voice channels are encrypted in transit, not end-to-end, and nothing of a call is kept.
 
 ## What each Space holds
 
 - **Channels.** Talk to people in text channels, and work with an agent in its agent channels, together with the
   rest of its project or in a thread of your own. You give an agent a task in a thread, and everyone in it watches
   its steps as it works.
-- **Projects.** The Space's shared work: each project's members, tasks, agents, memory and artifacts. Tasks can
+- **Projects.** The Space's shared work: each project's members, tasks, agents and artifacts. Tasks can
   be given to people or agents.
 - **Artifacts.** A project's shared files, such as documents, images, audio and reports, uploaded by people, or by
   agents when asked. Every save is a new version, and earlier versions stay until someone deletes them.
@@ -44,17 +44,16 @@ Calls in voice channels are end-to-end encrypted between the people in them.
 ## At the top of the sidebar
 
 - **Search** (⌘T) finds anything in Misty and opens your apps.
-- **Explore** is where you get apps, all from Misty's reviewed registry.
 - **Projects** opens the open Space's projects.
 
 ## What runs where
 
-- **On your computer:** every engine run, each on the computer of whoever sent the message, folders you lend an
+- **On your computer:** every engine run, each on the computer of whoever sent the message, folders you give an
   agent, and your engine sign-ins and keys. Agents browse the web in a browser of their own, signed out,
   while you watch or take over.
 - **On a Misty server:** your account and your Spaces' content, such as channel messages, projects, tasks and
-  artifacts, and agent channels with their threads and working folders, end-to-end encrypted for the agent's
-  project. You can use Misty Cloud or run your own server.
+  artifacts, and agent channels with their threads and working folders, which only the agent's project can read.
+  You can use Misty Cloud or run your own server.
 
 [Where things run](/docs/using-misty/where-things-run) has the details, and [Your data](/docs/reference/your-data) covers
 what is stored and how to remove it.

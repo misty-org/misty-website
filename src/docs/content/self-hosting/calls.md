@@ -1,7 +1,7 @@
 ---
 title: Calls
 order: 6
-updated: 2026-12-07
+updated: 2026-12-13
 ---
 
 # Calls
@@ -10,7 +10,7 @@ How voice and video calls reach your server, and the ports they need. Calls alwa
 
 ## How calls work
 
-Calls in a Space's voice channels run through LiveKit on your server. They are end-to-end encrypted between people's computers with keys the server never sees, so neither the server nor LiveKit can hear or see them, and nothing of a call is kept.
+Calls in a Space's voice channels run through LiveKit on your server. They're encrypted in transit but not end-to-end, so whoever runs the server could access a call while it's happening. Nothing of a call is kept.
 
 - A call holds at most 8 people.
 - A call left with one person in it ends after 5 minutes.

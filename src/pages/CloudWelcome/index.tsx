@@ -18,7 +18,7 @@ const STEPS: AuthStep[] = [
   },
   { text: "In Misty, choose Misty Cloud and sign in with your Misty account." },
   {
-    text: "Choose your engine, such as Claude Code or Codex. It runs on your own plan with that AI, and Misty never charges for AI.",
+    text: "Choose your engine, such as Claude Code or Codex. It runs on your own plan with that AI, and Misty doesn't charge for it.",
     action: (
       <Button asChild>
         <SiteLink to="/docs/get-started/first-agent">Choose your engine</SiteLink>

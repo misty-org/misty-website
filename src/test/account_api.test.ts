@@ -169,17 +169,19 @@ describe("billing api", () => {
       "/api/me/account-proof": () => json({ proof: "p" }),
       [`${ACCOUNT_SUBSCRIPTION_URL}/cancel`]: () => json({ ...state, cancel_at_period_end: true }),
       [`${ACCOUNT_SUBSCRIPTION_URL}/resume`]: () => json(state),
-      [`${ACCOUNT_SUBSCRIPTION_URL}/plan`]: () => json({ ...state, plan: "max" }),
+      [`${ACCOUNT_SUBSCRIPTION_URL}/plan`]: () => json({ ...state, plan: "plus" }),
     });
     await expect(changeSubscription("cancel")).resolves.toMatchObject({ cancel_at_period_end: true });
     await expect(changeSubscription("resume")).resolves.toMatchObject({ cancel_at_period_end: false });
-    await expect(changePlan("max_yearly")).resolves.toMatchObject({ plan: "max" });
-    expect((bodyOf(fetch, `${ACCOUNT_SUBSCRIPTION_URL}/plan`) as URLSearchParams).get("plan")).toBe("max_yearly");
+    await expect(changePlan("plus_yearly")).resolves.toMatchObject({ plan: "plus" });
+    expect((bodyOf(fetch, `${ACCOUNT_SUBSCRIPTION_URL}/plan`) as URLSearchParams).get("plan")).toBe("plus_yearly");
   });
 
   it("names a known refusal and calls anything else other", async () => {
     serve({ [ACCOUNT_SUBSCRIPTION_URL]: () => json({ code: "payment_past_due" }, 402) });
     await expect(fetchSubscriptionWithProof("p")).rejects.toMatchObject({ code: "payment_past_due" });
+    serve({ [ACCOUNT_SUBSCRIPTION_URL]: () => json({ code: "invalid_plan" }, 400) });
+    await expect(fetchSubscriptionWithProof("p")).rejects.toMatchObject({ code: "invalid_plan" });
     serve({ [ACCOUNT_SUBSCRIPTION_URL]: () => json({ code: "teapot" }, 418) });
     await expect(fetchSubscriptionWithProof("p")).rejects.toMatchObject({ code: "other" });
     serve({ [ACCOUNT_SUBSCRIPTION_URL]: () => json({}, 500) });
