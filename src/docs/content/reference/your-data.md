@@ -18,7 +18,7 @@ This page explains what Misty stores, where, and how to remove it. The
 - **Settings.** They belong to this computer and never sync.
 - **What agents work on.** This computer's copy of the working folders of the threads it opened, the folders you
   give agents, and the earlier versions of files agents replaced there. Secrets, installed dependencies and build
-  output in a working folder stay on the computer that made them. Your agents' browser keeps no history: each tab's site data
+  output in a working folder stay on the computer that made them. Misty's built-in browser keeps no history: each tab's site data
   is gone when it closes.
 
 Misty keeps its own data in a `.misty` folder in your home folder.

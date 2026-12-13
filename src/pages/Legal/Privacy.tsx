@@ -24,7 +24,7 @@ const sections: LegalSectionDef[] = [
           "Our website has no analytics or tracking scripts.",
           "The Misty app sends no usage analytics or crash reports. Your account settings have switches for them, which are off unless you turn them on, and nothing is collected either way.",
           "We don't train AI models on your content.",
-          "Your model calls never reach our servers. Section 2 explains what a space keeps of its agents: their definitions and memory, their agent channels, and their replies when someone mentions them in a channel.",
+          "Your local agent engine calls never reach our servers. Voice for Hub, if your space sets it up, goes from your computer to ElevenLabs on the space's account. Section 2 explains what a space keeps of its agents.",
         ]}
       />
     ),
@@ -268,7 +268,7 @@ const sections: LegalSectionDef[] = [
     body: (
       <>
         <p>
-          Misty hosts no model. Apart from Core, below, it doesn't supply
+          Misty hosts no model and supplies no
           model access. The AI is your own: an engine such as Claude Code, Codex, or
           Antigravity, signed in with your own account or a provider key you
           set up for it. Agents run on your computer, and your engine sends the
@@ -286,15 +286,13 @@ const sections: LegalSectionDef[] = [
           content.
         </p>
         <p>
-          Core, Misty's own assistant, is the one exception. When you ask Core
-          something, the server your space is on sends what the request needs
-          (your message, Core's instructions and memory, and the recent
-          conversation) to OpenRouter, which passes it to the model you picked.
-          When you dictate to Core, your voice goes from your computer straight
-          to ElevenLabs, with a short-lived permission the server gives it. On
-          Misty Cloud these are our providers; on a server you run yourself,
-          they're the providers whose keys you set on it. The server records
-          what each Core request cost, not what it said.
+          Hub, a space's orchestrator, runs on your own engine like any other
+          agent. If a space sets up voice for it, the server keeps the space's
+          ElevenLabs key encrypted and uses it to give members short-lived,
+          single-use permissions. It can decrypt the key to do that, so on
+          Misty Cloud you are trusting us with it. When you talk to Hub, your
+          computer sends your speech and Hub's replies straight to ElevenLabs.
+          The server counts how often each member uses voice, not what was said.
         </p>
         <p>
           Agents can use apps you connect. You connect an app through its own
@@ -339,8 +337,6 @@ const sections: LegalSectionDef[] = [
               "Payments and tax for paid plans",
               "Email address, billing details, payment card",
             ],
-            ["OpenRouter", "Answering Core, Misty's own assistant, on Misty Cloud", "What you ask Core and the context sent with it"],
-            ["ElevenLabs", "Live transcription for Core on Misty Cloud, if you use it", "Your voice while you dictate to Core"],
             ["Google", "Sign in with Google, if you use it", "Name, email, profile picture"],
           ]}
         />
@@ -581,9 +577,9 @@ export default function Privacy() {
       highlights={[
         "We don't sell your data, show ads, or use advertising trackers.",
         "Neither our website nor the app has analytics or crash reporting.",
-        "Agents' model calls go from your computer only to your engine's provider, and every agent turn runs on the computer of whoever asked. Core's requests go through your server to OpenRouter. A space keeps its agents, their memory, their agent channels, and their replies in channels.",
+        "Agents' model calls go from your computer only to your engine's provider, and every agent turn runs on the computer of whoever asked. A space keeps its agents, their memory, their agent channels, and their replies in channels.",
         "Spaces, agent channels included, are stored on the server you use, and calls pass through it. None of it is end-to-end encrypted. Your sign-ins are bound to your devices.",
-        "Misty hosts no model and never sees your engines' keys. On Misty Cloud, Core is the only AI we charge for.",
+        "Misty hosts no model and never sees your engines' keys.",
         "If you subscribe to a paid plan, Stripe handles your card. We never see the full number.",
         "You can delete your account anytime in Account Settings, or email us for a copy of your data.",
       ]}

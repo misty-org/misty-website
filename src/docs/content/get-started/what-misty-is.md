@@ -49,8 +49,8 @@ Calls in voice channels are encrypted in transit, not end-to-end, and nothing of
 ## What runs where
 
 - **On your computer:** every engine run, each on the computer of whoever sent the message, folders you give an
-  agent, and your engine sign-ins and keys. Agents browse the web in a browser of their own, signed out,
-  while you watch or take over.
+  agent, and your engine sign-ins and keys. You and your agents share Misty's built-in browser, signed out,
+  so you can browse directly, watch them work, or take over.
 - **On a Misty server:** your account and your Spaces' content, such as channel messages, projects, tasks and
   artifacts, and agent channels with their threads and working folders, which only the agent's project can read.
   You can use Misty Cloud or run your own server.

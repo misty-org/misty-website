@@ -22,7 +22,7 @@ Each piece of work in an agent channel is a **thread**, listed under the channel
 
 **Create thread** on a message starts one. Giving a task to the agent starts a thread named after the task. See [Projects](/docs/using-misty/projects).
 
-An agent channel is built like a text channel: the same messages, the same tools on each message, the same message box and the same bar, with **Threads**, **Notifications**, **Pinned**, **Members** and **Search messages**. It adds **Activity** and **Tools** before ⋯, the agent's toolkit, and the side panel, below. **Members** lists who can read the channel, with the agent at the top.
+An agent channel is built like a text channel: the same messages, the same tools on each message, the same message box and the same bar, with **Threads**, **Notifications**, **Pinned**, **Members** and **Search messages**. It adds **Activity** and **Toolkit** before ⋯, and the side panel, below. **Members** lists who can read the channel, with the agent at the top.
 
 ## Turns
 
@@ -42,7 +42,7 @@ Select **Add** (the + in the message box), then:
 
 - **Attach files** for pictures (JPEG, PNG, WebP), PDFs, Word documents, and text, Markdown, CSV or JSON files. You can also drop files on the chat.
 - **Capture part of the screen** to send a picture of what you see.
-- **Misty's browser** to let the agent use its own browser for this message. See [Browser](/docs/using-misty/browser).
+- **Misty's browser** to let the agent use the built-in browser for this message. See [Browser](/docs/using-misty/browser).
 - **Add from artifacts** to send one of the project's artifacts.
 
 ## Where a thread works
@@ -55,7 +55,7 @@ To let the agent work in one of your own folders, give it the folder. See [Your 
 
 ## The toolkit
 
-Down the channel's right edge is the agent's toolkit. **Tools** (the wrench) in the bar shows or hides it. **Changes**, **Browser**, **Files**, **Terminal**, **Side chat** and **Background tasks** each open their pane in the side panel. **Activity** (⇧⌘A) is in the bar, just before **Tools**.
+**Toolkit** (the wrench) in the bar opens and closes the side panel. With nothing open in it, the panel lists **Changes**, **Browser**, **Files**, **Terminal**, **Side chat** and **Background tasks**: select one to open it as a tab, and use **+** at the top for another. **Activity** (⇧⌘A) is in the bar, just before **Toolkit**.
 
 ## Activity
 
@@ -78,7 +78,7 @@ The side panel docks beside the conversation and holds the panes you open, as ta
 The panes:
 
 - **Changes** (⇧⌘D): every file the agent changed in this thread, or in one turn, with its diff. In a folder you gave it, **Revert** undoes one change, after asking. This is a review of what the agent did; nothing is committed or merged.
-- **Browser** (⇧⌘B): the agent's own browser, with **Take over**. See [Browser](/docs/using-misty/browser).
+- **Browser** (⇧⌘B): Misty's built-in browser for both you and your agents, with **Take over**. See [Browser](/docs/using-misty/browser).
 - **Files** (⇧⌘F): the thread's working folder and the folders you gave the agent as a tree. Select a file to open it in a simple editor beside the tree.
 - **Terminal** (⌘J): a shell in the thread's working folder, in the same sandbox the agent uses, with tabs for more shells.
 - **Side chat** (⌘;): a quick conversation with the agent beside the main one, which doesn't add to it. It's a closed thread of its own.

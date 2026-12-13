@@ -210,8 +210,7 @@ export default function Pricing() {
             items={[
               ...includes.free,
               <>
-                Or <SiteLink to="/docs/self-hosting">host your own</SiteLink>, with no limits, using your own
-                OpenRouter and ElevenLabs keys
+                Or <SiteLink to="/docs/self-hosting">host your own</SiteLink>, with no limits
               </>,
             ]}
             action={

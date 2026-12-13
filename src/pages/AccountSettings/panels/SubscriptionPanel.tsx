@@ -36,10 +36,9 @@ import {
   changeSubscription,
   fetchSubscription,
   PlanChangeRefused,
-  type CoreUsage,
   type SubscriptionState,
 } from "../api";
-import { callHours, dollars, failed, longDate, refusalMessages } from "../billing_messages";
+import { callHours, failed, longDate, refusalMessages } from "../billing_messages";
 import { ErrorRow, Row, Section } from "../components/SettingsRows";
 
 function priceLine(plan: PaidPlanId, yearly: boolean): string {
@@ -71,38 +70,6 @@ function switchDescription(from: CheckoutPlan, to: CheckoutPlan): string {
   ]
     .filter(Boolean)
     .join(" ");
-}
-
-function CoreSection({
-  plan,
-  core,
-  onRetry,
-}: {
-  plan: PaidPlanId;
-  core: CoreUsage | null | undefined;
-  onRetry: () => void;
-}) {
-  const included = plans[plan].core;
-  return (
-    <Section title="Core">
-      {core ? (
-        <>
-          <Row label="Left this month">
-            {core.allowance_left_cents === null
-              ? "Unlimited"
-              : `${dollars(core.allowance_left_cents)} of ${dollars(included * 100)}`}
-          </Row>
-          <Row label="Spent this month">{dollars(core.spent_cents)}</Row>
-        </>
-      ) : (
-        <ErrorRow
-          title="Your Core usage is unavailable"
-          message="Try again in a few minutes."
-          onRetry={onRetry}
-        />
-      )}
-    </Section>
-  );
 }
 
 export function SubscriptionPanel({ onClose }: { onClose: () => void }) {
@@ -174,13 +141,12 @@ export function SubscriptionPanel({ onClose }: { onClose: () => void }) {
       <Section title="Plan">
         <Row label="Plan">{plans.free.name}</Row>
         <Row label="Includes">{includesLine("free")}</Row>
-        <Row label="Core">OpenRouter's free models</Row>
-        {state.core ? (
+        {state.usage ? (
           <Row label="Calls this month">
-            {`${callHours(state.core.call_seconds)} of ${freeCalls.hours} hours`}
+            {`${callHours(state.usage.call_seconds)} of ${freeCalls.hours} hours`}
           </Row>
         ) : null}
-        <DesktopSettingsRow label="More storage, every Core model and unlimited calls with Plus or Pro">
+        <DesktopSettingsRow label="More storage and unlimited calls with Plus or Pro">
           <Button asChild>
             <SiteLink to="/pricing" onClick={onClose}>
               See plans
@@ -251,8 +217,6 @@ export function SubscriptionPanel({ onClose }: { onClose: () => void }) {
         )}
       </Section>
 
-      <CoreSection plan={plan} core={state.core} onRetry={() => void load()} />
-
       {error ? (
         <FieldError message={<span role="alert">{error}</span>} className="px-1" />
       ) : null}
@@ -286,7 +250,7 @@ export function SubscriptionPanel({ onClose }: { onClose: () => void }) {
             <AlertDialogTitle>Cancel {name}?</AlertDialogTitle>
             <AlertDialogDescription>
               You keep {name} until {ends}. Then your account moves to Free, with{" "}
-              {plans.free.storage} of storage, Core on OpenRouter's free models and calls up to{" "}
+              {plans.free.storage} of storage and calls up to{" "}
               {freeCalls.hours} hours a month. Nothing is deleted: if you're over, you can still
               open, download and delete everything, but you can't add more until you're under.
             </AlertDialogDescription>

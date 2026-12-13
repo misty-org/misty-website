@@ -48,9 +48,7 @@ export async function fetchInviteCode(): Promise<string> {
   return ((await res.json()) as { code: string }).code;
 }
 
-export interface CoreUsage {
-  spent_cents: number;
-  allowance_left_cents: number | null;
+export interface PeriodUsage {
   call_seconds: number;
 }
 
@@ -61,7 +59,7 @@ export interface SubscriptionState {
   status?: string;
   current_period_end?: string;
   cancel_at_period_end: boolean;
-  core?: CoreUsage | null;
+  usage?: PeriodUsage | null;
 }
 
 export type BillingRefusalCode =

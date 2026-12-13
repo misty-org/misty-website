@@ -135,7 +135,7 @@ const sections: LegalSectionDef[] = [
             "Agents act on your instructions, on your computer, and signed in as you. You are responsible for the actions an agent takes on your behalf, including running commands, changing or deleting files, filling in forms, sending messages, making purchases, or changing settings in apps and on websites. Depending on the mode and access you choose, an agent may act without asking you first at each step. Don't give agents tasks you wouldn't do yourself.",
             "Websites, documents, and files can contain hidden instructions that mislead an agent. Pauses, confirmations, access settings, and other safeguards reduce risk, but they can fail and aren't a guarantee.",
             "You must follow the terms and usage policies of the model providers you use, and you may not use AI features to create content that is illegal, infringing, or harmful.",
-            "Your model provider bills you directly for the AI your agents use, and we aren't responsible for those charges. The only AI we charge for is Core on Misty Cloud, as our Cloud terms describe.",
+            "Your model provider bills you directly for the AI your agents use, and we aren't responsible for those charges. We don't charge for AI.",
           ]}
         />
         <p>
@@ -644,7 +644,7 @@ export default function Terms() {
       highlights={[
         "You own your content. We only use it to run Misty for you, and we never sell it or train AI models on it.",
         "The Misty app is open source under the GNU AGPL-3.0. If you run your own server, you're responsible for it.",
-        "Paid plans are billed in advance, plus tax where it applies. Cancelling takes effect at the end of the period you've paid for, and the only AI we charge for is Core on Misty Cloud.",
+        "Paid plans are billed in advance, plus tax where it applies. Cancelling takes effect at the end of the period you've paid for.",
         "AI can be wrong, and you're responsible for what you ask agents to do.",
         "Misty isn't a backup service. Keep copies of anything important.",
         "We work to keep Misty safe, but we don't guarantee it. You use it at your own risk, including the risk of data loss, stolen data, malware, and software defects.",
