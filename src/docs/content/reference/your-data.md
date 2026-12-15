@@ -1,7 +1,7 @@
 ---
 title: Your data
 order: 3
-updated: 2026-12-11
+updated: 2026-12-14
 description: What Misty keeps on your computer and on the server, and how to get a copy or delete your account.
 ---
 
@@ -28,13 +28,12 @@ Misty keeps its own data in a `.misty` folder in your home folder.
 On Misty Cloud, or on the server you chose:
 
 - Your account and profile.
-- Your Spaces' content: messages, projects and tasks, each project's artifacts and their versions, its agents'
+- Your Spaces' content: messages, projects and tasks, artifacts and their versions, its agents'
   definitions, and each agent's memory in its channels.
-- What a Space's members see of your agents: each agent's name, its state, the paths of the files its run is
-  changing, and its replies when someone mentions it in a text channel (what was asked, the reply, one line per
-  step).
-- Agent channels: each thread's messages, the agents' turns with their steps and tool results, engine sessions,
-  messages waiting for the next turn, and each thread's working folder with its outputs.
+- Personal agent chats and personal Library versions, where enabled. A reviewed copy in a Space is independent of its original.
+- Thread messages, visible tool activity, queued messages, approval records and synchronized working files. Background runs use a server marker for compatible sessions. The host keeps the native engine session ID locally.
+- Replies sent to a text channel and any written call notes explicitly sent to an agent.
+
 - Your sessions: one for each device you sign in on, with the device's name, its system and Misty's version, when
   it was last used, and a fingerprint of its sign-in key.
 - Your second factor, if you turned one on: its authenticator key, encrypted, and your backup codes, hashed.
@@ -46,10 +45,10 @@ call while it's happening: on Misty Cloud, Misty technically can, and on your ow
 protects it:
 
 - **Access checks.** The server checks on every read and write that you may see or change the thing: your roles
-  and the channel's permissions, and for a project's tasks, agents, artifacts and agent channels, that you're a
+  and the channel's permissions, and for a project's tasks, agents and agent channels, that you're a
   member of the project.
 - **Encryption in transit.** Everything between Misty and the server travels over HTTPS.
-- **Encryption at rest.** What agent channels hold (messages, turns, waiting messages, engine sessions and the
+- **Encryption at rest.** What agent channels hold (messages, turns, waiting messages, session markers and the
   working folders' lists of files) is encrypted in the server's database with a key only the server holds, each
   value tied to its own place so it can't be moved to another. Files (artifacts, attachments and the working
   folders' contents) sit in a file store that encrypts them on disk. On your own server, whoever runs it also

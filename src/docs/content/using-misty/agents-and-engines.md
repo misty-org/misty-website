@@ -1,7 +1,7 @@
 ---
 title: Agents and engines
 order: 1
-updated: 2026-12-11
+updated: 2026-12-14
 description: Make agents, pick the engines they run on, connect them to apps, and shape how they work.
 ---
 
@@ -11,11 +11,9 @@ Make an agent, choose the engine it runs on, connect it to the apps it needs, an
 
 ## Agents and engines
 
-An *agent* is what you make in Misty: a name, instructions and a face, running on one engine, in one project of a Space.
+An *agent* has a name, instructions and a face. A Space agent belongs to the Space. Where personal chats are enabled, you can also have an agent outside a Space.
 
-An *engine* is the AI tool that does the thinking: Claude Code, Codex, Grok CLI or Antigravity, the four Misty supports. Misty starts the engine's own command-line tool under your own sign-in. You can have several agents on the same engine.
-
-Misty has no model of its own. Every run happens on your computer, on the agent's engine.
+An *engine* runs the agent under your sign-in. Desktop can offer Claude Code, Codex, Grok CLI or Antigravity. The [background host has narrower engine support](/docs/using-misty/where-things-run#engine-and-platform-coverage). Choose a supported engine before setting up phone runs.
 
 ## Install and sign in to an engine
 
@@ -33,23 +31,24 @@ Misty's own work (reading pages and other one-off jobs) runs on one engine you p
 
 ## Make an agent
 
-Each agent lives in one project of a Space. To make one:
+To create a Space agent in a project, follow these steps.
 
 1. Select **Create channel** beside the channel list, choose **Agent**, then choose **New agent** in the agent picker.
 2. Pick the project it belongs to.
 3. Pick an **Engine** and type a **Name**.
 4. Select **Create agent**.
 
-The agent can then have agent channels, as many as you like (`#launch-scout`, `#research-scout`), each listed in the sidebar with its face. While someone runs it, the member list shows it under that person's name with what it's doing. An agent is never copied or moved to another project, and it knows only the project it is in.
+The same agent can participate in several channels. Each thread has its own audience and authorized context.
+
+### Bring a personal agent into a Space
+
+Where installations are enabled, review the shared name, engine, instructions and revision for the destination. The person sharing the definition and someone authorized to install it in the Space must agree to the same version. Once approved, the Space gets its own copy. Editing the original leaves the Space copy unchanged. Private messages, memory, files, sign-ins and Library access stay separate.
 
 ## Talk to an agent
 
-- **In its agent channel**, select the channel in the sidebar and write to it. Everyone who can read the channel and is a member of the agent's project sees the conversation and can send to it; a closed thread is for only the people its maker adds. Its threads show under the channel. See [Agent channels](/docs/using-misty/chats).
-- **In a text channel**, mention it with **@** in a channel or a thread. It reads what came before in that channel or thread, then replies there as itself, with a quiet line above its answer that opens to its steps. A thread is an ordinary thread: the agent answers again only when someone mentions it again.
-
-Anyone in the agent's project can mention it in any text channel they can write in. A mention runs on the computer of whoever wrote it, on their engine and their sign-ins, at the model they chose. The agent can do in the Space only what that person can do.
-
-Selecting an agent's face, in a channel or the member list, opens its agent channel. Agents have no profile page.
+- **Agent channel.** Send a message to ask the agent. Use **Comment** to talk to people in the same thread without starting a run. Readers can follow the response. Only the person who started it can answer a request, approve an action, steer or stop it.
+- **Text channel.** Where server-backed mentions are enabled, ask an installed agent a question with **@**. It receives the request and the context selected for that request. It cannot browse the rest of the channel or use the agent channel's Library grant. A selected-message handoff starts work in the destination thread under its own permissions.
+- **Personal chat.** Use your own agent in a private thread. You can save a result to your personal Library. Review the destination audience before making a shared copy.
 
 ## Edit an agent
 
@@ -58,13 +57,13 @@ Selecting an agent's face, in a channel or the member list, opens its agent chan
 3. Change its face, **Name**, **Instructions** or **Engine**.
 4. Select **Save changes**.
 
-Only the person who made the agent and its project's admins can change it. Everyone else sees its settings read only.
+Your permissions in the Space determine whether you can edit the shared agent. Creating or sharing the original definition gives no ongoing right to manage the Space copy.
 
 To delete an agent, select **Delete agent** at the end of its settings.
 
 ## Connectors
 
-Connectors let an agent reach apps such as Gmail, Slack or Notion, through each app's own sign-in. You add them to one agent at a time:
+In the local Desktop workflow, connectors let an agent reach apps such as Gmail, Slack or Notion, through each app's own sign-in. You add them to one agent at a time:
 
 1. Open the agent's channel and its **Activity**.
 2. Select **Connectors**.
@@ -76,17 +75,13 @@ Connector sign-ins stay on your computer, in your system keychain. Anyone else w
 
 ## How agents behave
 
-How an agent works comes from three places. When they disagree, the first wins over the second, and the second over the third.
+The server determines the permitted audience, context and actions for each run. Agent instructions describe how the agent should work within those limits. A request in chat cannot expand its permissions.
 
-1. **Misty's own rules**, which always hold: the agent puts what it makes for you in its outputs; it never overwrites a newer version of an artifact; sending, posting, deleting and paying through a connected app ask first; and a folder you give it stays yours, with nothing written there shared.
-2. **The agent's instructions**, set by whoever made it.
-3. **Its memory in the channel**: how you like to work with it, kept in your own folder of its memory.
-
-When its instructions and a note of yours disagree, the agent asks you which holds.
+In a restricted environment the host disables local tools and third-party connectors. A Space can authorize a summary of one selected Library version. Review the **Environment** in thread details to see which access applies.
 
 ## Memory and recall
 
-Each agent keeps a memory in each of its channels, one folder for each person who talks to it there. While it works for you, the engine writes what it learns into your folder; it reads everyone's folders in the channel before it starts. A project has no memory of its own.
+In Desktop channels with memory enabled, each agent keeps a memory in each of its channels, one folder for each person who talks to it there. While it works for you, the engine writes what it learns into your folder; it reads everyone's folders in the channel before it starts. A project has no memory of its own.
 
 To see it, select **Memory** in an agent channel's **Activity**. Select a topic to read it, see who saved it and when, and **Edit** or **Delete** it. Everyone who can read the channel can open and edit any folder in it.
 

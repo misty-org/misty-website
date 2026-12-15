@@ -1,7 +1,7 @@
 ---
 title: Make your first agent
 order: 3
-updated: 2026-12-11
+updated: 2026-12-14
 description: Set up an engine, make an agent on it, and give it its first task.
 ---
 
@@ -66,32 +66,17 @@ ready.
 
 ## Where the agent works
 
-Every thread works in a folder of its own, which you never need to see. It follows the thread to whichever
-computer runs its next turn, kept on the Space's server. What the agent makes for you lands in its
-**Outputs**, under **Activity**, and becomes one of the project's artifacts only when you add it. To let it work in one of your own folders, give it the folder
-([Your files](/docs/using-misty/your-files)).
+An ordinary agent channel has a working folder for each thread. Supported files follow the thread to your next computer. A generated output stays in its thread until you save it to a Library. Review who can read the destination before saving.
+
+For phone runs, see [Use your phone](/docs/using-misty/where-things-run#use-your-phone). Restricted environments do not sync a working folder.
 
 ## How the agent asks you
 
-Misty has four modes. Each one is set with the engine's own controls, and Misty offers a mode only where the
-engine can hold the agent to it, so an engine may offer fewer than four.
+A background run uses **Supervised** mode. If the agent asks to run a command or change a file, review the command, working directory or proposed changes in the thread. Choose **Allow once** or **Deny**. When the action cannot be shown safely, you cannot approve it.
 
-| Mode         | What the agent does without asking                                                                                                   |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Supervised   | Reads. It asks before every change and every command.                                                                                |
-| Accept edits | Reads, and changes files in the thread's folder and the folders you gave it. It asks before running a command or anything else.      |
-| Plan         | Reads and writes a plan. Nothing changes until you approve the plan, and then it starts the work.                                    |
-| Full access  | Everything, kept inside the thread's folder and the folders you gave it. Offered only where the engine can be kept to those folders. |
+Only the person who started the turn can respond. A request can expire. If an answer was saved but delivery remains uncertain, inspect the thread before trying again.
 
-A new thread starts in Accept edits. Grok has no Accept edits mode of its own, so a Grok thread starts in
-Supervised. To change a thread's mode, type `/permissions` to step to the next mode, or `/permissions` and the
-mode's name, such as `/permissions supervised`. **Shift+Tab** in the message box steps through them too.
-
-When the agent wants to do something its mode doesn't allow, it asks with a card in its turn: **Allow once**,
-**Allow for this thread**, **Always** or **Deny**. Typing in the message box while a card waits denies it, and
-the agent reads what you typed as the reason. A card waits until someone answers it: it never answers itself.
-
-Sending, posting, deleting and paying through a connected app always ask first, in every mode.
+Local Desktop runs can offer additional modes depending on the engine. See [Agent channels](/docs/using-misty/chats#modes-and-permissions).
 
 ## Next steps
 

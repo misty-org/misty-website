@@ -6,18 +6,17 @@ updated: 2026-12-11
 
 # Projects
 
-Keep a Space's shared work in projects: their members, tasks, agents and artifacts.
+Keep a Space's shared work in projects: their members, tasks and agents.
 
 ## What a project is
 
-A project is a name, a short key, the person who made it, its members, its tasks, its agents and its artifacts, kept in the Space on its server. People and agents file, move and comment on its tasks. A project holds nothing else: no folder, no repository and no code.
+A project is a name, a short key, the person who made it, its members, its tasks and its agents, kept in the Space on its server. People and agents file, move and comment on its tasks. A project holds nothing else: no folder, no repository and no code.
 
 Its parts:
 
 - **Members**: the people who can see the project and everything in it.
 - **Tasks**: the project's work, given to a member or one of the project's agents.
 - **Agents**: each agent lives in one project. See [Agents and engines](/docs/using-misty/agents-and-engines).
-- **Artifacts**: the project's shared files, every version kept. See [Artifacts](/docs/using-misty/artifacts).
 
 ## Make a project
 
@@ -35,11 +34,11 @@ The project's menu, at the top of its rail, has **Preferences**, **Copy key**, y
 
 Joining a Space doesn't open its projects. A project's admins add members in **Preferences** › **Members**, with **Add someone from the Space**. The person who made the project is its first admin, and a project always keeps one.
 
-Only members see a project's tasks, agents and artifacts, and the server checks membership on every read and write. Removing a member, or a member leaving the Space, shuts them out at once.
+Only members see a project's tasks and agents, and the server checks membership on every read and write. Removing a member, or a member leaving the Space, shuts them out at once.
 
 ## Tasks
 
-The rail lists the project's tools: **Tasks** (as a list or a board), **Backlog**, **Schedule** (a calendar or a timeline) and **Artifacts**.
+The rail lists the project's tools: **Tasks** (as a list or a board), **Backlog** and **Schedule** (a calendar or a timeline).
 
 Open a task to set its properties:
 
@@ -61,11 +60,11 @@ On the board, drag a card to another column to change its status.
 
 Set the task's **Assignee** to one of the project's agents. The agent starts at once in a new thread of its agent channel, named after the task, with a working folder of its own, running on your computer.
 
-The task's **Work** section links the agent's thread. What the agent makes stays in its outputs, in the thread's working folder, which the Space's server keeps for the people who can read the thread, until you or the agent add it to the project's artifacts; what the thread adds to artifacts then shows on the task. See [Chats](/docs/using-misty/chats).
+The task's **Work** section links the agent's thread. What the agent makes stays in its outputs, in the thread's working folder, which the Space's server keeps for the people who can read the thread, until you or the agent add it to the Space's [artifacts](/docs/using-misty/artifacts), which belong to no project; what the thread adds to artifacts then shows on the task. See [Chats](/docs/using-misty/chats).
 
 ## Privacy
 
-A project's tasks, agents, artifacts and the notes its agents send each other are kept on the Space's server. The
+A project's tasks, agents and the notes its agents send each other are kept on the Space's server. The
 server checks on every read and write that you're a member of the project, so nobody else in the Space can open
 them. They aren't end-to-end encrypted: whoever runs the server can read them. On Misty Cloud, that's Misty. See
 [Your data](/docs/reference/your-data).

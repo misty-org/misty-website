@@ -1,7 +1,7 @@
 ---
 title: Agent channels
 order: 2
-updated: 2026-12-11
+updated: 2026-12-14
 description: Work with an agent in its channel, together with your project, see what it did and made, and step back through its turns.
 ---
 
@@ -28,9 +28,11 @@ An agent channel is built like a text channel: the same messages, the same tools
 
 When you send a message to a thread where nothing is running, the agent's turn runs on your computer, with your engine, your sign-in and the model you chose. Everyone in the thread watches it happen: each step as it starts and ends, and the reply as it's written. The finished turn, with its steps, stays in the thread for everyone, along with who ran it.
 
-A thread runs one turn at a time. A message sent while a turn runs waits under it, with its sender's face, in order, and goes when the turn ends; until then its sender can edit or withdraw it. If whoever sent the next message is offline, it waits for them, or anyone in the thread can select **Run it here** to run it on their own computer. Other threads, and other agents, keep working at the same time, on whoever's computer ran them.
+A thread runs one turn at a time. **Send** asks the agent. **Comment** leaves a human message in the conversation, even when it mentions the agent. Comments never start a turn, steer an active run or answer a question.
 
-Only the person whose message the turn runs can stop it, from any of their devices, and so can whoever took it over with **Run it here**: select **Stop response**, or type `/stop`. The turn notes who stopped it. Stop asks the engine to end the turn and keeps it ready for the next one. Anyone else says what they want in the thread. While a turn runs on your computer, because you sent it or took it over, what you send joins it on an engine that can take it (Claude Code and Codex); otherwise it waits in the queue like any message.
+Only the person who started a turn can answer questions, approve actions, steer it or stop the response. This holds across their signed-in devices. Other members with access can read the live response and comment. When someone else starts a turn, they need their own signed-in engine. If a selected computer goes offline, the request waits for that computer.
+
+To run a turn with Desktop closed, see [Use your phone](/docs/using-misty/where-things-run#use-your-phone).
 
 You write your own message: there's no shared draft. Who is in the thread shows as faces in its bar, and who is typing shows above the message box.
 
@@ -43,7 +45,7 @@ Select **Add** (the + in the message box), then:
 - **Attach files** for pictures (JPEG, PNG, WebP), PDFs, Word documents, and text, Markdown, CSV or JSON files. You can also drop files on the chat.
 - **Capture part of the screen** to send a picture of what you see.
 - **Misty's browser** to let the agent use the built-in browser for this message. See [Browser](/docs/using-misty/browser).
-- **Add from artifacts** to send one of the project's artifacts.
+- **Add from artifacts** to send one of the Space's artifacts.
 
 ## Where a thread works
 
@@ -86,11 +88,15 @@ The panes:
 
 ## Modes and /permissions
 
-Misty has four modes: **Supervised** (the agent reads, and asks before every change and command), **Accept edits** (it also changes files in the thread's working folder and the folders you gave it, and asks before running a command or anything else), **Plan** (it reads and writes a plan, and starts the work once you approve it) and **Full access** (it does everything without asking, kept inside those folders). Each is set with the engine's own controls, and a mode is offered only where the engine can hold the agent to it. A new thread starts in Accept edits, or in Supervised on an engine with no Accept edits mode of its own, such as Grok. Full access is offered only where the engine can be kept to the thread's folders.
+A run on the background host uses **Supervised** mode. A restricted environment allows no local tools.
+
+On Desktop, a local run can offer four modes depending on the engine. These include **Supervised** (the agent reads, and asks before every change and command), **Accept edits** (it also changes files in the thread's working folder and the folders you gave it, and asks before running a command or anything else), **Plan** (it reads and writes a plan, and starts the work once you approve it) and **Full access** (it does everything without asking, kept inside those folders). Each is set with the engine's own controls, and a mode is offered only where the engine can hold the agent to it. A local thread can start in Accept edits, or in Supervised on an engine with no Accept edits mode of its own, such as Grok. Full access is offered only where the engine can be kept to the thread's folders.
 
 To run a thread in another mode, type `/permissions` to step to the next one, or `/permissions` and the mode's name, or press **Shift+Tab** in the message box to step through them. The message box shows the mode only while it isn't the default.
 
-When the agent asks, the question is a card in its turn with **Allow once**, **Allow for this thread**, **Always** and **Deny**. **Allow for this thread** lets the same thing through again in this thread, and **Always** lets it through in this channel for you until Misty quits; neither is written into your folders or the engine's own settings. Typing in the message box while a card waits denies it, and the agent reads what you typed as the reason. A card waits as long as it takes and never answers itself. The person who sent the message answers it, and so can whoever runs the turn and anyone with **Approve agent actions** in the channel, from any computer. If your answer can't reach the agent, the card says so and you can answer again. When you @mention an agent in a text channel, its cards show only to you, in the agent's line at the end of the channel.
+Review the action in the turn before answering. Remote command and file approvals apply once. If the host cannot supply reviewable details or the request expired, you cannot approve it. Commands, file changes, plans and questions have different cards. An approval applies to that request. A Space administrator cannot approve on behalf of the person who started the run.
+
+Misty saves the first authorized answer and tracks delivery separately. An answer can be saved while the computer is still receiving it. Delivery confirms that the engine received the answer. Check the final turn to see whether the action succeeded. If delivery is uncertain, check the result before repeating a command or making a new request.
 
 Sending, posting, deleting and paying through a connected app always ask first, in every mode.
 

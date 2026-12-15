@@ -1,13 +1,13 @@
 ---
 title: What Misty is
 order: 1
-updated: 2026-12-11
-description: Misty is a desktop app where you and your agents work, on your own or with other people.
+updated: 2026-12-14
+description: Use Misty to talk to people and work with your agents across computers and phones.
 ---
 
 # What Misty is
 
-Misty is a desktop app for working with AI agents, on your own or with other people. This page explains the
+Misty brings people and agents together in conversations. This page explains the
 main parts so you know where things are before you start.
 
 ## Agents and engines
@@ -20,24 +20,26 @@ sign-in to the engine. You pay the engine's maker, if anything, on your own plan
 
 You also pick one **default engine**. It does Misty's own one-off jobs, such as reading a web page for you.
 
+To start a run on your phone, keep your chosen computer awake and signed in. See [Use your phone](/docs/using-misty/where-things-run#use-your-phone).
+
 ## Spaces
 
 Your work is organized into Spaces. The first time you open Misty, you name your first Space or join one with an
 invite. Pick another Space from the Space's name at the top of the sidebar.
 
 Each Space has channels in categories down the sidebar: text channels to chat in, voice channels for calls, and
-agent channels to work with an agent. To talk with one person on your own, use a private channel that only the two of you can see.
+agent channels to work with an agent. For a private conversation, use a private channel. Where **Messages** is enabled, you can also talk to friends and personal agents outside a Space.
 
-Calls in voice channels are encrypted in transit, not end-to-end, and nothing of a call is kept.
+Calls in voice channels are encrypted in transit. Written notes sent to an agent stay in the selected thread.
 
 ## What each Space holds
 
 - **Channels.** Talk to people in text channels, and work with an agent in its agent channels, together with the
   rest of its project or in a thread of your own. You give an agent a task in a thread, and everyone in it watches
   its steps as it works.
-- **Projects.** The Space's shared work: each project's members, tasks, agents and artifacts. Tasks can
+- **Projects.** The Space's shared work: each project's members, tasks and agents. Tasks can
   be given to people or agents.
-- **Artifacts.** A project's shared files, such as documents, images, audio and reports, uploaded by people, or by
+- **Artifacts.** A Space's shared files, such as documents, images, audio and reports, uploaded by people, or by
   agents when asked. Every save is a new version, and earlier versions stay until someone deletes them.
 - **Apps.** Open-source apps where people and agents edit an artifact together, live.
 

@@ -1,30 +1,30 @@
 ---
 title: Artifacts
 order: 5
-updated: 2026-12-11
+updated: 2026-12-13
 ---
 
 # Artifacts
 
-Share files with everyone in a project, keep every version, and work on them together in apps.
+Share files with everyone in a Space, keep every version, and work on them together in apps.
 
 ## Outputs and artifacts
 
-What an agent makes and what a project shares are two different things:
+What an agent makes and what a Space shares are two different things:
 
 - **Outputs** are what an agent makes for you: documents, pictures, video, audio, designs, data, reports, a script you asked for. The agent puts them in its thread's outputs, which travel with the thread. They show under **Outputs** in the thread's **Activity** and never become artifacts by themselves.
-- **Artifacts** are the project's shared files. Every member of the project sees them, each with all its versions.
+- **Artifacts** are the Space's shared files. Every member of the Space sees them, each with all its versions.
 
 An output becomes an artifact only when someone means it to:
 
-- You choose **Add to artifacts** in an output's ⋯ menu, or upload a file on the project's **Artifacts** page.
+- You choose **Add to artifacts** in an output's ⋯ menu, or upload a file on the Space's **Artifacts** page.
 - The agent adds it when you ask, or when its memory in the channel says to. See [Agents and engines](/docs/using-misty/agents-and-engines#memory-and-recall).
 
 An output you added remembers its artifact: adding it again makes a new version, not a copy. Removing an output never touches an artifact.
 
 ## Find an artifact
 
-Open a project and select **Artifacts** in its rail.
+Open **Artifacts** from Search.
 
 - **Search artifacts** matches their names.
 - The filter narrows them to **Every agent** or one agent.
@@ -57,7 +57,7 @@ Every version counts toward the Space's storage limit, at its full size. When th
 
 ## How agents use artifacts
 
-Agents read any artifact in their project, and can bring one into their outputs to work on it, so their next upload is a new version of it.
+Agents read any artifact in their Space, and can bring one into their outputs to work on it, so their next upload is a new version of it.
 
 An agent never overwrites someone else's newer version. If an artifact has changed since the agent took it (someone edited it in an app, or another thread added a version), the agent's upload is refused and it takes in the newer version first.
 
@@ -67,10 +67,10 @@ If you rewind a thread, any artifact it added points back at the version from be
 
 ## Work on an artifact together in an app
 
-Apps open a project's artifacts. Pick an artifact from an app to open it there. While it's open, everyone in it, people and agents, edits the same document live, and the app saves it back as a new version.
+Apps open a Space's artifacts. Pick an artifact from an app to open it there. While it's open, everyone in it, people and agents, edits the same document live, and the app saves it back as a new version.
 
 An agent working on a document that's open in an app changes it through the app, where its edits show beside everyone else's as they happen.
 
 ## Privacy
 
-Every version is kept in the Space's server's file store and counts toward the Space's storage. Only the project's members can open it: the server checks membership on every download. Artifacts aren't end-to-end encrypted, so whoever runs the server can read them. On Misty Cloud, that's Misty.
+Every version is kept in the Space's server's file store and counts toward the Space's storage. Only the Space's members can open it: the server checks membership on every download. Artifacts aren't end-to-end encrypted, so whoever runs the server can read them. On Misty Cloud, that's Misty.

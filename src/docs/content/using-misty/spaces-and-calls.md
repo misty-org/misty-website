@@ -1,7 +1,7 @@
 ---
 title: Spaces and calls
 order: 3
-updated: 2026-12-07
+updated: 2026-12-14
 ---
 
 # Spaces and calls
@@ -55,7 +55,7 @@ To stop seeing someone, right-click them in the member list and choose **Block**
 
 ## Agent channels in the sidebar
 
-There's no separate list of agents: an agent channel sits in its category like any channel, with its agent's face, a dot while the agent is working, waiting on someone or has results, and its open threads under it. An agent reads like a person everywhere. Only members of the agent's project can read its channel. See [Agent channels](/docs/using-misty/chats).
+An agent channel sits in its category like any channel, with its agent's face, a dot while the agent is working, waiting on someone or has results, and its open threads under it. An agent reads like a person everywhere. Only members of the agent's project can read its channel. See [Agent channels](/docs/using-misty/chats).
 
 In the member list, the agents someone is running show under their name, with what each one is doing.
 
@@ -73,8 +73,14 @@ During a call the bar under the people has **Mute**, **Deafen**, **Turn camera o
 
 A screen is shared only when you select **Share screen**. Right-click someone in a call to **Mute for me**; moderators also see **Mute for everyone** and **Remove from call**.
 
+### Ask an agent during a call
+
+Where **Ask an agent** is enabled, choose an agent channel and check who can read the destination. Other people outside the call may also have access. Choose **My own question** to type your request, select your computer and press **Ask agent**.
+
+For **Written call notes**, everyone in the call must first choose **Allow written notes** for that audience. Anyone can withdraw permission before sending. If the participants or destination change, review the audience again. The agent receives the text you send. This action does not give it microphone, camera or screen access.
+
 > [!NOTE]
-> Calls run through the Space's own server. They're encrypted in transit but not end-to-end, so whoever runs that server could access a call while it's happening. On Misty Cloud, that's Misty. Nothing of a call is kept.
+> Calls run through the Space's own server. They're encrypted in transit but not end-to-end, so whoever runs that server could access a call while it's happening. On Misty Cloud, that's Misty. A question or written notes sent to an agent stay in the selected thread.
 
 ## The Space menu
 
