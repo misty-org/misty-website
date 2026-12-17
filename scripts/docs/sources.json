@@ -1,5 +1,5 @@
 {
-  "$comment": "Where the docs read misty-ui and misty-sdk from. In development a sibling checkout (path) is used as it is, so edits in that repository show up here at once. A build, or DOCS_SOURCES=pinned, clones repo at ref into .sources/ instead.",
+  "$comment": "Where the docs read misty-ui and the SDK in misty from. In development a sibling checkout (path) is used as it is, so edits in that repository show up here at once. A build, or DOCS_SOURCES=pinned, clones repo at ref into .sources/ instead.",
   "sources": [
     {
       "name": "ui",
@@ -10,9 +10,10 @@
     },
     {
       "name": "sdk",
-      "repo": "https://github.com/misty-org/misty-sdk.git",
+      "repo": "https://github.com/misty-org/misty.git",
       "ref": "main",
-      "path": "../misty-sdk"
+      "path": "../misty",
+      "subdirectory": "packages/sdk"
     }
   ]
 }

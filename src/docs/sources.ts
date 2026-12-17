@@ -108,7 +108,7 @@ export const sections: Section[] = [
   {
     id: "sdk",
     title: "SDK",
-    docs: docsOf(sdkRaw, sdkPages, "sdk", (path) => `${repository}/misty-sdk/edit/main/docs/${fileOf(path)}`),
+    docs: docsOf(sdkRaw, sdkPages, "sdk", (path) => `${repository}/misty/edit/main/packages/sdk/docs/${fileOf(path)}`),
   },
   {
     id: "design",

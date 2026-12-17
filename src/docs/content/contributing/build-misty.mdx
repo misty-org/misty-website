@@ -10,7 +10,7 @@ Build the Misty app from source and send a change. The app is a Tauri app: React
 
 ## Check out the repositories
 
-The app builds against the design system and the SDK from checkouts beside it, so clone all three into one folder.
+Clone the app and the design system into one folder. The SDK lives in `misty/packages/sdk` and shares the app’s npm install.
 
 <FileTree
   items={[
@@ -19,7 +19,6 @@ The app builds against the design system and the SDK from checkouts beside it, s
       children: [
         { name: "misty", note: "the app" },
         { name: "misty-ui", note: "@misty/ui, the components" },
-        { name: "misty-sdk", note: "@misty/sdk, for apps" },
       ],
     },
   ]}
@@ -28,7 +27,6 @@ The app builds against the design system and the SDK from checkouts beside it, s
 ```bash
 git clone https://github.com/misty-org/misty.git
 git clone https://github.com/misty-org/misty-ui.git
-git clone https://github.com/misty-org/misty-sdk.git
 ```
 
 ## What you need
