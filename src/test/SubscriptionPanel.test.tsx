@@ -44,7 +44,7 @@ const active = {
   status: "active",
   current_period_end: "2026-12-03T12:00:00Z",
   cancel_at_period_end: false,
-  core: { spent_cents: 480, allowance_left_cents: 320, call_seconds: 0 },
+  usage: { call_seconds: 0 },
 };
 
 const onClose = vi.fn();
@@ -84,14 +84,13 @@ it("shows Free to someone without a subscription, with plans to choose and nothi
       subscribed: false,
       plan: "free",
       cancel_at_period_end: false,
-      core: { spent_cents: 0, allowance_left_cents: 0, call_seconds: 5400 },
+      usage: { call_seconds: 5400 },
     }),
   );
   const link = await screen.findByRole("link", { name: "See plans" });
   expect(link).toHaveAttribute("href", "/pricing");
   expect(screen.getByText("Free")).toBeInTheDocument();
   expect(screen.getByText("5 GB of storage")).toBeInTheDocument();
-  expect(screen.getByText("OpenRouter's free models")).toBeInTheDocument();
   expect(screen.getByText("1.5 of 10 hours")).toBeInTheDocument();
   expect(screen.queryByRole("button", { name: "Cancel" })).toBeNull();
 
@@ -153,12 +152,12 @@ it("moves Plus to Pro yearly after confirming, posting the plan", async () => {
   );
   expect(await screen.findByText("Plus, monthly")).toBeInTheDocument();
   expect(screen.getByText("$8 a month")).toBeInTheDocument();
-  expect(screen.getByText("50 GB of storage and $3 of Core each month")).toBeInTheDocument();
+  expect(screen.getByText("50 GB of storage and unlimited calls")).toBeInTheDocument();
   const choices = screen.getByRole("group", { name: "Change plan" });
   fireEvent.click(within(choices).getByRole("button", { name: "Pro, $200 a year" }));
   const dialog = await screen.findByRole("alertdialog");
   expect(calls).toHaveLength(1);
-  expect(dialog).toHaveTextContent("500 GB of storage and $8 of Core each month");
+  expect(dialog).toHaveTextContent("500 GB of storage and unlimited calls");
   fireEvent.click(within(dialog).getByRole("button", { name: "Switch plan" }));
   expect(await screen.findByText("Pro, yearly")).toBeInTheDocument();
   expect(screen.getByText("$200 a year")).toBeInTheDocument();
@@ -203,30 +202,25 @@ it("offers every plan to switch between, and says a smaller one deletes nothing"
   ]);
   fireEvent.click(within(choices).getByRole("button", { name: "Plus, $8 a month" }));
   const dialog = await screen.findByRole("alertdialog");
-  expect(dialog).toHaveTextContent("You move to Plus, with 50 GB of storage and $3 of Core each month, right away");
+  expect(dialog).toHaveTextContent("You move to Plus, with 50 GB of storage and unlimited calls, right away");
   expect(dialog).toHaveTextContent("Nothing is deleted");
 });
 
-it("shows Core left this month and what was spent", async () => {
-  stubBilling(json(active));
-  expect(await screen.findByText("$3.20 of $8.00")).toBeInTheDocument();
-  expect(screen.getByText("$4.80")).toBeInTheDocument();
-  expect(screen.queryByText("Credit")).toBeNull();
+it("shows paid plan storage and unlimited calls without a call-limit meter", async () => {
+  stubBilling(json({ ...active, plan: "plus" }));
+  expect(await screen.findByText("50 GB of storage and unlimited calls")).toBeInTheDocument();
+  expect(screen.queryByText("Calls this month")).toBeNull();
 });
 
-it("shows the month's Core on Plus out of its $3", async () => {
-  stubBilling(json({ ...active, plan: "plus", core: { ...active.core, allowance_left_cents: 120 } }));
-  expect(await screen.findByText("50 GB of storage and $3 of Core each month")).toBeInTheDocument();
-  expect(screen.getByText("$1.20 of $3.00")).toBeInTheDocument();
-});
-
-it("says unlimited when the month's Core has no cap", async () => {
-  stubBilling(json({ ...active, core: { ...active.core, allowance_left_cents: null } }));
-  expect(await screen.findByText("Unlimited")).toBeInTheDocument();
-});
-
-it("says when Core usage can't be read and keeps the plan's controls", async () => {
-  stubBilling(json({ ...active, core: null }));
-  expect(await screen.findByText("Your Core usage is unavailable")).toBeInTheDocument();
-  expect(screen.getByRole("group", { name: "Change plan" })).toBeInTheDocument();
+it("keeps Free plan controls when call usage is omitted", async () => {
+  stubBilling(
+    json({
+      subscribed: false,
+      plan: "free",
+      cancel_at_period_end: false,
+      usage: null,
+    }),
+  );
+  expect(await screen.findByRole("link", { name: "See plans" })).toBeInTheDocument();
+  expect(screen.queryByText("Calls this month")).toBeNull();
 });

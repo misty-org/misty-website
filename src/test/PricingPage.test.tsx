@@ -92,8 +92,9 @@ describe("the pricing page", () => {
     expect(within(plan("Plus")).getByText("$8")).toBeInTheDocument();
     expect(within(plan("Pro")).getByText("$20")).toBeInTheDocument();
     expect(within(plan("Free")).getByText("Calls at 720p, 10 hours a month")).toBeInTheDocument();
-    expect(within(plan("Pro")).getByText("$8 of Core each month")).toBeInTheDocument();
-    expect(within(plan("Plus")).getByText("Every Core model, with $3 of Core each month")).toBeInTheDocument();
+    expect(within(plan("Plus")).getByText("50 GB of storage")).toBeInTheDocument();
+    expect(within(plan("Plus")).getByText("Unlimited calls")).toBeInTheDocument();
+    expect(within(plan("Pro")).getByText("500 GB of storage")).toBeInTheDocument();
     fireEvent.click(within(plan("Pro")).getByRole("button", { name: "Get Pro" }));
     expect(await screen.findByText("At /signin from /pricing?checkout=pro")).toBeInTheDocument();
   });
@@ -169,8 +170,8 @@ describe("the pricing page", () => {
   it("answers questions about plans and billing", () => {
     serve();
     renderPricing();
-    fireEvent.click(screen.getByRole("button", { name: "What is Core?" }));
-    expect(screen.getByText(/never billed after the fact/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Do you charge for agents?" }));
+    expect(screen.getByText(/Misty never charges for them/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "How does billing work?" }));
     expect(screen.getByRole("link", { name: "your account settings" })).toHaveAttribute("href", "/settings/subscription");
     expect(screen.getByRole("link", { name: "support@mistysys.com" })).toHaveAttribute("href", "mailto:support@mistysys.com");
