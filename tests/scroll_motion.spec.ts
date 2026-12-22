@@ -14,7 +14,8 @@ test("the hero centers its headline above the Misty screenshot", async ({ page }
     await expect(page.locator('.mist-hero h1')).toHaveCSS('color', 'rgb(247, 247, 248)');
     expect(window.y).toBeGreaterThanOrEqual(copy.y + copy.height - 1);
     expect(window.y).toBeLessThan(viewport.height);
-    expect(Math.abs(window.x + window.width / 2 - viewport.width / 2)).toBeLessThan(2);
+    const pageWidth = await page.evaluate(() => document.body.clientWidth);
+    for (const box of [copy, window]) expect(Math.abs(box.x + box.width / 2 - pageWidth / 2)).toBeLessThan(2);
   }
 });
 
@@ -151,7 +152,7 @@ test("gestures coming much faster than the animations let the page scroll freely
   await page.mouse.move(720, 450);
   for (let i = 0; i < 4; i++) {
     await page.mouse.wheel(0, 600);
-    await page.waitForTimeout(100);
+    await page.waitForTimeout(40);
   }
   await expect.poll(at).toBeGreaterThan(5);
   await page.waitForTimeout(500);

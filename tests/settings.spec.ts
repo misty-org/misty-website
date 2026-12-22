@@ -153,7 +153,7 @@ for (const theme of ["light", "dark"] as const) {
     ).toBeVisible();
     await expect(
       dialog.getByText(
-        "Your files stay on your computer.",
+        "Your folders stay on your computer.",
       ),
     ).toBeVisible();
     expect(await dialog.innerText()).not.toMatch(/\b(?:max|mika|credits?)\b/i);
@@ -402,6 +402,8 @@ test("a subscriber cancels and keeps Pro in settings, never at Stripe's login", 
       headers: { "Access-Control-Allow-Origin": "*" },
       body: JSON.stringify({
         subscribed: true,
+        plan: "pro",
+        interval: "month",
         status: "active",
         current_period_end: "2026-12-03T12:00:00Z",
         cancel_at_period_end: cancelled,

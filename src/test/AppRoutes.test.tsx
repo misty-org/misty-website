@@ -79,6 +79,7 @@ const pages: [string, string][] = [
   ["/changelog", "Changelog | Misty beta updates"],
   ["/blog", "Blog | Notes from Misty"],
   ["/roadmap", "Roadmap | What Misty is building"],
+  ["/connected", "You're connected | Misty"],
   ["/cloud/welcome", "Thanks for subscribing | Misty"],
   ["/setup", "Set up Misty | Misty"],
   ["/signin", "Sign in | Misty"],

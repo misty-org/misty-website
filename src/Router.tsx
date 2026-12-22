@@ -84,6 +84,14 @@ const site: RouteObject[] = [
         loader: () => redirect("/pricing"),
       },
       {
+        path: "connected",
+        ...page(() => import("./pages/Connected")),
+        handle: {
+          title: "You're connected | Misty",
+          description: "The app is connected. Go back to Misty to use it.",
+        },
+      },
+      {
         path: "cloud/welcome",
         ...page(() => import("./pages/CloudWelcome")),
         handle: {
