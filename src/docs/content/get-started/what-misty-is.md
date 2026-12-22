@@ -1,55 +1,64 @@
 ---
 title: What Misty is
 order: 1
-updated: 2026-12-14
-description: Use Misty to talk to people and work with your agents across computers and phones.
+updated: 2026-12-21
+description: Work with your own agents and your team in one app, on desktop and phone.
 ---
 
 # What Misty is
 
-Misty is an agentic development environment for desktop and mobile. Open a workspace to build with an agent. Use a Space to work with other people on the same documents, projects and tasks.
+Misty is an app for desktop and phone where you build with your own AI agents and work with other people.
 
-Suppose you and a teammate are preparing a release. You ask your agent to check the code and update a checklist. Your teammate edits the same document while their agent drafts release notes. Each of you controls your own agent. The document brings your work together.
+Suppose you and a teammate are preparing a release. You ask your agent to check the code. Your teammate edits the
+release notes with their own agent. You both have the same document open and talk in the same channel. Each of you
+runs only your own agent.
 
-## Agents and engines
+## Agents
 
-An **agent** works on a task in a session. An **engine** such as Claude Code or Codex runs it under your sign-in on the computer you choose. The engine provider may process requests on its own servers.
+An agent runs on an **engine**: a command-line tool such as Claude Code or Codex, on your computer, under your own
+sign-in. Misty has two kinds of agent:
 
-You also pick one **default engine**. It does Misty's own one-off jobs, such as reading a web page for you.
+- **Workspace agents** work in a folder on your computer. You start one for a piece of work.
+- **Bots** are agents you name and keep. Each has its own computer, instructions, memory and schedules.
 
-To start a run on your phone, keep your chosen computer awake and signed in. See [Use your phone](/docs/using-misty/where-things-run#use-your-phone).
+Every run belongs to one person. Nobody else can start, steer, approve or stop your agents.
 
 ## Spaces
 
-Your work is organized into Spaces. The first time you open Misty, you name your first Space or join one with an
-invite. Pick another Space from the Space's name at the top of the sidebar.
+A **Space** is where people work together. Each one holds its own:
 
-Use text channels for team conversations and voice channels for calls. Check the participants before sending a direct or group message. An agent’s private conversation and a message to a teammate have different audiences.
+- **Channels**, for text and for voice and video calls
+- **Direct messages and groups** between people in the Space
+- **Projects and tasks**
+- **Artifacts**: Docs, Sheets, Slides, Canvas, Whiteboard and other files, each with its versions
+- **Memory** that members chose to share with it
 
-## What each Space holds
+## Around the window
 
-- **Conversations.** Discuss work in channels or with selected people. Where agent mentions are available, review the context that accompanies your request.
-- **Projects and tasks.** Organize work, assignments and progress.
-- **Artifacts.** Save and share versions of documents, images and reports.
-- **Live apps.** People and agents can edit the same artifact together. Review what you share before publishing a result from your workspace.
+The rail on the left opens Misty's main places:
 
-## At the top of the sidebar
-
-- **Search** (⌘T) finds anything in Misty and opens your apps.
-- **Projects** opens the open Space's projects.
+| Place | What it's for |
+| --- | --- |
+| **Work** | Your workspaces, threads and Bots |
+| **Browser** | Misty's own web browser |
+| **Tasks** | Tasks, pull requests and issues |
+| **Hub** | Skills and MCP servers |
+| **Chats** | Channels, direct messages and groups |
+| **Library** | The Space's artifacts |
 
 ## What runs where
 
-- **Execution computer.** The machine that owns the workspace runs the tools and keeps engine sign-ins and working files. Misty includes a browser you can use alongside your agent.
-- **Misty server.** Your hosted or self-hosted server stores your account and Space content and coordinates activity. Earlier agent channels may also contain saved threads and synchronized working files. Check their audience before sharing sensitive information.
+- **Your computer** runs the engines, the tools and your files.
+- **Your Misty server**, hosted by Misty or by you, keeps your account, your Spaces and the records that keep your
+  devices in step.
 
-[Where things run](/docs/using-misty/where-things-run) has the details, and [Your data](/docs/reference/your-data) covers
-what is stored and how to remove it.
+[Where things run](/docs/using-misty/where-things-run) has the details, and
+[Your data](/docs/reference/your-data) covers what is stored and how to remove it.
 
 Misty is open source under the AGPL-3.0-or-later license.
 
 ## Next steps
 
 - [Install Misty](/docs/get-started/install) on macOS or Windows.
-- [Make your first agent](/docs/get-started/first-agent) and give it a task.
+- [Start your first agent](/docs/get-started/first-agent).
 - [Choose a server](/docs/get-started/choose-a-server): Misty Cloud or your own.

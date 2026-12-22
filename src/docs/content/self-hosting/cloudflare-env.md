@@ -1,7 +1,7 @@
 ---
 title: cloudflare.env
 order: 4
-updated: 2026-12-02
+updated: 2026-12-21
 ---
 
 # cloudflare.env
@@ -18,7 +18,7 @@ A Cloudflare account with your domain added as a zone and showing Active. R2 mus
 
 | Variable | What it is |
 | --- | --- |
-| `CLOUDFLARE_API_TOKEN` | An account API token with the permissions below. Required, and the only value in this file. Only the setup container gets it: every other service sees it blank. |
+| `CLOUDFLARE_API_TOKEN` | An account API token with the permissions below. Required, and the only value in this file. Only the setup container gets it. |
 
 Setup finds your zone and account from the token and `MISTY_URL`, so you name neither.
 
@@ -42,7 +42,7 @@ Create an account API token limited to your account and to the one zone your ser
 4. Write it into `cloudflare.env` in your settings folder.
 
 ```bash
-# $MISTY_ENV_DIR/cloudflare.env
+# <MISTY_ROOT>/.env/server/cloudflare.env
 CLOUDFLARE_API_TOKEN=<your API token>
 ```
 

@@ -6,17 +6,21 @@ updated: 2026-12-21
 
 # Overview
 
-Run your own Misty server to keep your Spaces, chats, files and owner-scoped sync state on infrastructure you control. This page explains what the server does and what you need before you set one up.
+Run your own Misty server to keep your accounts, Spaces and files on infrastructure you control. This page explains what
+the server does and what you need before you set one up.
 
 ## What a server does
 
-A Misty server is the authority for accounts, enrolled devices, Spaces (channels, Space-scoped DMs and groups, projects, tasks, live collaborative artifacts and published Space memory), and owner-scoped sync for Workspaces, agent sessions, personal Bots and Private memory. It also carries voice and video calls.
+A Misty server keeps accounts and devices, Spaces (channels, direct messages, groups, projects, tasks, artifacts and
+shared memory), and each person's own records: workspaces, agent conversations, Bots and private memory. It also carries
+voice and video calls.
 
-No AI runs on the server. Workspace agents, personal Bots, engines, tools and every model call run on each owner's enrolled computers, so the server holds no model or search keys. In production it refuses to start if one is set.
+No AI runs on the server. Agents, engines and model calls run on each person's own computers, so the server holds no
+model keys.
 
 ## What you need
 
-- An always-on Linux or macOS computer, such as a VPS, with Docker Engine and Compose v2. Two CPU cores and 2 GB of memory are enough for a small team. Its disk must be encrypted, since the database lives on it. See [Stored data](#stored-data).
+- An always-on Linux or macOS computer, such as a VPS, with Docker and Compose 2.26 or later. Two CPU cores and 2 GB of memory are enough for a small team. Its disk must be encrypted, since the database lives on it. See [Stored data](#stored-data).
 - Git, to get the code.
 - A domain on Cloudflare. The API is published through a Cloudflare Tunnel, so the app reaches it at a public `https://` address.
 - A firewall at your provider that you can open a few ports in, for calls, which reach the server directly.
@@ -27,10 +31,11 @@ The Misty app connects only to a public domain. A private address, such as a hom
 
 ## The pieces of the stack
 
-The server is one Docker Compose stack from the [misty-server](https://github.com/misty-org/misty-server) repository. You write the server's settings in `misty.conf` and two secrets files, and Compose runs the rest.
+The server is one Docker Compose stack from the [misty-server](https://github.com/misty-org/misty-server) repository. You write its settings in `~/.misty`, and Compose runs the rest.
 
 | Service | Runs | What it does |
 | --- | --- | --- |
+| `settings` | Once per start | Reads your settings, checks them, and gives each service only what it needs. |
 | `setup` | Once per start | Makes the root secret, checks it against your data, and sets up the tunnel, DNS and R2 on Cloudflare. |
 | `postgres` | Always | The database (PostgreSQL 16 with pgvector). |
 | `migrate` | Once per start | Applies database migrations. |
@@ -44,12 +49,17 @@ Files people add to a Space (artifacts, attachments, pictures) are kept in an R2
 
 ## Stored data
 
-Space data is not end-to-end encrypted, calls included. Your server reads what Spaces store, and protects it with access checks on every request and with encryption at rest. Whoever runs the server can read Space data, and so can anyone who gets into the server. Plan for that:
+The server can read what it stores, so whoever runs it can too, and so can anyone who breaks into it. Access checks on
+every request keep people out of what isn't theirs. Plan for the rest:
 
-- **The database's disk.** Space messages, tasks, projects and metadata are kept in the database in the clear, so the disk under the `postgres` volume must be encrypted: a provider's encrypted volume, or full-disk encryption on your own computer. Misty doesn't check this for you.
-- **The file store.** Files go to the R2 buckets setup makes, which Cloudflare encrypts at rest. If you point the server at another S3-compatible store, turn on default encryption for its bucket.
-- **Encrypted personal content and legacy agent channels.** Private owner-scoped messages, checkpoints and personal memory are encrypted for authorized owner devices before upload. In existing databases, historical **legacy agent channels** (their messages, turns, waiting messages, session markers and working folders' lists of files), Space links and second factors are encrypted in the database with a key derived from `SPACE_LINK_ENCRYPTION_KEY`, each value tied to its own row. Someone who has a copy of the database without that key can't read them; someone who holds both the database and the key can.
-- **The key itself.** `SPACE_LINK_ENCRYPTION_KEY` is derived from the server's root secret and can't be rotated. Keep the root secret secret, and keep a copy of it off the server ([Advanced options](/docs/self-hosting/advanced)): without it, Space links, people's second factors and legacy agent channels in existing databases can't be read again, even from a backup.
+- **The database's disk.** Messages, tasks, agent conversations and memory are kept in the database as plain text. Put the
+  `postgres` volume on an encrypted disk: a provider's encrypted volume, or full-disk encryption on your own computer.
+  Misty doesn't check this for you.
+- **The file store.** Files go to R2, which Cloudflare encrypts at rest.
+- **Secrets.** Passwords are hashed. Second factors and push addresses are encrypted in the database with
+  `SPACE_LINK_ENCRYPTION_KEY`, which setup derives from the server's root secret.
+- **The root secret.** Keep a copy of it off the server ([Advanced options](/docs/self-hosting/advanced#secrets)). Without
+  it, second factors and backups can't be read again.
 
 People sign in with sessions bound to their device, and can add a second factor. See [Account security](/docs/using-misty/account-security).
 

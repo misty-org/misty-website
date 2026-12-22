@@ -1,7 +1,7 @@
 ---
 title: oauth.env
 order: 5
-updated: 2026-12-02
+updated: 2026-12-21
 ---
 
 # oauth.env
@@ -41,7 +41,7 @@ For `MISTY_URL=misty.example.com` it's `https://misty.example.com/v1/auth/google
 6. Copy the client ID and the secret into `oauth.env` in your settings folder.
 
 ```bash
-# $MISTY_ENV_DIR/oauth.env
+# <MISTY_ROOT>/.env/server/oauth.env
 GOOGLE_CLIENT_ID=<your client ID>.apps.googleusercontent.com
 GOOGLE_CLIENT_SECRET=<your client secret>
 ```

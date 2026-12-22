@@ -1,57 +1,50 @@
 ---
-title: Make your first agent
+title: Start your first agent
 order: 3
-updated: 2026-12-14
-description: Set up an engine, make an agent on it, and give it its first task.
+updated: 2026-12-21
+description: Set up an engine, open a workspace, and give an agent its first task.
 ---
 
-# Make your first agent
+# Start your first agent
 
-Set up an engine, make an agent that runs on it, and send it a task. If you finished first-run setup, your first
-engine is already installed and you can start at step 2.
+Set up an engine, open a folder, and send a task. If you finished first-run setup, an engine is already installed and
+you can start at step 2.
 
 <Steps>
 <Step title="Install and sign in to an engine">
 
-An engine is the AI tool your agent runs on, such as Claude Code, Codex or Antigravity. It runs on your computer
-under your own sign-in.
+An engine is the command-line tool your agent runs on, such as Claude Code or Codex. It runs on your computer under
+your own sign-in.
 
-1. Open **Settings › Agents** and go to **Installed**.
-2. Next to the engine you want, select **Install**.
-3. Select **Sign in to** the engine and sign in on its maker's page.
-4. Wait until the engine shows **Ready**. If it doesn't, select **Check again**.
+1. Open **Settings › Engines** and go to **Installed**.
+2. Install the engine you want.
+3. Sign in on its maker's page.
 
 </Step>
-<Step title="Choose a workspace">
+<Step title="Add a workspace">
 
-1. On desktop, open **Work** and choose a workspace in **Workspaces**.
-2. Link a local folder if Misty asks for one. Check that the folder belongs to the project you intend to use.
-3. Choose an installed engine for the session.
+1. Open **Work**.
+2. In **Workspaces**, choose **Add folder** or **Clone repository**.
+3. Select **New thread** on the workspace, then start a conversation and pick the engine.
 
 </Step>
 <Step title="Send a task">
 
-Try a small request such as “Read the README and summarize how to run this project. Leave the files unchanged.” Send it in the workspace composer. Check the response before asking for changes.
+Try something small, such as "Read the README and summarize how to run this project. Leave the files unchanged."
+Check the reply before you ask for changes.
 
 </Step>
 </Steps>
 
-## Where the agent works
+## When the agent asks you
 
-The agent runs on the computer that owns the workspace. Check the folder and engine before granting tool access. To collaborate, choose a shared document or publish a reviewed result to the intended Space. A teammate can work on that same document from their own session.
-
-For phone runs, see [Use your phone](/docs/using-misty/where-things-run#use-your-phone).
-
-## How the agent asks you
-
-A background run uses **Supervised** mode. If the agent asks to run a command or change a file, review the command, working directory or proposed changes in the thread. Choose **Allow once** or **Deny**. When the action cannot be shown safely, you cannot approve it.
-
-Only the person who started the turn can respond. A request can expire. If an answer was saved but delivery remains uncertain, inspect the thread before trying again.
-
-Local Desktop runs can offer additional modes depending on the engine. See [Agent conversations](/docs/using-misty/chats#modes-and-permissions).
+Depending on its mode, the agent asks before it runs a command or changes a file. Read the command and the folder it
+runs in, then allow or deny it. Only you can answer for your agents. See
+[Modes](/docs/using-misty/chats#modes).
 
 ## Next steps
 
-- [Agents and engines](/docs/using-misty/agents-and-engines) covers engines, models and the default engine.
-- [Agent conversations](/docs/using-misty/chats) covers turns, attachments and inspecting results.
-- [Spaces and calls](/docs/using-misty/spaces-and-calls) covers working with other people and their agents.
+- [Agents and engines](/docs/using-misty/agents-and-engines) covers engines, skills, MCP servers and memory.
+- [Working with an agent](/docs/using-misty/chats) covers the conversation and its side panel.
+- [Bots](/docs/using-misty/bots) covers agents you name and keep.
+- [Spaces and calls](/docs/using-misty/spaces-and-calls) covers working with other people.

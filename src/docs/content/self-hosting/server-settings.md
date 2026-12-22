@@ -1,29 +1,25 @@
 ---
 title: Server settings
 order: 3
-updated: 2026-12-02
+updated: 2026-12-21
 ---
 
 # Server settings
 
-Set how your server runs: the images it runs, its hostname, its owner, email and the oldest app it accepts. Everything about a provider, such as its Google client, its database, its ports and Mailjet, lives in that provider's own file in your settings folder, covered below.
+Set your server's hostname, its owner, email and the oldest app it accepts.
 
-What Misty itself decides lives in the `[server]` section of `~/.misty/misty.conf`, and holds no secrets. Anyone who can reach your server's address can sign up, so keep the address to yourself and the people you share it with. Setup derives every key from the root secret in the stack's `secrets` volume ([Advanced options](/docs/self-hosting/advanced)), and each provider's values, secret or not, go in its file in your settings folder ([The settings folder](/docs/self-hosting/set-up-a-server)).
+What Misty decides goes in the `[server]` section of `~/.misty/misty.conf` and holds no secrets. Everything about a
+provider goes in that provider's own file in [the settings folder](/docs/self-hosting/set-up-a-server#the-settings-folder).
+A missing or misspelled value stops the start with a message that names it.
 
-## Every value is required
+## The [server] section
 
-The server reads each of these on every start and uses it, from `misty.conf` or the provider file named below. None has a default: a missing or misspelled value stops `docker compose up` with a message naming it.
-
-| Variable | What it is |
+| Setting | What it is |
 | --- | --- |
-| `MISTY_URL` | The API's public hostname, such as `misty.example.com`, written without `https://` or a path. It must be on a domain in your Cloudflare account. The API answers at `https://MISTY_URL/v1`. |
-| `MISTY_PORT` | In `misty.env`. The port the API listens on inside Docker, such as `8080`. The tunnel reaches the API at `http://api:MISTY_PORT`, and anything else on the server's network that calls the API uses the same port. |
-| `MISTY_OWNER_EMAIL` | The email of the server's owner, a Google account. The owner is the account that signs in with Google as this address. It sees the server's alerts in the app and is always let in. |
-| `MISTY_EMAIL` | `on` sends email through Mailjet, `off` sends none. |
+| `MISTY_URL` | The server's public hostname, such as `misty.example.com`, without `https://` or a path. It must be on a domain in your Cloudflare account. |
+| `MISTY_OWNER_EMAIL` | The owner's email, which must be a Google account. The owner sees the server's alerts in the app. |
+| `MISTY_EMAIL` | `on` sends email through Mailjet. `off` sends none. |
 | `MISTY_MIN_APP_VERSION` | The oldest Misty app the server accepts, such as `0.1.0`. An older app is asked to update. `0.0.0` accepts every app. |
-| `MISTY_API_IMAGE`, `MISTY_TOOLS_IMAGE` | The published images to run, `ghcr.io/misty-org/misty-server-api:<commit>` and `ghcr.io/misty-org/misty-server-tools:<commit>`, both of the same commit ([Updates and backups](/docs/self-hosting/updates-and-backups)). The stack builds nothing. |
-
-## Example
 
 ```ini
 # ~/.misty/misty.conf
@@ -36,26 +32,21 @@ MISTY_URL=misty.example.com
 MISTY_OWNER_EMAIL=you@gmail.com
 MISTY_EMAIL=off
 MISTY_MIN_APP_VERSION=0.1.0
-MISTY_API_IMAGE=ghcr.io/misty-org/misty-server-api:<commit>
-MISTY_TOOLS_IMAGE=ghcr.io/misty-org/misty-server-tools:<commit>
 ```
 
 ## The provider files
 
-Each file in your settings folder (`$MISTY_ENV_DIR`) holds everything about one provider, required wherever it applies.
+Write one `NAME=value` per line, with no comment after a value.
 
 | File | Holds |
 | --- | --- |
-| `misty.env` | `MISTY_PORT`, the port the API listens on inside Docker |
-| `oauth.env` | `GOOGLE_CLIENT_ID`, your Google OAuth client's ID, and `GOOGLE_CLIENT_SECRET` ([oauth.env](/docs/self-hosting/oauth-env)) |
+| `oauth.env` | `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` ([oauth.env](/docs/self-hosting/oauth-env)) |
 | `cloudflare.env` | `CLOUDFLARE_API_TOKEN` ([cloudflare.env](/docs/self-hosting/cloudflare-env)) |
-| `database.env` | `DB_NAME`, `DB_USER` and `DB_MIGRATION_USER`: the database, the API's role and the role that owns the schema, such as `misty`, `misty_app` and `misty`. Setup keeps their passwords in the `secrets` volume. |
-| `livekit.env` | `MISTY_LIVEKIT_TCP_PORT`, `MISTY_LIVEKIT_UDP_PORT` and `MISTY_LIVEKIT_TURN_UDP_PORT`: the ports calls use, `7881`, `7882` and `3478` unless you need others. LiveKit tells the app which ones, so change them only together with your firewall ([Calls](/docs/self-hosting/calls)). |
+| `database.env` | `DB_NAME`, `DB_USER` and `DB_MIGRATION_USER`: the database, the API's role and the role that owns the schema, such as `misty`, `misty_app` and `misty`. Setup makes their passwords. |
 | `mailjet.env` | Only while email is on, below. |
+| `apns.env` | Optional, to send push notifications to iPhones with your own Apple key: `APNS_TEAM_ID`, `APNS_KEY_ID`, `APNS_BUNDLE_ID` and `APNS_PRIVATE_KEY` (the `.p8` key on one line). Set all four or none. |
 
-Write one `NAME=value` per line, with no comment after a value,.
-
-Compose reads these from the environment, so load them into your shell before each `docker compose` command, as [Set up a server](/docs/self-hosting/set-up-a-server) shows. Apply a change with `docker compose up -d`, which recreates the services whose settings changed.
+Apply a change with `docker compose up -d --force-recreate`.
 
 ## Who may sign in
 
@@ -73,12 +64,12 @@ The server sends through Mailjet, as `Misty` from `MISTY_EMAIL_FROM` in `mailjet
 2. Write `mailjet.env` in your settings folder:
 
    ```bash
-   # $MISTY_ENV_DIR/mailjet.env
+   # <MISTY_ROOT>/.env/server/mailjet.env
    MAILJET_API_KEY=<your Mailjet API key>
    MAILJET_SECRET_KEY=<your Mailjet secret key>
    MISTY_EMAIL_FROM=hello@example.com
    ```
 
-3. Set `MISTY_EMAIL=on` in `[server]`, then run `docker compose up -d`.
+3. Set `MISTY_EMAIL=on` in `[server]`, then run `docker compose up -d --force-recreate`.
 
 `mailjet.env` is read only while email is on. With `MISTY_EMAIL=off`, delete it: a server set to send no email refuses to start with Mailjet values in place.

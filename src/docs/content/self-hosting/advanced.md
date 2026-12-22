@@ -6,14 +6,14 @@ updated: 2026-12-21
 
 # Advanced options
 
-Manage the server's secrets, its accounts and the operator API, and choose the published images it runs.
+Manage the server's secrets, its accounts and the images it runs.
 
 ## Secrets
 
 The server has one secret of its own, the root secret, in the stack's `secrets` volume. Setup derives every key from it: the database passwords, signing keys, the operator and metrics tokens, the LiveKit secret and the backup key. The API gets only its own share. None of them are in your settings.
 
 > [!WARNING]
-> If you lose the `secrets` volume but keep the database, setup stops with `secrets lost`. New keys would sign everyone out and make second factors, shared links, backups and any legacy agent channels in existing databases unreadable. Keep a copy off the server, such as in a password manager, and keep it as secret as the database: together they read everything the server keeps.
+> If you lose the `secrets` volume but keep the database, setup stops with `secrets lost`. New keys would sign everyone out and make second factors and backups unreadable. Keep a copy off the server, such as in a password manager, and keep it as secret as the database: together they read everything the server keeps.
 
 ```bash
 docker compose run --rm --no-deps --entrypoint tar setup -C /run/misty/secrets -czf - . > misty-secrets.tgz
@@ -37,7 +37,7 @@ docker compose run --rm setup retire MISTY_AUTH_SIGNING_KEY
 | `DB_MIGRATION_PASSWORD` | The next start moves the database onto the new password. Retire the old one after that. |
 | `DB_PASSWORD`, `MISTY_METRICS_TOKEN`, `LIVEKIT_API_SECRET` | Nothing more: the next start uses the new value everywhere. |
 
-The two keys that protect stored data can't be rotated: the Space link key (`SPACE_LINK_ENCRYPTION_KEY`), which encrypts Space links and people's second factors and, through a key derived from it, legacy agent channels kept in existing databases, and the backup key (`MISTY_BACKUP_AGE_IDENTITY`).
+The two keys that protect stored data can't be rotated: `SPACE_LINK_ENCRYPTION_KEY`, which encrypts people's second factors and push addresses, and the backup key (`MISTY_BACKUP_AGE_IDENTITY`).
 
 ### Servers set up before the root secret
 
@@ -48,9 +48,7 @@ docker compose run --rm setup adopt-root
 docker compose up -d --force-recreate
 ```
 
-Each moved key keeps its old value valid until you retire it. The two keys that protect stored data stay as they are. `adopt-root --discard-data` moves them too, which makes second factors, shared links, older backups and any legacy agent channels unreadable, so use it only on a server with no data you need.
-
-To move an older server's settings out of `misty.env`, see [Updates and backups](/docs/self-hosting/updates-and-backups).
+Each moved key keeps its old value valid until you retire it. The two keys that protect stored data stay as they are. `adopt-root --discard-data` moves them too, which makes second factors and older backups unreadable, so use it only on a server with no data you need.
 
 ## Accounts
 
@@ -69,13 +67,13 @@ curl -s -H "Authorization: Bearer $token" "http://127.0.0.1:8081/operator/v1/acc
 curl -s -X POST -H "Authorization: Bearer $token" "http://127.0.0.1:8081/operator/v1/accounts/ACCOUNT_ID/setup-key"
 ```
 
-- `POST /operator/v1/accounts` with an `email`, and optional `limits`, creates an account. Limits are `storage_bytes`, `devices`, `shared_spaces`, `space_members`, `spaces`, `upload_bytes`, `integrations_per_space` and `tasks_per_space`, each unlimited unless set.
+- `POST /operator/v1/accounts` with an `email`, and optional `limits`, creates an account. Limits are `storage_bytes`, `upload_bytes`, `devices`, `spaces`, `shared_spaces`, `space_members`, `tasks_per_space`, `call_seconds` and `call_video_height`, each unlimited unless set.
 - Creating an account, or `POST …/setup-key`, returns a single-use `setup_link`. Send it to the person: the same link sets a first password or resets a forgotten one. With [email](/docs/self-hosting/server-settings) on, the server sends it for you.
 - `PATCH …/accounts/ACCOUNT_ID` changes limits, and `…/suspend`, `…/resume` and `…/close` suspend, resume and close an account. A closed account is read-only, then deleted with its data after the given number of days unless it is resumed.
 
 ## Published images
 
-The stack only runs published images, named by `MISTY_API_IMAGE` and `MISTY_TOOLS_IMAGE` in `[server]` ([Server settings](/docs/self-hosting/server-settings)).
+The stack runs the published images that the environment variables `MISTY_API_IMAGE` and `MISTY_TOOLS_IMAGE` name ([Set up a server](/docs/self-hosting/set-up-a-server)).
 
 - Each push to `main` publishes `ghcr.io/misty-org/misty-server-api` and `ghcr.io/misty-org/misty-server-tools`, tagged with the full commit SHA.
 - Each `v*` tag of the repository publishes them under its name, such as `v1.2.3`. Tags never move, and there is no `latest`.

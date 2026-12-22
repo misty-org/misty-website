@@ -1,76 +1,53 @@
 ---
 title: Artifacts
-order: 5
-updated: 2026-12-13
+order: 6
+updated: 2026-12-21
+description: Make documents with your team, keep every version, and find them in the Library.
 ---
 
 # Artifacts
 
-Share files with everyone in a Space, keep every version, and work on them together in apps.
+Artifacts are a Space's shared files. Everyone in the Space can open them, and each one keeps its versions. Find them in
+**Library**.
 
-## Outputs and artifacts
+## Make one
 
-What an agent makes and what a Space shares are two different things:
+In **Library**, make a new file of one of these kinds, or upload one you have:
 
-- **Outputs** are what an agent makes for you: documents, pictures, video, audio, designs, data, reports, a script you asked for. The agent puts them in its thread's outputs, which travel with the thread. They show under **Outputs** in the thread's **Activity** and never become artifacts by themselves.
-- **Artifacts** are the Space's shared files. Every member of the Space sees them, each with all its versions.
+| Kind | For |
+| --- | --- |
+| **Docs** | Written documents |
+| **Sheets** | Spreadsheets |
+| **Slides** | Presentations |
+| **Canvas** | Free-form pages |
+| **Whiteboard** | Drawings and diagrams |
 
-An output becomes an artifact only when someone means it to:
+You can also upload pictures, video, audio and other files.
 
-- You choose **Add to artifacts** in an output's ⋯ menu, or upload a file on the Space's **Artifacts** page.
-- The agent adds it when you ask, or when its memory in the channel says to. See [Agents and engines](/docs/using-misty/agents-and-engines#memory-and-recall).
+## Work on it together
 
-An output you added remembers its artifact: adding it again makes a new version, not a copy. Removing an output never touches an artifact.
+Open the same artifact as a teammate and you both edit it live. Your agents can edit it too, through Misty's own tools.
+Nobody has to join anyone else's agent conversation.
 
 ## Find an artifact
 
-Open **Artifacts** from Search.
-
-- **Search artifacts** matches their names.
-- The filter narrows them to **Every agent** or one agent.
-- The sort orders them by **Last updated**, **Name** or **Size**.
-- Switch between the grid and the list with the buttons in the bar.
-
-Each artifact shows its kind, who made it, its size, how many versions it has and when it last changed. A task shows the artifacts its agent's thread added, and Search finds artifacts by name.
-
-## Open, download and rename
-
-Select an artifact to open its details beside the list: a preview, its facts, and its **Versions**. From its **⋯** menu or the details you can **Download** or **Rename** it.
-
-To add an artifact to a message, choose **Add from artifacts** in the composer.
+Search by name in **Library**, filter by type, date or project, and sort by last updated, name, type or size. To add one
+to a message, choose **Add from artifacts** in the message box.
 
 ## Versions
 
-Under **Versions**, each row shows when it was saved, who saved it and its size. The one in use is marked **Current**.
+Select an artifact to see its details. Under **Versions** you can open or download an older version, restore it, or
+delete it. Restoring makes that version current again and keeps the others.
 
-- **See an older version**: open its **⋯** menu and choose **Open**, or **Download** it.
-- **Go back to it**: choose **Restore**. That version becomes current again, and the others stay.
-- **Save your own version**: select **Save a new version** in the details and pick the file.
-- **Delete one version**: choose **Delete** in its **⋯** menu. The current version can't be deleted; restore another one first.
-- **Clear history**: deletes every version but the current one.
-
-Deleting a version, clearing history or deleting an artifact asks first, and can't be undone. Agents never delete artifacts: only the person who made one, or someone whose role can **Manage artifacts**, can.
+What an agent makes in a conversation stays under **Outputs** in **Activity** until someone adds it to the Space's
+artifacts.
 
 ## Storage
 
-Every version counts toward the Space's storage limit, at its full size. When the Space is full, saving stops with "This Space is out of storage". Delete artifacts you don't need, or clear their history, to make room. A Space with no limit set has no cap.
-
-## How agents use artifacts
-
-Agents read any artifact in their Space, and can bring one into their outputs to work on it, so their next upload is a new version of it.
-
-An agent never overwrites someone else's newer version. If an artifact has changed since the agent took it (someone edited it in an app, or another thread added a version), the agent's upload is refused and it takes in the newer version first.
-
-Some files never upload: secrets (`.env` files, keys, credentials), installed dependencies, build output and system files. The upload says which and why.
-
-If you rewind a thread, any artifact it added points back at the version from before.
-
-## Work on an artifact together in an app
-
-Apps open a Space's artifacts. Pick an artifact from an app to open it there. While it's open, everyone in it, people and agents, edits the same document live, and the app saves it back as a new version.
-
-An agent working on a document that's open in an app changes it through the app, where its edits show beside everyone else's as they happen.
+Every version counts toward the Space's storage at its full size. When the Space is full, saving stops with "This Space
+is out of storage." Delete artifacts or versions you don't need to make room.
 
 ## Privacy
 
-Every version is kept in the Space's server's file store and counts toward the Space's storage. Only the Space's members can open it: the server checks membership on every download. Artifacts aren't end-to-end encrypted, so whoever runs the server can read them. On Misty Cloud, that's Misty.
+Only the Space's members can open its artifacts, and the server checks this on every download. Whoever runs the server
+can read them. On Misty Cloud, that's Misty.

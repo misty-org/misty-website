@@ -1,7 +1,7 @@
 ---
 title: Plans
 order: 2
-updated: 2026-12-13
+updated: 2026-12-21
 description: What Free, Plus and Pro on Misty Cloud include, and how to change or cancel a plan.
 ---
 
@@ -24,7 +24,6 @@ change or cancel yours.
 
 - Every plan has every feature, and works with Claude Code, Codex, Antigravity and the other engines.
 - Your agents run on your own engines, under your own plans with their makers, so Misty never charges for them.
-- Voice for Hub uses your Space's own ElevenLabs account, on every plan.
 - Prices are in US dollars. See [Pricing](https://mistysys.com/pricing) on the Misty website.
 
 ## Get Plus or Pro

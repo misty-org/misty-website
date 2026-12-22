@@ -1,7 +1,7 @@
 ---
 title: Calls
 order: 6
-updated: 2026-12-13
+updated: 2026-12-21
 ---
 
 # Calls
@@ -14,13 +14,13 @@ Calls in a Space's voice channels run through LiveKit on your server. They're en
 
 - A call holds at most 8 people.
 - A call left with one person in it ends after 5 minutes.
-- Call signalling reaches LiveKit through the API at `https://MISTY_URL/v1/calls`, so calls need no hostname or certificate of their own. LiveKit's own port, 7880, listens only on the server's loopback.
+- Call signalling reaches LiveKit through the API at `https://MISTY_URL/v1/calls`, so calls need no hostname or certificate of their own. LiveKit's own port, 7880, stays inside Docker.
 - Sound and video go straight to the server, not through Cloudflare, on TCP `7881` and UDP `7882`. LiveKit finds the server's public address itself, and offers TURN over UDP `3478` for people behind strict networks.
 - Setup derives LiveKit's secret from the root secret. You set no LiveKit keys.
 
 ## Open the ports
 
-Open these in your provider's firewall, beside SSH. They are `livekit.env`'s `MISTY_LIVEKIT_TCP_PORT`, `MISTY_LIVEKIT_TURN_UDP_PORT` and `MISTY_LIVEKIT_UDP_PORT` ([Server settings](/docs/self-hosting/server-settings)).
+Open these in your provider's firewall, beside SSH. The ports are fixed.
 
 | Port | Protocol | For |
 | --- | --- | --- |

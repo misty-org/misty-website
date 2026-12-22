@@ -1,87 +1,76 @@
 ---
 title: Agents and engines
 order: 1
-updated: 2026-12-14
-description: Make agents, pick the engines they run on, connect them to apps, and shape how they work.
+updated: 2026-12-21
+description: Set up the engines your agents run on, and give them skills, MCP servers and memory.
 ---
 
 # Agents and engines
 
-Make an agent, choose the engine it runs on, connect it to the apps it needs, and shape how it works.
+An agent does the work, and an engine runs it. Set up your engines once on each computer, then give your agents the
+skills, tools and memory they need.
 
-## Agents and engines
+## Two kinds of agent
 
-An *agent* helps you work in a session. You can use a workspace folder for local work and choose which results to share with a Space.
+- **Workspace agents** work in a folder on your computer. You start a conversation in **Work**, pick an engine, and
+  give it a task. See [Working with an agent](/docs/using-misty/chats).
+- **Bots** are agents you name and keep. A Bot has its own computer, instructions and schedules. See
+  [Bots](/docs/using-misty/bots).
 
-An *engine* runs the agent under your sign-in. Desktop can offer Claude Code, Codex, Grok CLI or Antigravity. The [background host has narrower engine support](/docs/using-misty/where-things-run#engine-and-platform-coverage). Choose a supported engine before setting up phone runs.
+Both belong to you. Nobody else in a Space can run, steer or stop them.
 
-## Install and sign in to an engine
+## Engines
 
-1. Open **Settings › Agents**. **Installed** shows each engine with its version.
+An engine is a command-line tool that runs on your computer under your own sign-in, such as Claude Code, Codex, Grok,
+Gemini CLI, OpenCode or Cursor. Your agreement and your bill are with its maker. Misty adds no charge and
+never sees the sign-in.
+
+1. Open **Settings › Engines** and go to **Installed**.
 2. Install the engine you want.
-3. Sign in when Misty asks. The sign-in is the engine's own, and it stays with the engine on this computer.
+3. Sign in on its maker's page.
 
-If an agent's engine is missing or signed out, its channel offers **Install** or **Sign in** and you can't send until the engine is ready.
+Engines and their sign-ins stay on each computer, so set them up again on every computer you use.
 
-Engines and their sign-ins belong to each computer. Set them up again on every computer you use. An engine's own skills and plugins stay the engine's: add one in the engine itself if you want it.
+### The default engine
 
-## Choose a default engine
+Misty runs its own small jobs on one engine. Choose it under **Default engine** in **Settings › Engines**. It has to
+be an installed engine that takes images, uses Misty's tools and searches the web, such as Claude Code or Codex.
 
-Misty's own work (reading pages and other one-off jobs) runs on one engine you pick. Set it in **Settings › Agents** under **Engine**. It has to be an installed engine that takes images, uses Misty's tools and searches the web, such as Claude Code or Codex. Setup asks you to pick one before it finishes.
+## Skills and MCP servers
 
-## Make an agent
+Open **Hub** to see what your engines can use on this computer:
 
-Start from [a workspace on desktop](/docs/get-started/first-agent). Choose the folder and an installed engine. You can give your agent a task without creating a channel.
+- **Skills** lists the skills your engines have found, with where each one lives. Select **New skill** to write one.
+- **MCP** lists MCP servers. Add one to give your agents another tool.
 
-### Bring a personal agent into a Space
+## How agents use Misty
 
-Where installations are enabled, review the shared name, engine, instructions and revision for the destination. The person sharing the definition and someone authorized to install it in the Space must agree to the same version. Once approved, the Space gets its own copy. Editing the original leaves the Space copy unchanged. Private messages, memory, files, sign-ins and Library access stay separate.
+When Misty starts a run, it gives the engine Misty's own tools, with a token made for that run. The agent can then read
+and change the things you can reach, such as tasks and artifacts. An agent started outside Misty has no
+such access.
 
-## Talk to an agent
+## Memory
 
-- **Workspace.** Start a session in the folder you want to work in. Review the proposed actions and decide which results to share.
-- **Text channel.** Where server-backed mentions are enabled, ask an installed agent a question with **@**. It receives the request and the context selected for that request. It cannot browse the rest of the channel or use the agent channel's Library grant. A selected-message handoff starts work in the destination thread under its own permissions.
-- **Personal chat.** Use your own agent in a private thread. You can save a result to your personal Library. Review the destination audience before making a shared copy.
+An agent can save facts worth keeping. Each memory has one of two audiences, set under **Who can see it**:
 
-## Edit an agent
+- **Private:** only you and your own agents.
+- **This Space:** everyone in the Space, and every Bot there.
 
-For an existing channel-based agent, follow these steps.
+Open **Memory** from a conversation's **Activity** to read, edit or delete what's saved. Memory is stored as plain text
+on your Misty server and protected by access checks, so keep passwords and keys out of it.
 
-1. Open the agent's channel and its **Activity** (⇧⌘A).
-2. Select the agent at the top to open its settings.
-3. Change its face, **Name**, **Instructions** or **Engine**.
-4. Select **Save changes**.
+## Limits and approvals
 
-Your permissions in the Space determine whether you can edit the shared agent. Creating or sharing the original definition gives no ongoing right to manage the Space copy.
+**Settings › Agents** holds the rules your agents follow on this computer:
 
-To delete an agent, select **Delete agent** at the end of its settings.
-
-## Connectors
-
-In the local Desktop workflow, connectors let an agent reach apps such as Gmail, Slack or Notion, through each app's own sign-in. You add them to one agent at a time:
-
-For an existing channel-based agent, follow these steps.
-
-1. Open the agent's channel and its **Activity**.
-2. Select **Connectors**.
-3. Pick a connector from the list, and sign in on the app's own page.
-
-**Connectors** in Activity says how many are on and how many need signing in again. From the same list you can sign in again or turn a connector off for this agent.
-
-Connector sign-ins stay on your computer, in your system keychain. Anyone else who runs the agent signs in with their own accounts.
-
-## How agents behave
-
-The server determines the permitted audience, context and actions for each run. Agent instructions describe how the agent should work within those limits. A request in chat cannot expand its permissions.
-
-In a restricted environment the host disables local tools and third-party connectors. A Space can authorize a summary of one selected Library version. Review the **Environment** in thread details to see which access applies.
-
-## Memory and recall
-
-Check the audience before saving a fact for later. In older agent channels with memory enabled, everyone who can read the channel may be able to read and edit the memory folders, even when a folder has your name on it. Check **Memory** in **Activity** to review existing entries. Keep personal information out of shared folders.
+- **Limits:** stop a turn past a number of tokens or a cost, and choose how many levels of workers an agent may
+  start.
+- **Approvals:** the approvals you chose to remember. Take any of them back here.
+- **Folder grants:** the extra folders you gave an agent. See [Your files](/docs/using-misty/your-files).
+- **Permissions:** whether agents may delete files, and whether they ask before paying.
 
 ## Related
 
-- [Agent conversations](/docs/using-misty/chats)
-- [Projects](/docs/using-misty/projects)
+- [Working with an agent](/docs/using-misty/chats)
+- [Bots](/docs/using-misty/bots)
 - [Where things run](/docs/using-misty/where-things-run)

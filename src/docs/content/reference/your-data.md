@@ -8,18 +8,15 @@ description: What Misty keeps on your computer and on the server, and how to get
 # Your data
 
 This page explains what Misty stores, where, and how to remove it. The
-[Privacy policy](https://mistysys.com/privacy) has the full details for Misty Cloud.
+[Privacy policy](https://mistysys.com/privacy) covers Misty Cloud.
 
 ## On your computer
 
-- **Engine sign-ins and keys**, kept in your system keychain. Misty hands each one only to its own engine.
-- **This computer's sign-in key**, kept in your system keychain. It proves each request comes from this computer
-  and never leaves it. See [Account security](/docs/using-misty/account-security).
-- **Settings.** They belong to this computer and never sync.
-- **Workspaces and local files.** Your workspace working trees, uncommitted changes, raw terminal processes,
-  native engine session IDs, any local folders you grant to an agent, and local backups of earlier file versions
-  stay on the execution computer. Misty's built-in browser keeps no history: each tab's site data is gone when it
-  closes.
+- **Engine sign-ins and keys.** Each engine keeps its own. Keys you give Misty are in your system keychain.
+- **This computer's sign-in key**, in your system keychain. It proves each request comes from this computer. See
+  [Account security](/docs/using-misty/account-security).
+- **Your files.** Workspace folders, uncommitted changes, terminals, and the earlier versions of files an agent changed.
+- **The Browser's data:** history, bookmarks, cookies, sign-ins and extensions, for each profile.
 
 Misty keeps its own data in a `.misty` folder in your home folder.
 
@@ -28,58 +25,44 @@ Misty keeps its own data in a `.misty` folder in your home folder.
 On Misty Cloud, or on the server you chose:
 
 - **Your account and profile.**
-- **Your Spaces' shared content:** text and voice channels, Space-scoped DMs and groups, projects and tasks, live
-  collaborative artifacts and their versions, and reviewed **Space** memory publications.
-- **Owner-scoped sync records:** your workspace catalog, workspace agent session metadata, personal Bots, Bot
-  delegation history, workflows and **Private** memory. Private personal messages, checkpoints and personal memory
-  are encrypted for your authorized devices and Bot computers before upload.
-- **Replies and notes you explicitly share:** attributed edits to live Space artifacts, replies you publish to a
-  Space channel or DM, and written call notes explicitly sent to an agent.
-- **Legacy records (earlier releases):** existing databases may still hold historical **legacy agent channels**
-  (threads, turns, waiting messages, session markers, synchronized working folders and per-channel memory) and
-  **legacy global DMs**. Both remain isolated under their original participant and audience restrictions.
-- **Your sessions:** one for each device you sign in on, with the device's name, its system and Misty's version,
-  when it was last used, and a fingerprint of its sign-in key.
-- **Your second factor**, if you turned one on: its authenticator key, encrypted, and your backup codes, hashed.
+- **Your Spaces:** members, channels, direct messages, groups, projects, tasks, artifacts and their versions, and memory
+  shared with the Space.
+- **Your own records:** your list of workspaces and threads, agent conversations, Bots and their conversations, and private memory.
+  Only your account can open them.
+- **Your sessions:** one for each device you sign in on, with its name, its system, Misty's version and when it was last
+  used.
+- **Your second factor**, if you turned one on.
+- **A push address** for your phone, if you turned on push notifications.
 
 ## How it's protected
 
-Space data is not end-to-end encrypted, calls included. The server can read what a Space stores, and could access a
-call while it's happening: on Misty Cloud, Misty technically can, and on your own server, whoever runs it can. What
-protects your data:
+- **Access checks.** The server checks on every request that you may see or change the record.
+- **HTTPS.** Everything between Misty and the server travels over it.
+- **Passwords** are stored as hashes. Your second factor's key and your phone's push address are encrypted in the database.
+- **Device-bound sessions.** A sign-in copied from one device doesn't work on another.
 
-- **Access checks.** The server checks on every read and write that you may see or change the record: your account
-  ownership for Workspaces, agent sessions, Bots and Private memory; your participant membership for Space DMs and
-  groups; and your Space roles and project membership for shared channels, projects and artifacts.
-- **Encryption in transit.** Everything between Misty and the server travels over HTTPS.
-- **Encryption at rest.** Private personal content is encrypted for your authorized owner devices before upload.
-  In the database, sensitive records—including second factors, Space links and any legacy agent-channel records in
-  existing databases—are encrypted with a key derived from the server's `SPACE_LINK_ENCRYPTION_KEY`, each value
-  tied to its own row so it can't be moved to another. Files (artifacts, attachments and any legacy working folders)
-  sit in a file store that encrypts them on disk. On your own server, whoever runs it also encrypts the database's
-  disk ([Self-hosting](/docs/self-hosting/overview#stored-data)).
-- **Device-bound sessions.** A stolen sign-in is useless on another device. See
-  [Account security](/docs/using-misty/account-security).
+Everything else, including messages, tasks, agent conversations and memory, is stored so the server can read it. Whoever
+runs the server can read it too. On Misty Cloud, that's Misty. Nothing is end-to-end encrypted, calls included.
 
-## What Misty never sends
+## What Misty never sends to the server
 
-- Model calls go from your execution computer straight to the engine you chose. They don't pass through Misty.
-- Misty sends no engine keys, engine sign-ins, SSH private keys or uncommitted workspace files to the server.
-- Private workspace transcripts and prompts are never broadcast to a Space.
-- Calls pass through the server, encrypted in transit, and nothing of a call is kept.
-- Misty has no ads, trackers or analytics.
+- Model calls. They go from your computer straight to the engine's maker.
+- Engine sign-ins, SSH keys and voice keys.
+- Your workspace files, unless you or your agent attaches or posts one.
+
+Nothing of a call is kept. Misty has no ads, trackers or analytics.
 
 ## Get a copy of your data
 
-Email support@mistysys.com from your account's email address, and Misty sends you a copy of your Misty Cloud
-account data. On your own server, ask whoever runs it.
+Open **Settings › Profile** and select **Export…** next to **Export my data**. Confirm with your password, or with Google. The download
+links work for 15 minutes.
 
 ## Delete your account
 
-1. Hand over or delete every Space you own. Misty won't delete an account that still owns a Space, and it names
-   the Spaces in the way.
+1. Hand over or delete every Space you own. Misty won't delete an account that still owns one, and it names the Spaces in
+   the way.
 2. Open **Settings › Profile** and select **Delete…** next to **Delete account**.
 3. Type `DELETE`, then confirm with your password, or with Google if you signed up with Google.
 
-You're signed out, and your profile, personal records, files and Space memberships are removed after 30 days. What
-you explicitly posted in shared Space channels (and any legacy Space agent channels) stays with the Space.
+You're signed out, and your profile, personal records, files and Space memberships are removed after 30 days. What you
+posted in a Space's channels stays with the Space.

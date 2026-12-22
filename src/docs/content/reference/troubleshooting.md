@@ -1,7 +1,7 @@
 ---
 title: Troubleshooting
 order: 1
-updated: 2026-12-01
+updated: 2026-12-21
 description: Fixes for the problems people run into most with engines, sign-in, limits and the app itself.
 ---
 
@@ -12,27 +12,26 @@ Find the message or problem you see, then follow the fix. If nothing here helps,
 
 ## Engines and agents
 
-### An engine doesn't show Ready
+### An engine isn't ready
 
-1. Open **Settings › Agents** and go to **Installed**.
-2. If the engine isn't installed, select **Install**.
-3. Select **Sign in to** the engine and sign in on its maker's page.
-4. Select **Check again**.
+1. Open **Settings › Engines** and go to **Installed**.
+2. If the engine isn't installed, install it.
+3. Sign in on its maker's page.
 
-### A chat says "Connect an AI to start"
+Engine sign-ins belong to each computer, so a new computer needs its own.
 
-Misty has no default engine it can use yet. Select **Set up an AI** and install and sign in to an engine that can
-run Misty's own work, such as Claude Code or Codex.
+### An engine isn't listed under Default engine
 
-### An engine shows "Can't run Misty's own work"
+The default engine has to take images, use Misty's tools and search the web. Agents can still run on an engine that
+doesn't. Choose another, such as Claude Code or Codex, as the default.
 
-That engine can't be your default engine, because the default needs to take images, use Misty's tools and search
-the web. Agents can still run on it. Pick another engine under **Engine** in **Settings › Agents**.
+### A phone says "Remote control off"
 
-### A chat says the engine "isn't installed" or "isn't signed in"
+On the computer, open **Settings › Access** and turn on **Allow control from my other devices**.
 
-The agent's engine isn't ready on this computer. Select **Install** or **Sign in to** the engine next to the
-message. Engine sign-ins belong to each computer, so a new computer needs its own.
+### A phone says "Computer offline"
+
+Check that the computer is on, awake and online, and that Misty is running on it.
 
 ## Signing in
 
@@ -41,10 +40,37 @@ message. Engine sign-ins belong to each computer, so a new computer needs its ow
 On Misty Cloud, select **Forgot your password?** on the sign-in form. It opens the Misty website, where you can
 get a sign-in link. On your own server, ask whoever runs it for a sign-in link.
 
-### "Misty couldn't reach a Misty server there"
+### The app opens on the wrong server
 
-Check the address you entered, and that the server is running. Addresses must be `https://` domains, such as
-`misty.example.com`.
+A computer uses the server under `[client]` in `~/.misty/misty.conf`, or Misty Cloud if there is none. Check the address,
+then restart Misty. It must be an `https://` domain, such as `misty.example.com`. See
+[Use your own server](/docs/get-started/choose-a-server#use-your-own-server).
+
+### "This server needs a newer version of Misty"
+
+The server you use needs a newer Misty than the one you have. Select **Install and restart** in the
+**Update Misty** dialog. If it can't find the update yet, wait a few minutes and select **Try again**.
+
+## Limits
+
+### "Your storage is full"
+
+Nothing already stored is lost, and everything still opens. To add more:
+
+1. Free some space by deleting what you no longer need.
+2. On Misty Cloud, choose a larger plan from your profile card under **Plan and billing**. See
+   [Plans](/docs/reference/plans).
+3. On your own server, ask whoever runs it.
+
+### "This Space has as many people as its server allows"
+
+Remove someone first, or ask whoever runs your server to raise the limit.
+
+## The app opens on the wrong server
+
+A computer uses the server under `[client]` in `~/.misty/misty.conf`, or Misty Cloud if there is none. Check the address,
+then restart Misty. It must be an `https://` domain, such as `misty.example.com`. See
+[Use your own server](/docs/get-started/choose-a-server#use-your-own-server).
 
 ### "This server needs a newer version of Misty"
 

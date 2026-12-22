@@ -116,7 +116,7 @@ test("a card expands from its tile without moving any tile, and never past the b
   await page.goto('/');
   await expect(page.locator('.mist-zoom-track')).toHaveAttribute('data-pinned', 'true');
   const frame = page.locator('.mist-zoom-frame');
-  for (const [tile, step, neighbor] of [[0, 1, 1], [2, 11, 3]] as const) {
+  for (const [tile, step, neighbor] of [[0, 1, 1], [2, 9, 3]] as const) {
     await sceneAt(page, step - 1);
     await page.waitForTimeout(900);
     const neighborBox = async () => {
