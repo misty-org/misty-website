@@ -1,42 +1,27 @@
 ---
-title: Agent channels
+title: Agent conversations
 order: 2
-updated: 2026-12-14
-description: Work with an agent in its channel, together with your project, see what it did and made, and step back through its turns.
+updated: 2026-12-21
+description: Work with a workspace agent or personal Bot, review its actions and share results with your team.
 ---
 
-# Agent channels
+# Agent conversations
 
-Work with an agent in its channel, on your own or with the rest of its project, see where it works and what it made, and undo or redo its turns.
+Start in a **workspace** on desktop (or message your personal [Bot](/docs/using-misty/core) from desktop or mobile). Choose an engine, check the workspace folder and send your request. See [Make your first agent](/docs/get-started/first-agent) for setup.
 
-## Agent channels and threads
+## Workspaces, Bots and legacy agent channels
 
-You talk to an agent in an **agent channel**: a channel of the Space bound to that one agent, listed in the sidebar's categories with the agent's face. One agent can have several channels, such as `#launch-scout` and `#research-scout`. To make one, select **New channel** in a category, choose **Agent**, then pick one of the agents of the projects you're a member of.
-
-Owners and moderators choose who sees an agent channel with the same permissions as any channel. Only members of the agent's project can read it, though: the server checks that on every read. Someone outside the project who manages the channel sees its name, never its messages.
-
-Each piece of work in an agent channel is a **thread**, listed under the channel in the sidebar. The channel's main conversation is a thread too. A thread is either:
-
-- **Open**: everyone who can see the channel reads it and can send to it.
-- **Closed**: only the people its maker adds read it. A private conversation with an agent is a closed thread.
-
-**Create thread** on a message starts one. Giving a task to the agent starts a thread named after the task. See [Projects](/docs/using-misty/projects).
-
-An agent channel is built like a text channel: the same messages, the same tools on each message, the same message box and the same bar, with **Threads**, **Notifications**, **Pinned**, **Members** and **Search messages**. It adds **Activity** and **Toolkit** before ⋯, and the side panel, below. **Members** lists who can read the channel, with the agent at the top.
+- **Workspace sessions** are personal, single-owner conversations backed by a workspace on one of your computers. They give you a rich structured transcript, tool approvals, diffs, files and a separate terminal.
+- **Bot threads** give each personal Bot one durable private conversation that can delegate work across your workspaces and devices.
+- **Legacy agent channels.** Earlier versions grouped agent conversations in shared Space channels. If you open one of those historical threads, check its audience: readers may see saved messages, activity and synchronized working files. A private workspace session and a legacy channel thread have different audiences.
 
 ## Turns
 
-When you send a message to a thread where nothing is running, the agent's turn runs on your computer, with your engine, your sign-in and the model you chose. Everyone in the thread watches it happen: each step as it starts and ends, and the reply as it's written. The finished turn, with its steps, stays in the thread for everyone, along with who ran it.
+A turn begins with your request. The engine may ask for a decision before it continues. Review the tool, folder and proposed change before approving. Only the person who owns the run controls it—teammates cannot enqueue, steer, approve or stop your turn.
 
-A thread runs one turn at a time. **Send** asks the agent. **Comment** leaves a human message in the conversation, even when it mentions the agent. Comments never start a turn, steer an active run or answer a question.
+For teamwork, open the same shared live [artifact](/docs/using-misty/artifacts) or project task. Each person guides their own independent agent and inspects the attributed edits. You can publish a finished report or reviewed **Space** memory without sharing the private prompt or transcript that produced it.
 
-Only the person who started a turn can answer questions, approve actions, steer it or stop the response. This holds across their signed-in devices. Other members with access can read the live response and comment. When someone else starts a turn, they need their own signed-in engine. If a selected computer goes offline, the request waits for that computer.
-
-To run a turn with Desktop closed, see [Use your phone](/docs/using-misty/where-things-run#use-your-phone).
-
-You write your own message: there's no shared draft. Who is in the thread shows as faces in its bar, and who is typing shows above the message box.
-
-Type `/` in the message box to see every command.
+For supported remote runs from your phone, see [Use your phone](/docs/using-misty/where-things-run#use-your-phone).
 
 ## Send pictures and files
 
@@ -45,15 +30,13 @@ Select **Add** (the + in the message box), then:
 - **Attach files** for pictures (JPEG, PNG, WebP), PDFs, Word documents, and text, Markdown, CSV or JSON files. You can also drop files on the chat.
 - **Capture part of the screen** to send a picture of what you see.
 - **Misty's browser** to let the agent use the built-in browser for this message. See [Browser](/docs/using-misty/browser).
-- **Add from artifacts** to send one of the Space's artifacts.
+- **Add from artifacts** to reference one of the Space's artifacts.
 
-## Where a thread works
+## Where a session works
 
-Every thread has a working folder of its own, which follows it from computer to computer: before a turn, Misty brings the folder on the computer running it up to date, and after the turn it saves the changes back to the Space's server. Only one turn runs at a time, so nothing ever needs merging. Secrets such as `.env` files, keys and credentials, installed dependencies, build output and very large files stay on the computer that made them, and the next turn is told they're missing. You never need to see the folder; **Show folder** in the channel's ⋯ menu opens this computer's copy in Finder or File Explorer.
+A workspace session uses its workspace folder on the selected computer. Working trees, uncommitted edits and local outputs stay on that computer unless you explicitly attach a file, edit a live Space artifact or publish reviewed knowledge.
 
-What the agent makes for you goes in its **outputs**, a folder at the top of its working folder. Its working files go anywhere else there. Outputs travel with the thread, and become [artifacts](/docs/using-misty/artifacts) only when you or the agent add them.
-
-To let the agent work in one of your own folders, give it the folder. See [Your files](/docs/using-misty/your-files). A folder you give stays on your computer: a turn reaches it only when it runs on your computer, and on anyone else's it's told the folder isn't there.
+**Legacy channel threads.** An older agent-channel thread may still have a synchronized working folder stored on the Space server. Check its audience before opening or publishing files.
 
 ## The toolkit
 
@@ -61,15 +44,15 @@ To let the agent work in one of your own folders, give it the folder. See [Your 
 
 ## Activity
 
-**Activity** docks beside the conversation and shows the open thread. Only **Activity** again closes it. Top to bottom:
+**Activity** docks beside the conversation and shows the open session. Only **Activity** again closes it. Top to bottom:
 
-- **Environment**: the agent's project, the thread's working folder with **Show folder**, the folders it can reach and **Add folder**.
-- **Session**: the engine and model, the agent and its project (select it to open the agent's settings), **Instructions** and **Memory**, and the turn's tokens, cost and effort.
+- **Environment**: the workspace and computer, **Show folder**, any additional folders granted to the agent and **Add folder**.
+- **Session**: the engine and model, **Instructions** and **Memory** (Private by default, or published Space memory), and the turn's tokens, cost and effort.
 - **Connectors**: each by name, with **Sign in** on one this computer needs to sign in to again. See [Agents and engines](/docs/using-misty/agents-and-engines#connectors).
 - **Context**: how full the engine's context window is.
-- **Outputs**: what is in this thread's outputs. Select one to open it in its app, if you have one for its kind, or in a preview. Its ⋯ menu has **Add to artifacts**.
+- **Outputs**: outputs produced during the session. Select one to open it in its app, if you have one for its kind, or in a preview. Its ⋯ menu has **Add to artifacts**.
 - **Changes**: each place the agent changed, with the lines added and removed. Select one to open the **Changes** pane.
-- **Turn stats**, with who ran each turn.
+- **Turn stats**, with duration and usage for each turn.
 
 Opening a pane puts Activity away, and opening Activity puts the side panel's panes away.
 
@@ -79,20 +62,20 @@ The side panel docks beside the conversation and holds the panes you open, as ta
 
 The panes:
 
-- **Changes** (⇧⌘D): every file the agent changed in this thread, or in one turn, with its diff. In a folder you gave it, **Revert** undoes one change, after asking. This is a review of what the agent did; nothing is committed or merged.
+- **Changes** (⇧⌘D): every file the agent changed in this session, or in one turn, with its diff. In a folder you gave it, **Revert** undoes one change, after asking. This is a review of what the agent did; nothing is committed or merged.
 - **Browser** (⇧⌘B): Misty's built-in browser for both you and your agents, with **Take over**. See [Browser](/docs/using-misty/browser).
-- **Files** (⇧⌘F): the thread's working folder and the folders you gave the agent as a tree. Select a file to open it in a simple editor beside the tree.
-- **Terminal** (⌘J): a shell in the thread's working folder, in the same sandbox the agent uses, with tabs for more shells.
-- **Side chat** (⌘;): a quick conversation with the agent beside the main one, which doesn't add to it. It's a closed thread of its own.
+- **Files** (⇧⌘F): your workspace folder and any folders you gave the agent as a tree. Select a file to open it in a simple editor beside the tree.
+- **Terminal** (⌘J): a shell in the workspace folder, in the same sandbox the agent uses, with tabs for more shells. The terminal is an inspection and control surface separate from the structured transcript.
+- **Side chat** (⌘;): a quick conversation with the agent beside the main one, which doesn't add to it.
 - **Background tasks**: what the agent left running (commands, helpers and subagents), each with its state, its live output and **Stop**.
 
 ## Modes and /permissions
 
 A run on the background host uses **Supervised** mode. A restricted environment allows no local tools.
 
-On Desktop, a local run can offer four modes depending on the engine. These include **Supervised** (the agent reads, and asks before every change and command), **Accept edits** (it also changes files in the thread's working folder and the folders you gave it, and asks before running a command or anything else), **Plan** (it reads and writes a plan, and starts the work once you approve it) and **Full access** (it does everything without asking, kept inside those folders). Each is set with the engine's own controls, and a mode is offered only where the engine can hold the agent to it. A local thread can start in Accept edits, or in Supervised on an engine with no Accept edits mode of its own, such as Grok. Full access is offered only where the engine can be kept to the thread's folders.
+On Desktop, a local run can offer four modes depending on the engine. These include **Supervised** (the agent reads, and asks before every change and command), **Accept edits** (it also changes files in the workspace and granted folders, and asks before running a command or anything else), **Plan** (it reads and writes a plan, and starts the work once you approve it) and **Full access** (it does everything without asking, kept inside those folders). Each is set with the engine's own controls, and a mode is offered only where the engine can hold the agent to it. A local session can start in Accept edits, or in Supervised on an engine with no Accept edits mode of its own, such as Grok. Full access is offered only where the engine can be kept to the session's folders.
 
-To run a thread in another mode, type `/permissions` to step to the next one, or `/permissions` and the mode's name, or press **Shift+Tab** in the message box to step through them. The message box shows the mode only while it isn't the default.
+To run a session in another mode, type `/permissions` to step to the next one, or `/permissions` and the mode's name, or press **Shift+Tab** in the message box to step through them. The message box shows the mode only while it isn't the default.
 
 Review the action in the turn before answering. Remote command and file approvals apply once. If the host cannot supply reviewable details or the request expired, you cannot approve it. Commands, file changes, plans and questions have different cards. An approval applies to that request. A Space administrator cannot approve on behalf of the person who started the run.
 
@@ -102,16 +85,17 @@ Sending, posting, deleting and paying through a connected app always ask first, 
 
 ## Rewind and forward
 
-Misty keeps the thread's folder as it was after each turn. To go back, open the ⋯ menu on one of the agent's replies (or right-click it) and choose **Rewind to here**. Misty puts the working folder back as it was, outputs included, and points any artifact those turns added at the version from before. **Forward to here** brings them back.
+Misty keeps local checkpoints of your workspace after each turn where supported. To go back, open the ⋯ menu on one of the agent's replies (or right-click it) and choose **Rewind to here**. **Forward to here** brings them back.
 
 If you send a new message after rewinding, the turns past that point are dropped.
 
 ## Clear the context
 
-Type `/clear` to start fresh in the same thread. The agent first saves what's worth remembering to its own memory, then Misty drops the engine's session.
+Type `/clear` to start fresh in the same session. The agent first saves what's worth remembering to your **Private** memory, then Misty drops the engine's session.
 
 ## Related
 
+- [Bots and remote computers](/docs/using-misty/core)
 - [Agents and engines](/docs/using-misty/agents-and-engines)
 - [Your files](/docs/using-misty/your-files)
 - [Browser](/docs/using-misty/browser)

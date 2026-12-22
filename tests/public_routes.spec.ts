@@ -129,18 +129,6 @@ test("settings redirects signed-out visitors without an API server", async ({
   ).toBeVisible();
 });
 
-test("removed pages send old links on", async ({ page }) => {
-  await prepareAPILessPage(page, "dark");
-
-  await page.goto("/kiri");
-  await expect(page).toHaveURL(/\/$/);
-  await expect(page).toHaveTitle("Misty | The space for humans and agents");
-
-  await page.goto("/waitlist");
-  await expect(page).toHaveURL(/\/download$/);
-  await expect(page).toHaveTitle(/^Download Misty/);
-});
-
 test("public pages share the footer's horizontal alignment rail", async ({
   page,
 }) => {

@@ -10,23 +10,13 @@ import { useReveal } from "./use_reveal";
 import { useMistMotion } from "./use_mist_motion";
 import "./midnight.css";
 
-const SHOW_MIST = false;
-
-function Mist() {
-  return (
-    <div className="mist-atmosphere" aria-hidden="true">
-      <div className="mist-cloud mist-cloud-back" />
-    </div>
-  );
-}
-
 function HeroDemo() {
   return (
     <div className="mist-container mist-hero-demo">
       <img
         className="mist-hero-screenshot"
         src="/screenshots/home/hero-layout.webp"
-        alt="Misty with an agent chat and a space's group chat side by side."
+        alt="Misty with web pages, an agent chat and a space's chat side by side."
         width={1919}
         height={1029}
         fetchPriority="high"
@@ -40,7 +30,6 @@ export function MidnightHome() {
   useReveal(ref);
   return (
     <div ref={ref} className="mist-home">
-      {SHOW_MIST && <Mist />}
       <section id="overview" className="mist-hero" aria-labelledby="mist-hero-title" data-mist-scene>
         <div className="mist-container mist-hero-copy">
           <h1 id="mist-hero-title">The space for humans and agents</h1>

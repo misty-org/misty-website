@@ -23,7 +23,7 @@ npm install
 npm run dev   # http://127.0.0.1:5176
 ```
 
-Keep misty-ui and misty checked out beside this repository; the site and its docs read them.
+Keep misty-ui checked out beside this repository; the site and its docs read it.
 [The website](https://mistysys.com/docs/contributing/website) covers the checks, the API proxy, setup links and
 deploying.
 

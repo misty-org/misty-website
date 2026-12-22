@@ -1,16 +1,18 @@
 ---
 title: Spaces and calls
 order: 3
-updated: 2026-12-14
+updated: 2026-12-21
 ---
 
 # Spaces and calls
 
-Work in Spaces, on your own or with other people, and talk in channels and voice channels.
+Work with your team in Spaces—channels, Space-scoped direct messages and groups, voice calls, projects, live collaborative artifacts and reviewed Space memory.
 
 ## Spaces
 
-Everything in Misty happens in a Space. Each one has its own channels, [projects](/docs/using-misty/projects), [artifacts](/docs/using-misty/artifacts) and agents. Spaces live on the server you connect to, never only on your computer.
+A **Space** is where people collaborate on shared resources. Each Space has its own text and voice channels, Space-scoped direct messages and groups, [projects](/docs/using-misty/projects), live [artifacts](/docs/using-misty/artifacts) and published **Space** memory. Spaces live on the server you connect to, never only on your computer.
+
+Your personal **Workspaces**, independent workspace agents and personal [Bots](/docs/using-misty/core) belong to your account—they stay private unless you explicitly edit a Space artifact, post a reply or publish Space memory.
 
 A new account has no Space. The first time you open Misty, name your first Space or join one with an invite link. A Space can have just you in it, and you can add people whenever you like.
 
@@ -40,24 +42,28 @@ Invitations you receive show in the sidebar under **Invitations**, with **Accept
 
 ## Channels
 
-A Space talks in channels, grouped in categories down the sidebar: text channels to write in, voice channels for calls, and agent channels to work with an agent.
+Use a text channel to write to a group or a voice channel for a call.
 
-- **New channel**: select **Create channel** beside the channel list. Pick a **Channel type** (**Text**, **Voice** or **Agent**), a **Name** and, if the Space has them, a **Category**. An agent channel also asks for its **Agent**, one of the agents of the projects you're a member of, or **New agent**.
+- **New channel** — Select **Create channel** beside the channel list. Choose text or voice, give it a name and select a category if needed.
 - **Private channel**: turn it on to pick which roles can see the channel.
 - **Channel menu**: right-click a channel for **Invite people**, **Mute channel**, **Edit channel**, **Move up**, **Move down** and **Delete channel**.
 - **Categories**: group channels with **Create category** from the channel list's menu.
 
-## Talking with one person
+## Direct messages and groups
 
-Misty has no direct messages or friends list. To talk with one person on your own, make a private channel, or a private category, that only the two of you can see. For a call, use a voice channel that only the two of you can see.
+Every human DM and group conversation belongs to one Space and keeps its own participant boundary inside that Space.
+
+Open the Space where you work together and use the **Channels / Direct Messages** toggle in **Chats** to message one person or a small group. Review the participants before sending. For a call, choose a voice channel only the intended participants can see.
+
+**Legacy global DMs.** Global DMs created in earlier releases remain readable only by their original participants; Misty does not guess a Space for them, and new direct messages or groups must be started inside a Space.
 
 To stop seeing someone, right-click them in the member list and choose **Block**. Their messages are hidden in every Space you share, and neither of you can invite the other. You can unblock people in **Settings** › **Privacy**.
 
-## Agent channels in the sidebar
+## Working with agents
 
-An agent channel sits in its category like any channel, with its agent's face, a dot while the agent is working, waiting on someone or has results, and its open threads under it. An agent reads like a person everywhere. Only members of the agent's project can read its channel. See [Agent channels](/docs/using-misty/chats).
+Where mentions are enabled, deliberately mention your agent or Bot with **@** and review the exact context and destination before starting work. Viewing history or receiving realtime echoes never starts an agent run automatically, and publishing a reply to the channel is a separate attributed action.
 
-In the member list, the agents someone is running show under their name, with what each one is doing.
+Two teammates can edit the same live Space artifact (Doc, Slides, Canvas or Whiteboard) with their own independent agents without joining each other's sessions or waiting in one queue. For older legacy agent-channel threads, see [Agent conversations](/docs/using-misty/chats).
 
 ## Your status
 
@@ -75,12 +81,12 @@ A screen is shared only when you select **Share screen**. Right-click someone in
 
 ### Ask an agent during a call
 
-Where **Ask an agent** is enabled, choose an agent channel and check who can read the destination. Other people outside the call may also have access. Choose **My own question** to type your request, select your computer and press **Ask agent**.
+Where **Ask an agent** is enabled, choose your destination and check who can read it before sending—other people outside the call may have access if you pick a shared channel. Choose **My own question** to type your request, select your computer and press **Ask agent**.
 
-For **Written call notes**, everyone in the call must first choose **Allow written notes** for that audience. Anyone can withdraw permission before sending. If the participants or destination change, review the audience again. The agent receives the text you send. This action does not give it microphone, camera or screen access.
+For **Written call notes**, everyone in the call must first choose **Allow written notes** for that audience. Anyone can withdraw permission before sending. If the participants or destination change, review the audience again. The agent receives only the text you send; this action does not give it microphone, camera or screen access.
 
 > [!NOTE]
-> Calls run through the Space's own server. They're encrypted in transit but not end-to-end, so whoever runs that server could access a call while it's happening. On Misty Cloud, that's Misty. A question or written notes sent to an agent stay in the selected thread.
+> Calls run through the Space's own server. They're encrypted in transit but not end-to-end, so whoever runs that server could access a call while it's happening. On Misty Cloud, that's Misty. A question or written notes sent to an agent stay in the selected destination.
 
 ## The Space menu
 
@@ -91,4 +97,4 @@ Select the Space's name in the sidebar to open its menu. Your other Spaces and *
 - **Mute notifications**
 - **Leave Space**
 
-Deleting a Space asks you to type its name first. Its channels, agent channels, files and agents go for everyone.
+Deleting a Space asks you to type its name first. Its channels, DMs, groups, files, live artifacts and any legacy agent channels go for everyone.

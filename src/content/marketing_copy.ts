@@ -14,7 +14,7 @@ export const marketingCopy: MarketingCopy = {
     registerTitle: "Create an account",
   },
   metadata: {
-    home: "Chat, files and apps, all shared between you, your friends and your agents.",
+    home: "Work with your own AI agents and the people around you in one app, with shared chat, calls, tasks and documents.",
     pricing:
       "Misty is free with every feature, on Misty Cloud or a server you run yourself. Plus and Pro add storage and unlimited calls, from $8 a month.",
     docs:

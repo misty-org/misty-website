@@ -1,14 +1,13 @@
 import {
-  AppWindow, Armchair, AudioLines, Bot, Hand, History, Image, Layers, Plug, Plus, Presentation, SendHorizontal, Users,
+  FileText, Globe, Hand, History, KeyRound, Layers, PenLine, Phone, Presentation, SendHorizontal, Shapes, SquareKanban, Table,
 } from "lucide-react";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Mark } from "@misty/ui";
 import "./shots.css";
 
 type State = "working" | "waiting" | "done";
 const STATE_NOTE: Record<State, string> = { working: "Working", waiting: "Needs you", done: "Done" };
 const Dot = ({ state }: { state: State }) => <i className="mist-tile-dot" data-state={state} />;
-const Brand = ({ of }: { of: string }) => <Mark of={of} size={18} />;
 export const Person = ({ name }: { name: string }) => <span className="mist-mock-person">{name[0]}</span>;
 
 export function Bar({ icon, title, note }: { icon: ReactNode; title: string; note?: ReactNode }) {
@@ -85,10 +84,10 @@ export function ChatsHistory() {
 export function SpaceChat() {
   return (
     <div className="mist-mock">
-      <Bar icon={<Person name="Launch" />} title="Launch" note="Priya, Sam, Alex and 2 agents" />
+      <Bar icon={<Person name="Launch" />} title="Launch" note="Priya, Sam and Alex" />
       <div className="mist-mock-thread">
         <div className="mist-mock-message"><Person name="Priya" /><p><b>Priya</b>Can someone pull last week's signups for the review?</p></div>
-        <div className="mist-mock-message"><Mark of="engine:claude" size={16} /><p><b>Alex's agent</b>Here they are: 1,284 signups, up 12% on the week before. The chart is in the project's artifacts.</p></div>
+        <div className="mist-mock-message"><Person name="Alex" /><p><b>Alex</b>My agent did: 1,284 signups, up 12% on the week before. The sheet is in our artifacts.</p></div>
         <div className="mist-mock-message"><Person name="Sam" /><p><b>Sam</b>Nice, I'll add it to the launch deck.</p></div>
       </div>
       <div className="mist-mock-composer">Message Launch<SendHorizontal size={16} /></div>
@@ -96,15 +95,82 @@ export function SpaceChat() {
   );
 }
 
-export function SpaceAppSession() {
+export function SpaceCall() {
   return (
     <div className="mist-mock">
-      <Bar icon={<Presentation size={16} />} title="Launch deck" note="Sam and his agent" />
+      <Bar icon={<Phone size={16} />} title="Standup" note="3 people" />
+      <div className="mist-mock-cards" data-columns="2">
+        {[{ name: "Priya", note: "Sharing a screen" }, { name: "Sam", note: "Camera on" }, { name: "Alex", note: "Muted" }].map(person => (
+          <article key={person.name} className="mist-mock-card">
+            <div className="mist-mock-line"><Person name={person.name} /><b>{person.name}</b><small>{person.note}</small></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function SpaceTasks() {
+  return (
+    <div className="mist-mock">
+      <Bar icon={<SquareKanban size={16} />} title="Website" note="4 open tasks" />
+      <div className="mist-mock-groups">
+        <div className="mist-mock-row"><Dot state="working" /><b>WEB-31</b><span>Fix the signup form</span><small>Sam</small></div>
+        <div className="mist-mock-row"><Dot state="waiting" /><b>WEB-32</b><span>Review the landing copy</span><small>Priya</small></div>
+        <div className="mist-mock-row"><Dot state="working" /><b>WEB-33</b><span>Record the demo</span><small>Alex</small></div>
+        <div className="mist-mock-row"><Dot state="waiting" /><b>WEB-34</b><span>Draft the support FAQ</span><small>Sam</small></div>
+      </div>
+    </div>
+  );
+}
+
+export function BrowserWatch() {
+  return (
+    <div className="mist-mock">
+      <Bar icon={<Globe size={16} />} title="Venue prices" note={<><Dot state="working" />Your agent is on this page</>} />
+      <div className="mist-mock-thread">
+        <div className="mist-mock-message" data-from="you">Compare the three venues on price and size.</div>
+        <div className="mist-mock-message">
+          <Mark of="engine:claude" size={16} />
+          <p>I have two of them. The third asks for a sign-in before it shows prices.</p>
+        </div>
+        <div className="mist-mock-ask">
+          <div className="mist-mock-line"><Hand size={16} /><b>Your turn on this page</b></div>
+          <div className="mist-mock-actions"><span data-primary>Take over</span></div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const SITES: readonly { name: string; allowed: boolean }[] = [
+  { name: "github.com", allowed: true }, { name: "docs.example.com", allowed: true },
+  { name: "mail.example.com", allowed: false }, { name: "bank.example.com", allowed: false },
+];
+
+export function BrowserSignIns() {
+  return (
+    <div className="mist-mock">
+      <Bar icon={<KeyRound size={16} />} title="Sign-ins" note="2 of 4 allowed" />
+      <div className="mist-mock-groups">
+        {SITES.map(site => (
+          <div key={site.name} className="mist-mock-row"><Globe size={16} /><b>{site.name}</b>
+            <small>{site.allowed ? <><Dot state="done" />Agents may use it</> : "Only you"}</small></div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function ArtifactDoc() {
+  return (
+    <div className="mist-mock">
+      <Bar icon={<FileText size={16} />} title="Launch plan" note="Sam and Priya are here" />
       <div className="mist-mock-split">
         <div className="mist-mock-doc">
           <h4>Why now</h4>
           <p>Signups are up 12% on last week, and most new teams bring an agent on day one.</p>
-          <p>Sam's agent is laying out the chart from the artifacts on the next slide.</p>
+          <p>Sam's agent is adding the numbers while Priya writes the intro.</p>
         </div>
         <svg className="mist-mock-drawing" viewBox="0 0 260 180" role="presentation">
           <rect x="10" y="20" width="90" height="44" rx="10" /><text x="55" y="47">Problem</text>
@@ -117,93 +183,21 @@ export function SpaceAppSession() {
   );
 }
 
-const APPS: readonly { icon: ReactNode; name: string; note: string }[] = [
-  { icon: <Presentation size={16} />, name: "DeckCraft", note: "Sam and his agent are in the launch deck." },
-  { icon: <Image size={16} />, name: "PhotoCraft", note: "Priya is editing the venue photos." },
-  { icon: <AudioLines size={16} />, name: "SoundCraft", note: "Alex's agent is cutting the demo voiceover." },
+const LIBRARY: readonly { icon: ReactNode; name: string; note: string }[] = [
+  { icon: <FileText size={16} />, name: "Launch plan", note: "Version 8" },
+  { icon: <Table size={16} />, name: "Signups by week", note: "Version 3" },
+  { icon: <Presentation size={16} />, name: "Launch deck", note: "Version 12" },
+  { icon: <PenLine size={16} />, name: "Signup flow", note: "Version 2" },
 ];
 
-export function SpaceApps() {
+export function ArtifactLibrary() {
   return (
     <div className="mist-mock">
-      <Bar icon={<AppWindow size={16} />} title="Apps" note="3 in this space" />
-      <div className="mist-mock-cards" data-columns="2">
-        {APPS.map(app => (
-          <article key={app.name} className="mist-mock-card">
-            <div className="mist-mock-line">{app.icon}<b>{app.name}</b><small><Dot state="working" />Live</small></div>
-            <p>{app.note}</p>
-          </article>
+      <Bar icon={<Shapes size={16} />} title="Library" note="Launch" />
+      <div className="mist-mock-groups">
+        {LIBRARY.map(file => (
+          <div key={file.name} className="mist-mock-row">{file.icon}<b>{file.name}</b><small>{file.note}</small></div>
         ))}
-        <article className="mist-mock-card" data-add>
-          <div className="mist-mock-line"><Plus size={16} /><b>Get apps</b></div>
-          <p>Open-source apps.</p>
-        </article>
-      </div>
-    </div>
-  );
-}
-
-export type Desk = { engine: string; who: string } | null;
-const DESKS: readonly Desk[] = [
-  { engine: "claude", who: "Alex" }, null, { engine: "agy", who: "You" },
-  null, { engine: "codex", who: "Sam" }, null,
-  { engine: "claude", who: "Priya" }, null, { engine: "codex", who: "You" },
-];
-
-export function Studio({ desks = DESKS }: { desks?: readonly Desk[] }) {
-  return (
-    <div className="mist-studio" aria-hidden="true">
-      <div className="mist-studio-floor">
-        {desks.map((desk, index) => (
-          <div key={index} className="mist-studio-desk" style={{ "--row": index } as CSSProperties}>
-            {desk && <span className="mist-studio-agent"><Mark of={`engine:${desk.engine}`} size={14} />{desk.who}</span>}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function Room({ icon, title, note, desks }: { icon: ReactNode; title: string; note: string; desks: readonly Desk[] }) {
-  return (
-    <div className="mist-mock">
-      <Bar icon={icon} title={title} note={note} />
-      <div className="mist-mock-room"><Studio desks={desks} /></div>
-    </div>
-  );
-}
-
-export const StudioRoom = () => <Room icon={<Armchair size={16} />} title="The Studio" note="5 agents at work" desks={DESKS} />;
-export const StudioYours = () => (
-  <Room icon={<Bot size={16} />} title="Your agents" note="3 at their desks" desks={[
-    null, { engine: "agy", who: "Offsite" }, null,
-    { engine: "codex", who: "Changelog" }, null, { engine: "claude", who: "Research" },
-    null, null, null,
-  ]} />
-);
-export const StudioTeam = () => (
-  <Room icon={<Users size={16} />} title="Teammates" note="Alex, Sam and Priya" desks={[
-    { engine: "claude", who: "Alex" }, null, { engine: "codex", who: "Sam" },
-    null, { engine: "claude", who: "Priya" }, null,
-    { engine: "codex", who: "Alex" }, null, { engine: "claude", who: "Priya" },
-  ]} />
-);
-
-export function AgentsApps() {
-  return (
-    <div className="mist-mock">
-      <Bar icon={<Plug size={16} />} title="Connectors" note="3 signed in" />
-      <div className="mist-mock-cards" data-columns="2">
-        {[{ mark: "gmail", name: "Gmail" }, { mark: "google-docs", name: "Google Docs" }, { mark: "slack", name: "Slack" }].map(app => (
-          <article key={app.name} className="mist-mock-card">
-            <div className="mist-mock-line"><Brand of={app.mark} /><b>{app.name}</b><small><Dot state="done" />Signed in</small></div>
-            <p>This agent uses it as you, with your sign-in.</p>
-          </article>
-        ))}
-        <article className="mist-mock-card" data-add>
-          <div className="mist-mock-line"><Plus size={16} /><b>Add a connector</b></div>
-          <p>Pick an app and sign in on its own page.</p>
-        </article>
       </div>
     </div>
   );

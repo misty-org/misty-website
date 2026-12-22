@@ -11,7 +11,7 @@ Make an agent, choose the engine it runs on, connect it to the apps it needs, an
 
 ## Agents and engines
 
-An *agent* has a name, instructions and a face. A Space agent belongs to the Space. Where personal chats are enabled, you can also have an agent outside a Space.
+An *agent* helps you work in a session. You can use a workspace folder for local work and choose which results to share with a Space.
 
 An *engine* runs the agent under your sign-in. Desktop can offer Claude Code, Codex, Grok CLI or Antigravity. The [background host has narrower engine support](/docs/using-misty/where-things-run#engine-and-platform-coverage). Choose a supported engine before setting up phone runs.
 
@@ -31,14 +31,7 @@ Misty's own work (reading pages and other one-off jobs) runs on one engine you p
 
 ## Make an agent
 
-To create a Space agent in a project, follow these steps.
-
-1. Select **Create channel** beside the channel list, choose **Agent**, then choose **New agent** in the agent picker.
-2. Pick the project it belongs to.
-3. Pick an **Engine** and type a **Name**.
-4. Select **Create agent**.
-
-The same agent can participate in several channels. Each thread has its own audience and authorized context.
+Start from [a workspace on desktop](/docs/get-started/first-agent). Choose the folder and an installed engine. You can give your agent a task without creating a channel.
 
 ### Bring a personal agent into a Space
 
@@ -46,11 +39,13 @@ Where installations are enabled, review the shared name, engine, instructions an
 
 ## Talk to an agent
 
-- **Agent channel.** Send a message to ask the agent. Use **Comment** to talk to people in the same thread without starting a run. Readers can follow the response. Only the person who started it can answer a request, approve an action, steer or stop it.
+- **Workspace.** Start a session in the folder you want to work in. Review the proposed actions and decide which results to share.
 - **Text channel.** Where server-backed mentions are enabled, ask an installed agent a question with **@**. It receives the request and the context selected for that request. It cannot browse the rest of the channel or use the agent channel's Library grant. A selected-message handoff starts work in the destination thread under its own permissions.
 - **Personal chat.** Use your own agent in a private thread. You can save a result to your personal Library. Review the destination audience before making a shared copy.
 
 ## Edit an agent
+
+For an existing channel-based agent, follow these steps.
 
 1. Open the agent's channel and its **Activity** (⇧⌘A).
 2. Select the agent at the top to open its settings.
@@ -64,6 +59,8 @@ To delete an agent, select **Delete agent** at the end of its settings.
 ## Connectors
 
 In the local Desktop workflow, connectors let an agent reach apps such as Gmail, Slack or Notion, through each app's own sign-in. You add them to one agent at a time:
+
+For an existing channel-based agent, follow these steps.
 
 1. Open the agent's channel and its **Activity**.
 2. Select **Connectors**.
@@ -81,14 +78,10 @@ In a restricted environment the host disables local tools and third-party connec
 
 ## Memory and recall
 
-In Desktop channels with memory enabled, each agent keeps a memory in each of its channels, one folder for each person who talks to it there. While it works for you, the engine writes what it learns into your folder; it reads everyone's folders in the channel before it starts. A project has no memory of its own.
-
-To see it, select **Memory** in an agent channel's **Activity**. Select a topic to read it, see who saved it and when, and **Edit** or **Delete** it. Everyone who can read the channel can open and edit any folder in it.
-
-An agent can also *recall*: search its own memory and the threads of its channels that this computer has opened. Recall never reaches another agent's memory or threads.
+Check the audience before saving a fact for later. In older agent channels with memory enabled, everyone who can read the channel may be able to read and edit the memory folders, even when a folder has your name on it. Check **Memory** in **Activity** to review existing entries. Keep personal information out of shared folders.
 
 ## Related
 
-- [Agent channels](/docs/using-misty/chats)
+- [Agent conversations](/docs/using-misty/chats)
 - [Projects](/docs/using-misty/projects)
 - [Where things run](/docs/using-misty/where-things-run)

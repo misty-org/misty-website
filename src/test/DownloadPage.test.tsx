@@ -2,6 +2,12 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import "@misty/ui";
+
+// Loading the whole library takes seconds, so it happens once, before the tests' timers start.
+// A mock's result outlives resetModules.
+vi.mock("@misty/ui", (original) => original());
+
 const asset = (name: string) => ({
   name,
   size: 150_000_000,

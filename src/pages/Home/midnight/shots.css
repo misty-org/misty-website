@@ -28,7 +28,6 @@
   border: 1px solid var(--mist-raised-border); border-radius: 0.75rem; background: var(--mist-raised-2);
 }
 .mist-mock-card[data-add] { border-style: dashed; background: transparent; color: var(--mist-subtle); }
-.mist-mock-column { display: grid; gap: 0.625rem; align-content: start; }
 
 .mist-mock-groups { display: grid; gap: 0.5rem; align-content: start; }
 .mist-mock-groups section { display: grid; gap: 0.5rem; }
@@ -75,18 +74,3 @@
 .mist-mock-drawing :is(rect, path) { fill: none; stroke: var(--mist-border-strong); stroke-width: 1.5; }
 .mist-mock-drawing rect { fill: var(--mist-raised-2); }
 .mist-mock-drawing text { fill: var(--mist-ink); font-size: 12px; text-anchor: middle; }
-
-.mist-mock-notebook { display: grid; gap: 0.625rem; align-content: start; }
-.mist-mock-notebook code {
-  display: flex; gap: 1rem; padding: 0.75rem 1rem; border: 1px solid var(--mist-raised-border); border-radius: 0.625rem;
-  background: var(--mist-raised-2); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8125rem;
-}
-.mist-mock-chart {
-  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: end; gap: 0.625rem; height: 11rem; margin: 0.5rem 0 0;
-  padding: 1rem 1rem 2rem; position: relative; border: 1px solid var(--mist-raised-border); border-radius: 0.625rem;
-}
-.mist-mock-chart i { height: var(--h); border-radius: 0.25rem 0.25rem 0 0; background: var(--tone-working); }
-.mist-mock-chart figcaption { position: absolute; left: 1rem; bottom: 0.625rem; color: var(--mist-subtle); font-size: 0.75rem; }
-
-.mist-mock-room { display: grid; flex: 1; place-items: center; min-height: 0; }
-.mist-mock-room .mist-studio { scale: 1.45; }

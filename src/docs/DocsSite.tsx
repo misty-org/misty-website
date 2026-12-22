@@ -61,7 +61,6 @@ const toGroup = (section: (typeof sections)[number]): Group => ({
 
 const products: Product[] = [
   { id: "guides", label: "Guides", groups: sections.filter((s) => guideIds.includes(s.id)).map(toGroup) },
-  { id: "sdk", label: "SDK", groups: sections.filter((s) => s.id === "sdk").map(toGroup) },
   {
     id: "design",
     label: "Design",
@@ -127,14 +126,13 @@ function homeCards() {
   return {
     start: [
       { title: "Install Misty", line: "macOS and Windows, in a few minutes.", to: "get-started/install" },
-      { title: "Make your first agent", line: "Pick an engine, sign in, send a task.", to: "get-started/first-agent" },
+      { title: "Start your first agent", line: "Pick an engine, sign in, send a task.", to: "get-started/first-agent" },
       { title: "Choose a server", line: "Misty Cloud, or your own.", to: "get-started/choose-a-server" },
       { title: "See what runs where", line: "What stays on your computer.", to: "using-misty/where-things-run" },
     ],
     explore: [
-      { title: "Use Misty", line: "Agents, chats, Spaces, Projects and artifacts.", points: ["Agents and engines", "Spaces and calls", "Projects"], to: pick("using-misty") },
+      { title: "Use Misty", line: "Agents, Bots, Spaces, tasks and artifacts.", points: ["Agents and engines", "Spaces and calls", "Projects and tasks"], to: pick("using-misty") },
       { title: "Run your own server", line: "A Misty server with Docker on your own domain.", points: ["Set up a server", "Calls", "Updates and backups"], to: pick("self-hosting") },
-      { title: "Build apps for Misty", line: "How apps run inside Misty, and how to bring yours.", points: ["Getting started", "Live rooms", "Integrating apps"], to: pick("sdk") },
       { title: "Design with @misty/ui", line: "Tokens, rules and every component, live.", points: ["The design system", "Components"], to: pick("design") },
       { title: "Contribute to Misty", line: "Build Misty from source and work on its repositories.", points: ["Build Misty", "Environment", "The website and docs"], to: pick("contributing") },
       { title: "Get help", line: "Answers when something doesn't work.", points: ["Troubleshooting", "Plans", "Your data"], to: pick("reference") },
@@ -154,7 +152,7 @@ function Home() {
     <div>
       <DocsHero
         title="Learn Misty"
-        lead="Set up your agents, work with people in Spaces, run your own server, and build apps that run inside Misty."
+        lead="Set up your agents, work with people in Spaces, and run your own server."
         actions={
           <>
             <Button variant="primary" size="lg" onClick={() => go("get-started/what-misty-is")}>

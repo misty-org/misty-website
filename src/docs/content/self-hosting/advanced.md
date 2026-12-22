@@ -1,7 +1,7 @@
 ---
 title: Advanced options
 order: 8
-updated: 2026-12-11
+updated: 2026-12-21
 ---
 
 # Advanced options
@@ -13,7 +13,7 @@ Manage the server's secrets, its accounts and the operator API, and choose the p
 The server has one secret of its own, the root secret, in the stack's `secrets` volume. Setup derives every key from it: the database passwords, signing keys, the operator and metrics tokens, the LiveKit secret and the backup key. The API gets only its own share. None of them are in your settings.
 
 > [!WARNING]
-> If you lose the `secrets` volume but keep the database, setup stops with `secrets lost`. New keys would sign everyone out and make agent channels, shared links and backups unreadable. Keep a copy off the server, such as in a password manager, and keep it as secret as the database: together they read everything the server keeps.
+> If you lose the `secrets` volume but keep the database, setup stops with `secrets lost`. New keys would sign everyone out and make second factors, shared links, backups and any legacy agent channels in existing databases unreadable. Keep a copy off the server, such as in a password manager, and keep it as secret as the database: together they read everything the server keeps.
 
 ```bash
 docker compose run --rm --no-deps --entrypoint tar setup -C /run/misty/secrets -czf - . > misty-secrets.tgz
@@ -37,7 +37,7 @@ docker compose run --rm setup retire MISTY_AUTH_SIGNING_KEY
 | `DB_MIGRATION_PASSWORD` | The next start moves the database onto the new password. Retire the old one after that. |
 | `DB_PASSWORD`, `MISTY_METRICS_TOKEN`, `LIVEKIT_API_SECRET` | Nothing more: the next start uses the new value everywhere. |
 
-The two keys that protect stored data can't be rotated: the Space link key (`SPACE_LINK_ENCRYPTION_KEY`), which encrypts Space links and people's second factors and, through a key derived from it, what agent channels keep in the database, and the backup key (`MISTY_BACKUP_AGE_IDENTITY`).
+The two keys that protect stored data can't be rotated: the Space link key (`SPACE_LINK_ENCRYPTION_KEY`), which encrypts Space links and people's second factors and, through a key derived from it, legacy agent channels kept in existing databases, and the backup key (`MISTY_BACKUP_AGE_IDENTITY`).
 
 ### Servers set up before the root secret
 
@@ -48,7 +48,7 @@ docker compose run --rm setup adopt-root
 docker compose up -d --force-recreate
 ```
 
-Each moved key keeps its old value valid until you retire it. The two keys that protect stored data stay as they are. `adopt-root --discard-data` moves them too, which makes agent channels, shared links and older backups unreadable, so use it only on a server with no data you need.
+Each moved key keeps its old value valid until you retire it. The two keys that protect stored data stay as they are. `adopt-root --discard-data` moves them too, which makes second factors, shared links, older backups and any legacy agent channels unreadable, so use it only on a server with no data you need.
 
 To move an older server's settings out of `misty.env`, see [Updates and backups](/docs/self-hosting/updates-and-backups).
 

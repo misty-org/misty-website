@@ -8,7 +8,6 @@ import {
   CollapsibleTrigger,
   Disclosure,
   DisclosureButton,
-  DisclosureList,
   InlineLink,
   PaneLoading,
   Text,
@@ -104,7 +103,7 @@ export default function Download() {
       {releases.status === "loading" ? (
         <PaneLoading label="Loading releases" inline />
       ) : releases.status === "none" ? (
-        <DisclosureList>
+        <div className="flex flex-col gap-0.5 rounded-xl bg-row-hover p-1">
           <Disclosure title="No releases yet" defaultOpen>
             <div className="grid gap-4 md:grid-cols-2">
               {PLATFORMS.map((platform) => (
@@ -112,7 +111,7 @@ export default function Download() {
               ))}
             </div>
           </Disclosure>
-        </DisclosureList>
+        </div>
       ) : releases.status === "failed" ? (
         <div className="flex justify-center pt-5">
           <Button size="lg" asChild>
@@ -123,7 +122,7 @@ export default function Download() {
           </Button>
         </div>
       ) : (
-        <DisclosureList>
+        <div className="flex flex-col gap-0.5 rounded-xl bg-row-hover p-1">
           {releases.releases.map((release) => (
             <Disclosure
               key={release.version}
@@ -151,7 +150,7 @@ export default function Download() {
               <ReleaseNotes release={release} />
             </Disclosure>
           ))}
-        </DisclosureList>
+        </div>
       )}
     </PublicPage>
   );

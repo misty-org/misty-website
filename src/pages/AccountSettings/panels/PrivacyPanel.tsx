@@ -10,11 +10,11 @@ export function PrivacyPanel() {
             Your folders stay on your computer.
           </p>
           <p className="text-control leading-relaxed text-muted-foreground">
-            The folders you give agents stay on your computer. Agent channels,
-            with their threads and working folders, and a project's artifacts
-            are kept on your Space's server for the people who may read them,
-            encrypted at rest but not end-to-end, and agents may use what you
-            are permitted to access.
+            The folders you give agents stay on your computer. Your agents'
+            conversations and memory, and your Spaces' messages, tasks and
+            artifacts, are kept on the server for the people who may read them.
+            They are not end-to-end encrypted, so whoever runs the server can
+            read them too.
           </p>
         </div>
       </Section>

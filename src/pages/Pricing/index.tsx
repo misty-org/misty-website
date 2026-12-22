@@ -2,7 +2,7 @@ import { Check } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
 import { PublicPage } from "@/components/marketing";
-import { Button, Disclosure, DisclosureList, InlineLink, PaneLoading, Text } from "@misty/ui";
+import { Button, Disclosure, InlineLink, PaneLoading, Text } from "@misty/ui";
 import { marketingCopy } from "@/content/marketing_copy";
 import { DISCORD_URL, SUBSCRIPTION_SETTINGS_PATH, SUPPORT_EMAIL } from "@/lib/site";
 import { usePlanCheckout } from "./use_plan_checkout";
@@ -118,7 +118,7 @@ function PricingQuestions() {
           .
         </Text>
       </div>
-      <DisclosureList className="border-t border-border">
+      <div className="flex flex-col gap-0.5 rounded-xl border-t border-border bg-row-hover p-1">
         {pricingQuestions.map(({ question, answer }) => (
           <Question key={question} question={question}>
             {answer}
@@ -135,7 +135,7 @@ function PricingQuestions() {
           </InlineLink>
           .
         </Question>
-      </DisclosureList>
+      </div>
     </section>
   );
 }

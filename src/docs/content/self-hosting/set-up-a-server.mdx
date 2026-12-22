@@ -1,7 +1,7 @@
 ---
 title: Set up a server
 order: 2
-updated: 2026-12-11
+updated: 2026-12-21
 ---
 
 # Set up a server
@@ -110,7 +110,7 @@ Setup logs `ready: https://` and your hostname once Cloudflare is set up. When t
 </Step>
 <Step title="Keep a copy of the secrets">
 
-The first start makes the server's root secret. Copy it off the server now, as [Advanced options](/docs/self-hosting/advanced) shows, and keep the copy secret. Without it, a lost server can't read its own data, agent channels included.
+The first start makes the server's root secret. Copy it off the server now, as [Advanced options](/docs/self-hosting/advanced) shows, and keep the copy secret. Without it, a lost server can't read its encrypted data—including second factors, shared links and any legacy agent channels in existing databases.
 
 </Step>
 <Step title="Connect the app">

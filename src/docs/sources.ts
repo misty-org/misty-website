@@ -33,8 +33,6 @@ type Loaders = Record<string, () => Promise<{ default: PageContent }>>;
 
 const contentRaw = import.meta.glob("./content/*/*.{md,mdx}", { query: "?raw", import: "default", eager: true }) as Raw;
 const contentPages = import.meta.glob("./content/*/*.{md,mdx}") as Loaders;
-const sdkRaw = import.meta.glob("@docs-sdk/*.md", { query: "?raw", import: "default", eager: true }) as Raw;
-const sdkPages = import.meta.glob("@docs-sdk/*.md") as Loaders;
 const designPage = import.meta.glob("@docs-ui/DESIGN.md") as Loaders;
 
 const frontMatter = /^---\n([\s\S]*?)\n---\n?/;
@@ -105,11 +103,6 @@ export const sections: Section[] = [
     title,
     docs: docsOf(inFolder(contentRaw, folder), contentPages, folder, (path) => `${repository}/misty-website/edit/main/src/docs/content/${folder}/${fileOf(path)}`),
   })),
-  {
-    id: "sdk",
-    title: "SDK",
-    docs: docsOf(sdkRaw, sdkPages, "sdk", (path) => `${repository}/misty/edit/main/packages/sdk/docs/${fileOf(path)}`),
-  },
   {
     id: "design",
     title: "Design system",

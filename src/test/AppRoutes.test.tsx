@@ -2,6 +2,12 @@ import { act, fireEvent, render, screen, waitFor, within } from "@testing-librar
 import { RouterProvider } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import "@misty/ui";
+
+// Loading the whole library takes seconds, so it happens once, before the tests' timers start.
+// A mock's result outlives resetModules.
+vi.mock("@misty/ui", (original) => original());
+
 vi.mock("@/lib/api_base", () => ({ apiBase: "/api" }));
 vi.mock("@/pages/Docs", () => ({
   default: () => <h1>Docs home</h1>,
@@ -73,7 +79,6 @@ const pages: [string, string][] = [
   ["/changelog", "Changelog | Misty beta updates"],
   ["/blog", "Blog | Notes from Misty"],
   ["/roadmap", "Roadmap | What Misty is building"],
-  ["/connected", "You're connected | Misty"],
   ["/cloud/welcome", "Thanks for subscribing | Misty"],
   ["/setup", "Set up Misty | Misty"],
   ["/signin", "Sign in | Misty"],
@@ -107,12 +112,8 @@ describe("the site's routes", () => {
 
   it("sends old addresses on", async () => {
     serve(false);
-    const { router } = await load("/kiri");
-    await waitFor(() => expect(router.state.location.pathname).toBe("/"));
-    await act(() => router.navigate("/cloud"));
+    const { router } = await load("/cloud");
     await waitFor(() => expect(router.state.location.pathname).toBe("/pricing"));
-    await act(() => router.navigate("/waitlist"));
-    await waitFor(() => expect(router.state.location.pathname).toBe("/download"));
     await act(() => router.navigate("/self-hosting"));
     await waitFor(() => expect(router.state.location.pathname).toBe("/docs/self-hosting"));
   });

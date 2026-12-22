@@ -64,12 +64,7 @@ export const includes = {
 export const pricingQuestions: { question: string; answer: string }[] = [
   {
     question: "How do the plans differ?",
-    answer: `In storage and calls. Free has ${plans.free.storage} and calls at ${freeCalls.quality} for ${freeCalls.hours} hours a month. Plus has ${plans.plus.storage} and Pro ${plans.pro.storage}, each with unlimited calls. No plan limits how many people or agents a space holds, how many spaces you have, your devices or the size of a file.`,
-  },
-  {
-    question: "What is Hub?",
-    answer:
-      "Hub is a space's orchestrator: you ask it for something and it hands the work to the space's agents. It runs on your own engine, so it is part of every plan. To bring it into calls, your space adds its own ElevenLabs key.",
+    answer: `In storage and calls. Free has ${plans.free.storage} and calls at ${freeCalls.quality} for ${freeCalls.hours} hours a month. Plus has ${plans.plus.storage} and Pro ${plans.pro.storage}, each with unlimited calls. No plan limits how many people a space holds, how many agents or spaces you have, your devices or the size of a file.`,
   },
   {
     question: "Can I change plans?",

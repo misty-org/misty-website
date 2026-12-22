@@ -1,10 +1,10 @@
-import { AppWindow, Armchair, Bot, FileText, Hand, History, Layers, MessagesSquare, Plug, Presentation, Shapes, SquareKanban, Users } from "lucide-react";
+import { FileText, Globe, Hand, History, KeyRound, Layers, MessagesSquare, PenLine, Phone, Presentation, Shapes, SquareKanban, Table } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 import { Mark } from "@misty/ui";
 import { Chapter } from "./Chapter";
 import {
-  AgentsApps, ChatsHistory, ChatsNeedsYou, ChatsRunning, SpaceAppSession, SpaceApps,
-  SpaceChat, Studio, StudioRoom, StudioTeam, StudioYours,
+  ArtifactDoc, ArtifactLibrary, BrowserSignIns, BrowserWatch, ChatsHistory, ChatsNeedsYou, ChatsRunning,
+  SpaceCall, SpaceChat, SpaceTasks,
 } from "./ShotSketches";
 import { BentoTiles, type Feature } from "./Tiles";
 
@@ -35,21 +35,31 @@ function Chats() {
 function Space() {
   return (
     <div className="mist-tile-sheet" aria-hidden="true">
-      <Row index={0} icon={<MessagesSquare size={16} />} name="Chat" note="Channels and calls" />
-      <Row index={1} icon={<SquareKanban size={16} />} name="Projects" note="Tasks, agents and artifacts" />
-      <Row index={2} icon={<Shapes size={16} />} name="Artifacts" note="Every version kept" />
-      <Row index={3} icon={<AppWindow size={16} />} name="Apps" note="Open source" />
+      <Row index={0} icon={<MessagesSquare size={16} />} name="Chat" note="Channels, groups and DMs" />
+      <Row index={1} icon={<Phone size={16} />} name="Calls" note="Voice, video and screen" />
+      <Row index={2} icon={<SquareKanban size={16} />} name="Projects" note="Tasks and pull requests" />
+      <Row index={3} icon={<Shapes size={16} />} name="Artifacts" note="Every version kept" />
     </div>
   );
 }
 
-function AgentsPage() {
+function Web() {
   return (
     <div className="mist-tile-sheet" aria-hidden="true">
-      <Row index={0} icon={<Mark of="gmail" size={16} />} name="Gmail" note="Signed in" />
-      <Row index={1} icon={<Mark of="google-docs" size={16} />} name="Google Docs" note="Signed in" />
-      <Row index={2} icon={<Mark of="slack" size={16} />} name="Slack" note="Signed in" />
-      <Row index={3} icon={<FileText size={16} />} name="Launch plan.pdf" note="Output" />
+      <Row index={0} icon={<Globe size={16} />} name="Your tabs" note="Profiles and extensions" />
+      <Row index={1} icon={<KeyRound size={16} />} name="Sign-ins" note="You choose the sites" />
+      <Row index={2} icon={<Hand size={16} />} name="Take over" note="Anytime" />
+    </div>
+  );
+}
+
+function Files() {
+  return (
+    <div className="mist-tile-sheet" aria-hidden="true">
+      <Row index={0} icon={<FileText size={16} />} name="Docs" note="Launch plan" />
+      <Row index={1} icon={<Table size={16} />} name="Sheets" note="Signups by week" />
+      <Row index={2} icon={<Presentation size={16} />} name="Slides" note="Launch deck" />
+      <Row index={3} icon={<PenLine size={16} />} name="Whiteboard" note="Signup flow" />
     </div>
   );
 }
@@ -60,7 +70,7 @@ const shot = (file: string, alt: string, name: string, icon: ReactNode, sketch: 
 const FEATURES: readonly Feature[] = [
   {
     span: 7, sketch: <Chats />,
-    title: "Agent chats. Run several at once on Claude Code, Codex, Antigravity or another engine, see which need you, and pick up past chats anytime.",
+    title: "Agents. Run several at once on Claude Code, Codex, Antigravity or another engine, see which need you, and pick up past chats anytime.",
     shots: [
       shot("chats-running.webp", "Several agent chats working at once", "Several at once", <Layers size={14} />, <ChatsRunning />),
       shot("chats-needs-you.webp", "An agent chat waiting on your answer", "Needs you", <Hand size={14} />, <ChatsNeedsYou />),
@@ -69,27 +79,27 @@ const FEATURES: readonly Feature[] = [
   },
   {
     span: 5, sketch: <Space />,
-    title: "Spaces. Channels, calls and projects with their tasks, agents and shared artifacts, plus open-source apps where people and agents edit together, live.",
+    title: "Spaces. Channels, direct messages, calls and projects for the people you work with, all in one place.",
     shots: [
-      shot("space-chat.webp", "A Space's group chat", "Chat", <MessagesSquare size={14} />, <SpaceChat />),
-      shot("space-apps.webp", "Open-source apps", "Apps", <AppWindow size={14} />, <SpaceApps />),
-      shot("space-app-session.webp", "An agent working in DeckCraft beside its person", "In an app", <Presentation size={14} />, <SpaceAppSession />),
+      shot("space-chat.webp", "A channel in a Space", "Chat", <MessagesSquare size={14} />, <SpaceChat />),
+      shot("space-call.webp", "A call in a voice channel", "Calls", <Phone size={14} />, <SpaceCall />),
+      shot("space-tasks.webp", "A project's tasks", "Tasks", <SquareKanban size={14} />, <SpaceTasks />),
     ],
   },
   {
-    span: 5, sketch: <Studio />,
-    title: "The Studio. A 3D room where you see your agents, and your teammates', at work.",
+    span: 5, sketch: <Web />,
+    title: "Browser. Browse the web in Misty, and let your agents use the sites you allow while you watch.",
     shots: [
-      shot("studio-room.webp", "The Studio's room with every desk", "The room", <Armchair size={14} />, <StudioRoom />),
-      shot("studio-yours.webp", "Your agents at their desks in the Studio", "Your agents", <Bot size={14} />, <StudioYours />),
-      shot("studio-team.webp", "Your teammates' agents at work in the Studio", "Teammates", <Users size={14} />, <StudioTeam />),
+      shot("browser-watch.webp", "An agent working on a web page", "Watch", <Globe size={14} />, <BrowserWatch />),
+      shot("browser-sign-ins.webp", "The sites agents may use with your sign-ins", "Sign-ins", <KeyRound size={14} />, <BrowserSignIns />),
     ],
   },
   {
-    span: 7, sketch: <AgentsPage />,
-    title: "Activity. Where each agent works, the apps it's connected to, what it made and what it changed, one click from its chat.",
+    span: 7, sketch: <Files />,
+    title: "Artifacts. Docs, Sheets, Slides, Canvas and Whiteboard, where you, your team and your agents edit the same file live.",
     shots: [
-      shot("agents-apps.webp", "Apps an agent is connected to", "Connectors", <Plug size={14} />, <AgentsApps />),
+      shot("artifact-doc.webp", "A document two people have open", "Edit together", <FileText size={14} />, <ArtifactDoc />),
+      shot("artifact-library.webp", "A Space's artifacts in the Library", "Library", <Shapes size={14} />, <ArtifactLibrary />),
     ],
   },
 ];

@@ -102,7 +102,6 @@ export default defineConfig(({ command, mode }) => {
         { find: "@", replacement: fileURLToPath(new URL("./src", import.meta.url)) },
         { find: /^@misty\/ui\/styles\.css$/, replacement: `${docsSources.ui}/styles/index.css` },
         { find: /^@misty\/ui$/, replacement: `${docsSources.ui}/src/index.ts` },
-        { find: "@docs-sdk", replacement: `${docsSources.sdk}/docs` },
         { find: "@docs-ui", replacement: docsSources.ui },
       ],
       preserveSymlinks: true,

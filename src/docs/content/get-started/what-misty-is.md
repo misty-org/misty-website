@@ -7,16 +7,13 @@ description: Use Misty to talk to people and work with your agents across comput
 
 # What Misty is
 
-Misty brings people and agents together in conversations. This page explains the
-main parts so you know where things are before you start.
+Misty is an agentic development environment for desktop and mobile. Open a workspace to build with an agent. Use a Space to work with other people on the same documents, projects and tasks.
+
+Suppose you and a teammate are preparing a release. You ask your agent to check the code and update a checklist. Your teammate edits the same document while their agent drafts release notes. Each of you controls your own agent. The document brings your work together.
 
 ## Agents and engines
 
-An **agent** is something you make: a name, instructions and an avatar. Each agent runs on one **engine**, an AI
-tool you install and sign in to yourself, such as Claude Code, Codex or Antigravity.
-
-Misty has no AI model of its own and holds no AI keys. Every agent run happens on your computer, under your own
-sign-in to the engine. You pay the engine's maker, if anything, on your own plan.
+An **agent** works on a task in a session. An **engine** such as Claude Code or Codex runs it under your sign-in on the computer you choose. The engine provider may process requests on its own servers.
 
 You also pick one **default engine**. It does Misty's own one-off jobs, such as reading a web page for you.
 
@@ -27,21 +24,14 @@ To start a run on your phone, keep your chosen computer awake and signed in. See
 Your work is organized into Spaces. The first time you open Misty, you name your first Space or join one with an
 invite. Pick another Space from the Space's name at the top of the sidebar.
 
-Each Space has channels in categories down the sidebar: text channels to chat in, voice channels for calls, and
-agent channels to work with an agent. For a private conversation, use a private channel. Where **Messages** is enabled, you can also talk to friends and personal agents outside a Space.
-
-Calls in voice channels are encrypted in transit. Written notes sent to an agent stay in the selected thread.
+Use text channels for team conversations and voice channels for calls. Check the participants before sending a direct or group message. An agent’s private conversation and a message to a teammate have different audiences.
 
 ## What each Space holds
 
-- **Channels.** Talk to people in text channels, and work with an agent in its agent channels, together with the
-  rest of its project or in a thread of your own. You give an agent a task in a thread, and everyone in it watches
-  its steps as it works.
-- **Projects.** The Space's shared work: each project's members, tasks and agents. Tasks can
-  be given to people or agents.
-- **Artifacts.** A Space's shared files, such as documents, images, audio and reports, uploaded by people, or by
-  agents when asked. Every save is a new version, and earlier versions stay until someone deletes them.
-- **Apps.** Open-source apps where people and agents edit an artifact together, live.
+- **Conversations.** Discuss work in channels or with selected people. Where agent mentions are available, review the context that accompanies your request.
+- **Projects and tasks.** Organize work, assignments and progress.
+- **Artifacts.** Save and share versions of documents, images and reports.
+- **Live apps.** People and agents can edit the same artifact together. Review what you share before publishing a result from your workspace.
 
 ## At the top of the sidebar
 
@@ -50,12 +40,8 @@ Calls in voice channels are encrypted in transit. Written notes sent to an agent
 
 ## What runs where
 
-- **On your computer:** every engine run, each on the computer of whoever sent the message, folders you give an
-  agent, and your engine sign-ins and keys. You and your agents share Misty's built-in browser, signed out,
-  so you can browse directly, watch them work, or take over.
-- **On a Misty server:** your account and your Spaces' content, such as channel messages, projects, tasks and
-  artifacts, and agent channels with their threads and working folders, which only the agent's project can read.
-  You can use Misty Cloud or run your own server.
+- **Execution computer.** The machine that owns the workspace runs the tools and keeps engine sign-ins and working files. Misty includes a browser you can use alongside your agent.
+- **Misty server.** Your hosted or self-hosted server stores your account and Space content and coordinates activity. Earlier agent channels may also contain saved threads and synchronized working files. Check their audience before sharing sensitive information.
 
 [Where things run](/docs/using-misty/where-things-run) has the details, and [Your data](/docs/reference/your-data) covers
 what is stored and how to remove it.

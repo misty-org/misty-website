@@ -22,21 +22,18 @@ export function resolveSources() {
   const pinned = process.env.DOCS_SOURCES === "pinned";
   const dirs = {};
   for (const source of sources) {
-    const subdirectory = source.subdirectory ?? "";
-    const sibling = resolve(root, source.path, subdirectory);
+    const sibling = resolve(root, source.path);
     if (!pinned && existsSync(sibling)) {
       dirs[source.name] = sibling;
       continue;
     }
-    const clone = join(root, ".sources", source.subdirectory ? source.name + "-workspace" : source.name);
+    const clone = join(root, ".sources", source.name);
     if (!existsSync(clone)) {
       mkdirSync(join(root, ".sources"), { recursive: true });
       run("git", ["clone", "--depth", "1", "--branch", source.ref, source.repo, clone], root);
       if (source.install) run("npm", ["install", "--no-audit", "--no-fund", "--ignore-scripts"], clone);
     }
-    const folder = join(clone, subdirectory);
-    if (!existsSync(folder)) throw new Error(`Missing ${source.name} docs source at ${folder}`);
-    dirs[source.name] = folder;
+    dirs[source.name] = clone;
   }
   if (dirs.ui) linkUi(dirs.ui);
   return dirs;

@@ -1,7 +1,7 @@
 ---
 title: Build Misty
 order: 0
-updated: 2026-12-01
+updated: 2026-12-21
 ---
 
 # Build Misty
@@ -10,7 +10,7 @@ Build the Misty app from source and send a change. The app is a Tauri app: React
 
 ## Check out the repositories
 
-Clone the app and the design system into one folder. The SDK lives in `misty/packages/sdk` and shares the app’s npm install.
+Clone the app and the design system into one folder, side by side.
 
 <FileTree
   items={[
@@ -33,8 +33,9 @@ git clone https://github.com/misty-org/misty-ui.git
 
 - Git, Node.js 24.12 or newer and npm 11 or newer.
 - Rust through rustup. The repository's `rust-toolchain.toml` pins the version.
-- On macOS, Xcode and an Apple Development signing certificate (create one in Xcode). Development builds are signed with it so Keychain access survives rebuilds. Set `MISTY_DEV_SIGNING_IDENTITY` if you have more than one.
+- On macOS, the Xcode Command Line Tools. An Apple Development signing certificate is optional: it keeps Keychain access across rebuilds. Set `MISTY_DEV_SIGNING_IDENTITY` if you have more than one.
 - On Windows, Visual Studio Build Tools with the C++ workload, and WebView2.
+- The GitHub command line, `gh`, if you want to use pull requests and issues in the app.
 
 ## Run it
 
@@ -58,24 +59,26 @@ This starts Vite and the app together and rebuilds the native side when Rust cha
 </Step>
 <Step title="Point it at a server">
 
-The app has no server until you choose one in it. To start it against a server's API instead, set `MISTY_PUBLIC_API_URL` in your shell. To run your own, see [Set up a server](/docs/self-hosting/set-up-a-server).
+A development build uses Misty's development server. To use another, set `MISTY_URL` in your shell or under `[client]` in `~/.misty/misty.conf`. To run your own, see [Set up a server](/docs/self-hosting/set-up-a-server).
 
 </Step>
 </Steps>
 
-## Settings and secrets
+## Settings
 
-A build keeps its data in `~/.misty/dev/default`, apart from the release you use. Google Drive, OneDrive and Dropbox sign-ins need client ids compiled into the build. [Environment](/docs/contributing/environment) covers the data folder, which settings belong to the app and which to a server, and those build-time values.
+A development build keeps its data in `~/.misty/dev/default`, apart from the release you use.
+[Environment](/docs/contributing/environment) covers that folder and which settings belong to the app or to a server.
 
 ## Where things are
 
 | Path | What lives there |
 | --- | --- |
-| `src/` | The React and TypeScript app, one folder per feature under `src/features/`. |
-| `src-tauri/` | The Rust side. Each feature, with its macOS and Windows code, tests and worker programs, is in `src-tauri/features/<feature>/`. |
-| `src-tauri/features/kiri/` | Kiri, the native layer that adds the web APIs the system webviews leave out. |
-| `harness/` | The browser harness agents use to read and act on pages and apps. |
-| `tasks/` | The dev runner behind `npm run tauri`, and tests for the scripts the app puts into pages. |
+| `src/` | The React and TypeScript app. `src/features/` has one folder per feature, `src/desktop/` and `src/mobile/` the two shells. |
+| `src-tauri/src/` | The Rust side: the app's native commands. |
+| `src-tauri/crates/` | Rust libraries the app is built from, such as the browser, the agent host and storage. |
+| `packages/` | The document editors for Docs, Sheets, Slides and Canvas, and other shared packages. |
+| `harness/` | The harness agents use to read and act on web pages. |
+| `tasks/` | The scripts behind `npm run tauri`, and their tests. |
 
 ## Before you open a pull request
 
@@ -86,9 +89,9 @@ cd src-tauri && cargo test      # the Rust tests
 
 There is no hosted CI, so these are the checks a change has to pass.
 
-- Everything visible is built from `@misty/ui` and follows its design rules. If a change needs a look the components don't have, add it to [misty-ui](https://github.com/misty-org/misty-ui) first. `src/tests/architecture/ui_rules.ts` holds the app to this.
+- Everything visible is built from `@misty/ui` and follows its design rules. If a change needs a look the components don't have, add it to [misty-ui](https://github.com/misty-org/misty-ui) first.
 - Keep files small and split by what they do, extend an existing component rather than adding a parallel one, and leave no dead code behind.
-- Write the commit subject as a plain sentence that says what changed. Never change a database migration that has already run; add a new one.
+- Write commit subjects as [Conventional Commits](https://www.conventionalcommits.org), such as `fix(ui): keep the menu open`. Never change a database migration that has already run; add a new one.
 
 ## License
 

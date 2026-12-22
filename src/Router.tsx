@@ -65,10 +65,6 @@ const site: RouteObject[] = [
           description: marketingCopy.metadata.download,
         },
       },
-      {
-        path: "kiri",
-        loader: () => redirect("/"),
-      },
       { path: "docs", element: <Docs />, handle: docsHandle },
       { path: "docs/*", element: <Docs />, handle: docsHandle },
       {
@@ -86,14 +82,6 @@ const site: RouteObject[] = [
       {
         path: "cloud",
         loader: () => redirect("/pricing"),
-      },
-      {
-        path: "connected",
-        ...page(() => import("./pages/Connected")),
-        handle: {
-          title: "You're connected | Misty",
-          description: "The app is connected. Go back to Misty to use it.",
-        },
       },
       {
         path: "cloud/welcome",
@@ -162,10 +150,6 @@ const site: RouteObject[] = [
           title: "License | Misty",
           description: "Misty is free software under the GNU AGPL-3.0.",
         },
-      },
-      {
-        path: "waitlist",
-        loader: () => redirect("/download"),
       },
       {
         path: "signin",
