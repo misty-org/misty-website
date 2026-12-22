@@ -43,7 +43,7 @@ export const cloudTermsSection: LegalSectionDef = {
           </>,
           "When you reach a limit, Misty Cloud refuses what would go over it, such as a new upload, until you make room. You can always open, download and delete what you have, and the rest of Misty keeps working.",
           "You can switch between Plus and Pro, and between monthly and yearly, in your account settings. A change takes effect right away: a larger one charges the difference for the rest of the billing period, and a smaller one credits it toward your next bills.",
-          "Misty Cloud runs no AI models and sells no AI use. Your agents' engines, such as Claude Code or Codex, run on your own accounts with their providers, and voice uses your space's own ElevenLabs account; whoever owns each account pays that provider directly.",
+          "Misty Cloud runs no AI models and sells no AI use. Your agents' engines, such as Claude Code or Codex, run on your own accounts with their providers, and any voice key you add is your own; you pay those providers directly.",
         ]}
       />
       <LegalSubheading>Cancelling and refunds</LegalSubheading>

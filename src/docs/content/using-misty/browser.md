@@ -10,6 +10,10 @@ description: Browse the web in Misty, and let your agents use it with you.
 Misty has its own web browser, built on Chromium. Open **Browser** in the rail to browse yourself, or the **Browser**
 pane (⇧⌘B) to have a page beside an agent's conversation.
 
+> [!NOTE]
+> The Browser is on Mac only for now. On Windows, Misty opens links in your usual browser, and agents can't browse in
+> Misty.
+
 ## Your own browsing
 
 The Browser has tabs, private tabs, tab groups, favorites, bookmarks, history and downloads.

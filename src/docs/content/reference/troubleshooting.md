@@ -48,8 +48,8 @@ then restart Misty. It must be an `https://` domain, such as `misty.example.com`
 
 ### "This server needs a newer version of Misty"
 
-The server you use needs a newer Misty than the one you have. Select **Install and restart** in the
-**Update Misty** dialog. If it can't find the update yet, wait a few minutes and select **Try again**.
+The server you use needs a newer Misty than the one you have. Misty downloads the update, installs it and restarts by
+itself. If it can't find the update yet, wait a few minutes and select **Try again**.
 
 ## Limits
 
@@ -65,32 +65,6 @@ Nothing already stored is lost, and everything still opens. To add more:
 ### "This Space has as many people as its server allows"
 
 Remove someone first, or ask whoever runs your server to raise the limit.
-
-## The app opens on the wrong server
-
-A computer uses the server under `[client]` in `~/.misty/misty.conf`, or Misty Cloud if there is none. Check the address,
-then restart Misty. It must be an `https://` domain, such as `misty.example.com`. See
-[Use your own server](/docs/get-started/choose-a-server#use-your-own-server).
-
-### "This server needs a newer version of Misty"
-
-The server you use needs a newer Misty than the one you have. Select **Install and restart** in the
-**Update Misty** dialog. If it can't find the update yet, wait a few minutes and select **Try again**.
-
-## Limits
-
-### "Your storage is full"
-
-Nothing already stored is lost, and everything still opens. To add more:
-
-1. Free some space by deleting what you no longer need.
-2. On Misty Cloud, choose a larger plan from your profile card under **Plan and billing**. See
-   [Plans](/docs/reference/plans).
-3. On your own server, ask whoever runs it.
-
-### A Space has as many people or agents as its server allows
-
-Remove someone or take an agent out first, or ask whoever runs your server to raise the limit.
 
 ## The app
 

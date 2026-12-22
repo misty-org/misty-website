@@ -40,7 +40,7 @@ The rail on the left opens Misty's main places:
 | Place | What it's for |
 | --- | --- |
 | **Work** | Your workspaces, threads and Bots |
-| **Browser** | Misty's own web browser |
+| **Browser** | Misty's own web browser, on Mac only for now |
 | **Tasks** | Tasks, pull requests and issues |
 | **Hub** | Skills and MCP servers |
 | **Chats** | Channels, direct messages and groups |

@@ -47,6 +47,7 @@ A Bot reads your private memory and the memory shared with its Space. See
 
 ## Privacy
 
-Only you can open your Bot's conversation. Your Misty server keeps the records that show it on your other devices, so
-whoever runs the server could read them. Engine sign-ins stay on the Bot's computer. See
+Only you can open your Bot's conversation. It stays on the Bot's computer. Your Misty server keeps the Bot's name,
+picture and status so it shows on your other devices, and passes the conversation on, without storing it, when you open
+it from one. Engine sign-ins stay on the Bot's computer. See
 [Your data](/docs/reference/your-data).

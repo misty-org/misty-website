@@ -26,13 +26,13 @@ const START: Faq[] = [
   },
   {
     q: "Which computers does Misty run on?",
-    a: "Mac and Windows.",
+    a: "Mac and Windows. Misty's own browser is on Mac only for now.",
   },
 ];
 const TRUST: Faq[] = [
   {
     q: "Can Misty read my data?",
-    a: "Agents and their model calls run on your computer. A Misty server stores your account details, your spaces with their messages, tasks and artifacts, and your agents' conversations and memory. It checks who may see each thing, but nothing is end-to-end encrypted, calls included, so whoever runs it can read what it stores and could access a call while it's happening. On Misty Cloud, that's us, or run your own. There are no ads, analytics or data sales.",
+    a: "Agents run on your computer, and their conversations stay there. A Misty server stores your account details, your spaces with their messages, tasks and artifacts, a list of your agents and chats, and saved memory. It checks who may see each thing, but nothing is end-to-end encrypted, calls included, so whoever runs it can read what it stores and could access a call while it's happening. On Misty Cloud, that's us, or run your own. There are no ads, analytics or data sales.",
   },
   {
     q: "Can an agent act without asking me?",

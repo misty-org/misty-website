@@ -119,7 +119,7 @@ const sections: LegalSectionDef[] = [
         <p>
           Misty includes AI features, such as chat and agents
           that can read and change files, run commands, work on web pages in
-          Misty's browser for agents, use apps you connect, and, if you allow
+          Misty's Browser, use the apps and MCP servers you connect, and, if you allow
           it, use your computer's screen, keyboard, and mouse. Misty hosts no
           model. Agents run on your computer, on AI that is your own: an AI
           tool such as Claude Code or Codex signed in with your own account, a
@@ -191,11 +191,10 @@ const sections: LegalSectionDef[] = [
           messages in a group chat. Only invite people you trust.
         </p>
         <p>
-          Members of a space also see the agents you add to it: each agent's
-          name, what kind of work it's doing, and which files it's changing,
-          as our <LegalLink to="/privacy#collect">Privacy Policy</LegalLink>{" "}
-          explains. What an agent posts or saves in a space is treated as
-          content you added.
+          Your agents belong to you, and other members can't run them. A Bot can
+          reply in a space when you let it. What an agent posts or saves in a
+          space is treated as content you added, as our{" "}
+          <LegalLink to="/privacy#collect">Privacy Policy</LegalLink> explains.
         </p>
         <p>
           The owner of a space controls its membership. We are not responsible
@@ -209,13 +208,13 @@ const sections: LegalSectionDef[] = [
     id: "backups",
     title: "Encryption and backups",
     inShort:
-      "Spaces, agent channels and calls included, aren't end-to-end encrypted. Keep your own backups.",
+      "Spaces, memory and calls aren't end-to-end encrypted. Keep your own backups.",
     body: (
       <>
         <p>
-          Spaces, their files, their agent channels and their calls are
-          protected in transit but are not end-to-end encrypted. Spaces are
-          stored on the server you use, and calls pass through it. Folders you let an agent work in stay on your
+          Spaces, their files, memory and calls are protected in transit but are
+          not end-to-end encrypted. Spaces and memory are stored on the server
+          you use, and calls pass through it. Folders you let an agent work in stay on your
           computer, so a lost computer loses them. AI requests go from your
           computer to the provider you chose, not through us. See our{" "}
           <LegalLink to="/privacy#security">Privacy Policy</LegalLink> for
@@ -228,7 +227,8 @@ const sections: LegalSectionDef[] = [
           Data can be lost through bugs, outages, lost or broken computers,
           account deletion, or circumstances outside our control. You
           are responsible for keeping your own copies of anything important.
-          To get a copy of your account data, email{" "}
+          To get a copy of your account data, export it from Settings in the
+          Misty app, or email{" "}
           <LegalEmail address={supportEmail} /> from your account email.
         </p>
       </>
@@ -383,7 +383,7 @@ const sections: LegalSectionDef[] = [
           items={[
             "loss, corruption, or deletion of data, including through bugs, updates, outages, lost or broken computers, or account closure;",
             "unauthorized access to, or theft or exposure of, your data, accounts, keys, or sign-ins, including through attacks on or flaws in Misty, our service providers, or your devices;",
-            "malware, phishing, or other harmful code or content, including through websites, downloads, AI tools, plugins, skills, or connected services you use in Misty;",
+            "malware, phishing, or other harmful code or content, including through websites, downloads, AI tools, browser extensions, skills, or connected services you use in Misty;",
             "bugs, defects, crashes, incompatibility, or damage to your devices or software;",
             "mistakes by AI features and agents, including commands they run, files they change, and actions taken after an agent is misled by content on a page; and",
             "interruption, change, or discontinuation of Misty or of any service it depends on.",
@@ -484,7 +484,7 @@ const sections: LegalSectionDef[] = [
         harmless the Misty parties, including {operatorName}, from any claims,
         damages, losses, and expenses, including reasonable legal fees, arising
         from Your Content, your use of Misty (including actions taken by agents
-        you start, AI tools, plugins, and skills you install, and any server or
+        you start, AI tools, browser extensions, MCP servers, and skills you install, and any server or
         changed version of Misty you run), or your breach of these Terms or of anyone's rights. This
         section does not apply to consumers in the EU, EEA, UK, or Switzerland
         except where local law allows it.

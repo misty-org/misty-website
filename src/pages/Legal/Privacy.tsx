@@ -24,7 +24,7 @@ const sections: LegalSectionDef[] = [
           "Our website has no analytics or tracking scripts.",
           "The Misty app sends no usage analytics or crash reports. Your account settings have switches for them, which are off unless you turn them on, and nothing is collected either way.",
           "We don't train AI models on your content.",
-          "Your local agent engine calls never reach our servers. Voice for Hub, if your space sets it up, goes from your computer to ElevenLabs on the space's account. Section 2 explains what a space keeps of its agents.",
+          "Your agents' model calls never reach our servers. They go from your computer straight to your engine's provider. Section 2 explains what the server keeps about your agents.",
         ]}
       />
     ),
@@ -33,7 +33,7 @@ const sections: LegalSectionDef[] = [
     id: "collect",
     title: "Information we collect",
     inShort:
-      "Your account details and the devices you sign in on, what you put in your spaces, a space's agents, their agent channels and their replies in channels, and basic technical data needed to run the service.",
+      "Your account details and the devices you sign in on, what you put in your spaces, a list of your Bots, workspaces and agent chats, the memory you save, and basic technical data needed to run the service.",
     body: (
       <>
         <LegalSubheading>Information you give us</LegalSubheading>
@@ -48,65 +48,39 @@ const sections: LegalSectionDef[] = [
             </>,
             <>
               <strong className="font-medium text-foreground">Your spaces:</strong>{" "}
-              the messages, projects and tasks, artifacts (with every version
-              kept until someone deletes it), and other material you or your
-              agents add to a space, including what apps save there and the
-              shared document of an app people edit together. A project's
-              artifacts, its agents' notes to each other and the shared
-              documents of its apps can be read only by the project's members,
-              which the server checks on every request. They aren't
-              end-to-end encrypted. While you're in
-              a space, its members can see that you're there, when you're
-              typing, and where in the space you are, such as a voice channel
-              or an app, but never what's inside it. We don't store that.
-              Calls run through the server you use, encrypted in transit but not
-              end-to-end, so on Misty Cloud we could technically access a call
-              while it's happening. Nothing of a call is kept. Your screen is
-              shared only when you start sharing it.
+              the messages, direct messages, projects and tasks, artifacts (with
+              every version kept until someone deletes it), memory shared with
+              the space, and other material you or your agents add to a space.
+              Only people in the space can open them, and a direct message or
+              private channel only the people in it, which the server checks on
+              every request. They aren't end-to-end encrypted. While you're in a
+              space, its members can see that you're there, when you're typing,
+              and where in the space you are, such as a voice channel, but never
+              what's inside it. We don't store that. Calls run through the
+              server you use, encrypted in transit but not end-to-end, so on
+              Misty Cloud we could technically access a call while it's
+              happening. Nothing of a call is kept. Your screen is shared only
+              when you start sharing it.
             </>,
             <>
-              <strong className="font-medium text-foreground">Agents in a space:</strong>{" "}
-              an agent belongs to one project in a space: its name,
-              instructions, avatar, and engine are stored with that project, so
-              its members see the same agent. Each agent also keeps a memory in
-              each of its agent channels, as notes its engine writes, which
-              everyone who can read the channel can read. While an agent works, your computer
-              tells the space's other members what it's doing: its name, a
-              fixed code for its state, a fixed code for the kind of work, and
-              the paths of up to five files it's changing in its working folder.
-              Misty's code sets the codes and file paths, never a model, and the
-              server drops anything that isn't in that form. The server passes
-              the file paths on without storing them. Each time an agent's state
-              or kind of work changes, it adds a line with the agent's name and
-              the two codes to the space's activity log. When someone mentions an
-              agent in a channel, its reply is kept in that channel like any
-              message, readable by the channel's members: what was asked, the
-              agent's reply, one line per step written by Misty's code, and what
-              the agent made. Conversations in an agent's own channels are
-              described below. Raw tool output leaves the computer that ran it
-              only as part of a turn in an agent channel. An artifact an agent
-              saves is stored like any other and marked with the agent that saved it.
+              <strong className="font-medium text-foreground">Your agents:</strong>{" "}
+              Bots and Workspace agents belong to you, not to a space, and only
+              your account can open them. So they show on your other devices,
+              the server keeps a list of them: each Bot's name and picture, the
+              names of your workspaces and their Git branches and folder paths,
+              and each chat's title, engine, status, and the computer it's on.
+              The chats themselves stay on that computer. When you follow or
+              control one from another device, it passes through the server and
+              isn't stored. When someone asks one of your Bots something in a
+              space, the server keeps its draft reply for you, and the reply you
+              post is kept in that channel like any message.
             </>,
             <>
-              <strong className="font-medium text-foreground">Agent channels:</strong>{" "}
-              you talk to an agent in a space's agent channels, in threads that
-              everyone who can see the channel reads or that only the people
-              added to them read. Each thread's messages, each turn of the agent
-              with its steps and the pictures they took, the engine's session,
-              the messages waiting for the next turn, and the thread's working
-              folder are stored on the server you use. Only the members of the
-              agent's project who can see the channel can read them, which the
-              server checks on every request, and the server encrypts them in
-              its database with a key only it holds. They aren't end-to-end
-              encrypted, so on Misty Cloud we can technically access them. The
-              server also stores who sent each message, who ran each turn, and
-              when. While a turn runs, its steps are passed on to the people in
-              the thread and not stored. Every turn still runs on the computer of the person
-              who sent the message, with their own engine, and our servers never
-              receive the model calls. Secrets such as keys and credentials, and
-              installed dependencies, stay in the working folder on the computer
-              that made them. An agent's reply to a mention in a text channel is
-              kept in that channel, as described above.
+              <strong className="font-medium text-foreground">Memory:</strong>{" "}
+              what you or your agents save to memory is stored on the server you
+              use as plain text. Private memory can be opened only by your
+              account. Memory you share with a space can be read by its members
+              and by the Bots they use there.
             </>,
             <>
               <strong className="font-medium text-foreground">Billing details:</strong>{" "}
@@ -162,36 +136,26 @@ const sections: LegalSectionDef[] = [
     id: "security",
     title: "Encryption and security",
     inShort:
-      "Spaces, including agent channels and a project's artifacts, are stored on the server you use, and calls pass through it. None of this is end-to-end encrypted, so on Misty Cloud we can technically access it. Encryption in transit, access checks and, for what's stored, encryption at rest protect it. Your keys stay on your computer.",
+      "Spaces and memory are stored on the server you use, and calls pass through it. None of this is end-to-end encrypted, so on Misty Cloud we can technically access it. Encryption in transit and access checks protect it. Your keys stay on your computer.",
     body: (
       <>
         <LegalTable
           columns={["Data", "How it's protected", "Can Misty read it?"]}
           rows={[
             [
-              "Spaces: messages, projects and their tasks, and agents' definitions",
-              "Encrypted in transit (TLS); stored on the server you use",
+              "Spaces: messages, direct messages, projects and tasks, artifacts and every version, and shared memory",
+              "Encrypted in transit (TLS); stored on the server you use and readable only by the people who can open them there, checked on every request",
               "Yes. Needed for search, previews, sharing, and export",
             ],
             [
-              "A project's artifacts and every version, its agents' notes to each other, and the shared documents of its apps",
-              "Encrypted in transit (TLS); readable only by the project's members, checked by the server on every request; files are kept in storage encrypted at rest",
-              "Yes. Needed to store, version and open them for the project's members",
+              "Your private memory, and the list of your Bots, workspaces and agent chats",
+              "Encrypted in transit (TLS); stored on the server you use and readable only by your account, checked on every request",
+              "Yes. Needed to show them on your other devices",
             ],
             [
-              "What a space shows of your agents: names, state and work codes, file paths, and its activity log",
-              "Encrypted in transit (TLS). File paths are passed on and not stored. The names and codes in the log are stored with the space",
-              "Yes. Needed to show the space's members what agents are doing",
-            ],
-            [
-              "An agent's replies to mentions in a channel: what was asked, the reply, one line per step, and what was made",
-              "Encrypted in transit (TLS); stored with the space",
-              "Yes. Needed to show them to the space's members",
-            ],
-            [
-              "Agent channels: each thread's messages, the agent's turns with their steps and raw tool output, engine sessions, waiting messages, each thread's working folder, and each agent's memory",
-              "Encrypted in transit (TLS); readable only by the members of the agent's project who can see the channel, checked by the server on every request; messages, turns, sessions and waiting messages are encrypted in the database with a key only the server holds, and working folders are kept in storage encrypted at rest. Live turns are passed on and not stored",
-              "Yes. The server holds the key, so we can technically access them, but we only do so for the reasons below",
+              "Your agent chats",
+              "Kept on the computer they run on. When you follow one from another device, it passes through the server encrypted in transit (TLS) and isn't stored",
+              "Not once it's on your computer. The server passes it on, so we could technically access it while you follow it from another device",
             ],
             [
               "Calls",
@@ -204,8 +168,8 @@ const sections: LegalSectionDef[] = [
               "No. They don't pass through Misty, but the provider handling them can read them",
             ],
             [
-              "Your engines' sign-ins and provider keys, and sign-ins for apps you connect",
-              "Kept on your computer, in your system keychain",
+              "Your engines' sign-ins, provider keys, voice keys, and sign-ins for the apps and MCP servers you connect",
+              "Kept on your computer. Keys and sign-ins you give Misty are in your system keychain",
               "No. They're never sent to our servers",
             ],
             [
@@ -221,11 +185,10 @@ const sections: LegalSectionDef[] = [
           ]}
         />
         <p>
-          Because space content, agent channels, a project's artifacts, what a
-          space shows of its agents, their replies to mentions, and calls are not
-          end-to-end encrypted, we (and anyone who gained unauthorized access to
-          our systems) could technically access them on Misty Cloud. Anyone with access to your computer could
-          read the agent channels and working folders it has opened. We only access what we hold when needed to
+          Because spaces, memory, and calls are not end-to-end encrypted, we (and
+          anyone who gained unauthorized access to our systems) could
+          technically access them on Misty Cloud. Anyone with access to your
+          computer could read the agent chats and folders on it. We only access what we hold when needed to
           run the service, fix a problem you report, prevent abuse, or comply
           with the law.
         </p>
@@ -249,7 +212,7 @@ const sections: LegalSectionDef[] = [
     body: (
       <LegalList
         items={[
-          "to provide Misty: spaces, sharing, search, and showing the people in a space its agents and what they are doing;",
+          "to provide Misty: spaces, sharing, search, and your agents and memory on each of your devices;",
           "to create and manage your account;",
           "to send service emails, such as sign-in and security notices and important changes;",
           "to send product update emails, only if you choose to receive them;",
@@ -273,8 +236,8 @@ const sections: LegalSectionDef[] = [
           Antigravity, signed in with your own account or a provider key you
           set up for it. Agents run on your computer, and your engine sends the
           content needed for each request straight to its provider. Depending
-          on what you ask, this can include your prompt, the thread so far, files
-          on your computer or in a project's artifacts, and web pages and
+          on what you ask, this can include your prompt, the chat so far, saved memory, files
+          on your computer or in a space's artifacts, and web pages and
           screenshots from your agents' browser.
         </p>
         <p>
@@ -286,18 +249,17 @@ const sections: LegalSectionDef[] = [
           content.
         </p>
         <p>
-          Hub, a space's orchestrator, runs on your own engine like any other
-          agent. If a space sets up voice for it, the server keeps the space's
-          ElevenLabs key encrypted and uses it to give members short-lived,
-          single-use permissions. It can decrypt the key to do that, so on
-          Misty Cloud you are trusting us with it. When you talk to Hub, your
-          computer sends your speech and Hub's replies straight to ElevenLabs.
-          The server counts how often each member uses voice, not what was said.
+          Buddy can listen, look at your screen, and act on your computer when
+          you allow it. It understands speech and speaks on your computer by
+          default. What you ask, and the pictures of your screen it needs, go to
+          your engine's provider. If you add your own key for a cloud voice,
+          such as OpenAI or ElevenLabs, your computer sends the text of Buddy's
+          replies straight to that provider.
         </p>
         <p>
-          Agents can use apps you connect. You connect an app through its own
-          sign-in, on its maker's page, and its tokens stay in your computer's
-          keychain. They don't pass through our servers.
+          Agents can use the apps and MCP servers you connect. You connect one
+          through its own sign-in, on its maker's page, and its tokens stay in
+          your computer's keychain. They don't pass through our servers.
         </p>
         <p>
           Only the content needed for the feature you use is sent. If you don't
@@ -349,7 +311,7 @@ const sections: LegalSectionDef[] = [
         <p>We also share information:</p>
         <LegalList
           items={[
-            "with the members of any space you share content with, including what that space shows of your agents;",
+            "with the members of any space you share content with, including what your agents post there;",
             "when required by law, such as a valid subpoena or court order, or when needed to protect someone's safety or our rights. Where allowed, we will tell you first;",
             "with a successor if Misty is transferred to a company we form or to a buyer. The successor must honor this policy, and we will notify you.",
           ]}
@@ -418,8 +380,9 @@ const sections: LegalSectionDef[] = [
           items={[
             "Account details and content: while your account is open.",
             "Spaces and files you delete: kept for 30 days, then removed.",
-            "Agent channels: their threads, turns and working folders stay with the space until they're deleted there. A copy your computer opened stays on it until you delete it there.",
-            "Agents in a space: an agent's definition, memory, and replies in channels stay with the space until they're deleted there. Its lines in the activity log stay with the space.",
+            "Your agent chats: they stay on the computer they ran on until you delete them there.",
+            "Your Bots, workspaces and private memory: while your account is open, or until you delete them.",
+            "Memory shared with a space: it stays with the space until it's withdrawn there.",
             "After you delete your account: it's removed after 30 days. Then we delete your personal information or permanently anonymize it so it can't be linked to you.",
             "After a paid plan ends, whether cancelled or unpaid: the account and its spaces keep their data on the Free plan. To delete your account and its data, use your account settings or write to us.",
             "Backups: deleted data can remain in encrypted backups for up to 30 more days until they're overwritten.",
@@ -442,9 +405,9 @@ const sections: LegalSectionDef[] = [
       <>
         <LegalList
           items={[
-            `Get a copy: email ${supportEmail} from your account email and we'll send you a copy of your account data.`,
+            `Get a copy: in the Misty app, open Settings, then Profile, and export your data, or email ${supportEmail} from your account email.`,
             "Correct: update your name, email, and profile picture in Account Settings.",
-            "Your agents: delete an agent you made, or a thread with it, in its space at any time. Lines it already added to the activity log stay with the space.",
+            "Your agents: delete a Bot, a chat, or anything saved to memory in Misty at any time. What an agent already posted in a space stays with the space.",
             "Delete: delete your account in Account Settings → Profile. You will first need to hand off or delete spaces you own that have other members.",
             "Opt out: turn off product update emails in Account Settings, or use the unsubscribe link in any email.",
           ]}
@@ -577,8 +540,8 @@ export default function Privacy() {
       highlights={[
         "We don't sell your data, show ads, or use advertising trackers.",
         "Neither our website nor the app has analytics or crash reporting.",
-        "Agents' model calls go from your computer only to your engine's provider, and every agent turn runs on the computer of whoever asked. A space keeps its agents, their memory, their agent channels, and their replies in channels.",
-        "Spaces, agent channels included, are stored on the server you use, and calls pass through it. None of it is end-to-end encrypted. Your sign-ins are bound to your devices.",
+        "Agents run on your own computers, and their model calls go straight to your engine's provider. The chats stay on those computers. The server keeps a list of them, your Bots, and your memory.",
+        "Spaces and memory are stored on the server you use, and calls pass through it. None of it is end-to-end encrypted. Your sign-ins are bound to your devices.",
         "Misty hosts no model and never sees your engines' keys.",
         "If you subscribe to a paid plan, Stripe handles your card. We never see the full number.",
         "You can delete your account anytime in Account Settings, or email us for a copy of your data.",

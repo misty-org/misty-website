@@ -163,7 +163,6 @@ export function avatarUrl(version: number | undefined): string {
 export interface AccountDeletionResponse {
   status?: string;
   scheduled_purge_at?: string;
-  status_token?: string;
   spaces?: { id: string; name: string }[];
 }
 

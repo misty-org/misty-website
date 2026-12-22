@@ -8,7 +8,7 @@ description: Talk to Misty from any app, and choose how much it may do on your s
 # Buddy
 
 Buddy is Misty's voice and screen assistant. Hold a shortcut in any app and talk to it. Set it up in
-**Settings › Agents › Desktop Copilot**.
+**Settings › Agents › Buddy**.
 
 ## Shortcuts
 
