@@ -10,11 +10,24 @@ export interface AuthUser {
 export class AuthRequestError extends Error {
   readonly code?: string;
   readonly proof?: string;
+  readonly status?: number;
 
-  constructor(message: string, code?: string, proof?: string) {
+  constructor(message: string, code?: string, proof?: string, status?: number) {
     super(message);
     this.code = code;
     this.proof = proof;
+    this.status = status;
+  }
+}
+
+export class SecondFactorRequired extends AuthRequestError {
+  readonly challenge: string;
+  readonly returnTo: string | null;
+
+  constructor(challenge: string, returnTo: string | null = null) {
+    super("Enter the code from your authenticator app.", "second_factor_required", undefined, 401);
+    this.challenge = challenge;
+    this.returnTo = returnTo;
   }
 }
 
@@ -37,6 +50,9 @@ async function request<T>(path: string, body: unknown): Promise<T> {
   const payload = isJSON ? await response.json() : await response.text();
 
   if (!response.ok) {
+    if (payload?.code === "second_factor_required" && typeof payload.challenge === "string") {
+      throw new SecondFactorRequired(payload.challenge);
+    }
     const message =
       typeof payload === "string"
         ? payload.trim()
@@ -47,22 +63,35 @@ async function request<T>(path: string, body: unknown): Promise<T> {
       message || "Something went wrong",
       typeof payload === "string" ? undefined : payload?.code,
       typeof payload === "string" ? undefined : payload?.proof,
+      response.status,
     );
   }
 
   return payload as T;
 }
 
-export async function signInRequest(
-  email: string,
-  password: string,
-): Promise<AuthUser> {
-  const data = await request<LoginResponse>("/login", { email, password });
+function signedInUser(data: LoginResponse): AuthUser {
   return {
     id: data.user_id,
     name: data.username,
     email: data.email,
   };
+}
+
+export async function signInRequest(
+  email: string,
+  password: string,
+): Promise<AuthUser> {
+  return signedInUser(await request<LoginResponse>("/login", { email, password }));
+}
+
+export async function answerSecondFactor(challenge: string, code: string): Promise<AuthUser> {
+  return signedInUser(
+    await request<LoginResponse>("/auth/second-factor", {
+      challenge,
+      code: code.replace(/\s/g, ""),
+    }),
+  );
 }
 
 const googleFlowKey = "misty.google-sign-in";
@@ -83,7 +112,13 @@ export async function completeGoogleSignIn(code: string): Promise<string | null>
   sessionStorage.removeItem(googleFlowKey);
   const flow = saved ? (JSON.parse(saved) as { token: string; returnTo: string | null }) : null;
   if (!flow) throw new Error("This Google sign-in has expired. Try again.");
-  await request("/auth/google/complete", { flow_token: flow.token, completion_code: code });
+  try {
+    await request("/auth/google/complete", { flow_token: flow.token, completion_code: code });
+  } catch (err) {
+    throw err instanceof SecondFactorRequired
+      ? new SecondFactorRequired(err.challenge, flow.returnTo)
+      : err;
+  }
   return flow.returnTo;
 }
 
@@ -114,6 +149,14 @@ export async function registerRequest(
 
 export async function confirmEmailSignIn(token: string, password: string): Promise<void> {
   await request("/auth/confirm-email/sign-in", { token, password });
+}
+
+export async function forgotPassword(email: string): Promise<void> {
+  await request("/auth/forgot-password", { email });
+}
+
+export async function resetPassword(token: string, password: string): Promise<void> {
+  await request("/auth/reset-password", { token, password });
 }
 
 export async function redeemWebHandoff(code: string): Promise<void> {

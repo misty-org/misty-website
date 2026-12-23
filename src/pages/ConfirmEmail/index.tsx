@@ -3,13 +3,12 @@ import { useLocation, useNavigate, useSearchParams } from "react-router";
 
 import { useAuth } from "@/AuthContext";
 import { Input } from "@misty/ui";
-import { CLOUD_HOST } from "@/lib/site";
 import { AuthRequestError, confirmEmailSignIn } from "../Auth/api";
 import AuthCard from "../Auth/AuthCard";
 import AuthField from "../Auth/AuthField";
 import AuthShell from "../Auth/AuthShell";
 import AuthSubmitButton from "../Auth/AuthSubmitButton";
-import { parseServerHost } from "../Setup/setup_link";
+import { readServerLink } from "../Auth/server_link";
 
 const results: Record<string, string> = {
   confirmed: "Your email is confirmed. You can go back to Misty.",
@@ -22,25 +21,12 @@ const results: Record<string, string> = {
 
 const wrongPassword = "That isn't the password you chose when you signed up.";
 
-function readLink(hash: string): { action: string; token: string; ownServer: boolean } | null {
-  const params = new URLSearchParams(hash.replace(/^#/, ""));
-  const server = parseServerHost(params.get("server") ?? "");
-  const token = (params.get("token") ?? "").trim();
-  if (!server || !token) return null;
-  const local = /^(localhost|127\.0\.0\.1|\[::1\])(:|$)/.test(server);
-  return {
-    action: `${local ? "http" : "https"}://${server}/v1/auth/confirm-email`,
-    token,
-    ownServer: server === CLOUD_HOST,
-  };
-}
-
 export default function ConfirmEmail() {
   const location = useLocation();
   const navigate = useNavigate();
   const { refreshSession } = useAuth();
   const [params] = useSearchParams();
-  const [link] = useState(() => readLink(location.hash));
+  const [link] = useState(() => readServerLink(location.hash, "/auth/confirm-email"));
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);

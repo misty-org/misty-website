@@ -192,6 +192,22 @@ const site: RouteObject[] = [
         },
       },
       {
+        path: "forgot-password",
+        ...page(() => import("./pages/ForgotPassword")),
+        handle: {
+          title: "Forgot your password? | Misty",
+          description: "Get an email with a link to choose a new password for your Misty account.",
+        },
+      },
+      {
+        path: "reset-password",
+        ...page(() => import("./pages/ResetPassword")),
+        handle: {
+          title: "Choose a new password | Misty",
+          description: "Choose a new password for your Misty account.",
+        },
+      },
+      {
         path: "continue",
         ...page(() => import("./pages/ContinueFromApp")),
         handle: {

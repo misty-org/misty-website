@@ -86,6 +86,8 @@ const pages: [string, string][] = [
   ["/register", "Create an account | Misty"],
   ["/r/friend-code", "You're invited | Misty"],
   ["/confirm-email", "Confirm your email | Misty"],
+  ["/forgot-password", "Forgot your password? | Misty"],
+  ["/reset-password", "Choose a new password | Misty"],
   ["/continue", "Continue from Misty | Misty"],
   ["/sign-in", "Get a sign-in link | Misty"],
   ["/no-such-page", "Page not found | Misty"],

@@ -1,6 +1,16 @@
 import { apiBase } from "./api_base";
 import { dpopProof, rememberDpopNonce } from "./dpop";
 
+const signInPaths = [
+  "/login",
+  "/register",
+  "/logout",
+  "/auth/refresh",
+  "/auth/second-factor",
+  "/auth/google/complete",
+  "/auth/web-handoff",
+];
+
 let refreshing: Promise<boolean> | undefined;
 let refreshedAt = 0;
 
@@ -50,9 +60,7 @@ export async function sessionFetch(
   const response = await boundFetch(url, options);
   if (
     response.status !== 401 ||
-    ["/login", "/register", "/logout", "/auth/refresh"].some(
-      (path) => url === `${apiBase}${path}`,
-    )
+    signInPaths.some((path) => url === `${apiBase}${path}`)
   )
     return response;
   if (!(await refreshSession(started))) return response;

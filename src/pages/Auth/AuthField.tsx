@@ -8,6 +8,7 @@ interface AuthFieldProps {
   value: string;
   placeholder?: string;
   autoComplete?: string;
+  autoFocus?: boolean;
   required?: boolean;
   disabled?: boolean;
   error?: string;
@@ -22,6 +23,7 @@ export default function AuthField({
   value,
   placeholder,
   autoComplete,
+  autoFocus,
   required,
   disabled,
   error,
@@ -36,6 +38,7 @@ export default function AuthField({
         value={value}
         placeholder={placeholder}
         autoComplete={autoComplete}
+        autoFocus={autoFocus}
         required={required}
         disabled={disabled}
         onChange={(event) => onChange(event.target.value)}

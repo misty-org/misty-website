@@ -6,8 +6,10 @@ import { safeInternalPath } from "@/lib/navigation";
 import AuthCard from "../Auth/AuthCard";
 import AuthShell from "../Auth/AuthShell";
 import GoogleSignInButton from "../Auth/GoogleSignInButton";
+import SecondFactorStep from "../Auth/SecondFactorStep";
 import {
   AuthRequestError,
+  SecondFactorRequired,
   completeGoogleSignIn,
   googleSignInErrorMessage,
   signInRequest,
@@ -33,6 +35,11 @@ async function unpaidProof(err: unknown): Promise<string | null> {
   }
 }
 
+interface CodeStep {
+  asked: SecondFactorRequired;
+  google: boolean;
+}
+
 interface SignInProps {
   onSignedIn?: (user: AuthUser, context: SignInContext) => void | Promise<void>;
 }
@@ -55,6 +62,7 @@ export default function SignIn({ onSignedIn }: SignInProps = {}) {
     google.refused ? googleSignInErrorMessage(google.refused) : "",
   );
   const [cardProof, setCardProof] = useState<string | null>(null);
+  const [codeStep, setCodeStep] = useState<CodeStep | null>(null);
   const googleHandled = useRef(false);
 
   useEffect(() => {
@@ -68,6 +76,11 @@ export default function SignIn({ onSignedIn }: SignInProps = {}) {
         window.location.replace(safeInternalPath(headedTo ?? undefined) ?? "/");
       })
       .catch(async (err) => {
+        if (err instanceof SecondFactorRequired) {
+          setCodeStep({ asked: err, google: true });
+          setLoading(false);
+          return;
+        }
         const proof = await unpaidProof(err);
         setCardProof(proof);
         if (!proof) setError(err instanceof Error ? err.message : "Could not sign in with Google.");
@@ -81,21 +94,55 @@ export default function SignIn({ onSignedIn }: SignInProps = {}) {
     setLoading(true);
 
     try {
-      const user = await signInRequest(email, password);
-      const me = await refreshSession();
-      await onSignedIn?.(user, { email, password, me });
-      window.location.replace(returnTo ?? "/");
+      await finishSignIn(await signInRequest(email, password));
     } catch (err) {
-      const proof = await unpaidProof(err);
-      setCardProof(proof);
-      if (!proof) setError(err instanceof Error ? err.message : "Could not connect to server");
+      if (err instanceof SecondFactorRequired) {
+        setCodeStep({ asked: err, google: false });
+      } else {
+        await showFailure(err);
+      }
     } finally {
       setLoading(false);
     }
   }
 
+  async function finishSignIn(user: AuthUser) {
+    const me = await refreshSession();
+    await onSignedIn?.(user, { email, password, me });
+    window.location.replace(returnTo ?? "/");
+  }
+
+  async function showFailure(err: unknown) {
+    const proof = await unpaidProof(err);
+    setCardProof(proof);
+    if (!proof) setError(err instanceof Error ? err.message : "Could not connect to server");
+  }
+
+  async function finishCodeStep(user: AuthUser, step: CodeStep) {
+    if (!step.google) return finishSignIn(user);
+    await refreshSession();
+    window.location.replace(safeInternalPath(step.asked.returnTo ?? undefined) ?? "/");
+  }
+
+  async function endCodeStep(err: unknown) {
+    await showFailure(err);
+    setPassword("");
+    setCodeStep(null);
+  }
+
   if (cardProof) {
     return <PaymentFailedCard proof={cardProof} onBack={() => setCardProof(null)} />;
+  }
+
+  if (codeStep) {
+    return (
+      <SecondFactorStep
+        challenge={codeStep.asked.challenge}
+        onSignedIn={(user) => finishCodeStep(user, codeStep)}
+        onEnded={endCodeStep}
+        onBack={() => setCodeStep(null)}
+      />
+    );
   }
 
   return (

@@ -24,16 +24,17 @@ it("refreshes an expired account cookie and retries the request", async () => {
   );
 });
 
-it("never attempts refresh for a rejected password", async () => {
-  const fetch = vi
-    .spyOn(globalThis, "fetch")
-    .mockResolvedValue(new Response(null, { status: 401 }));
-  const { sessionFetch } = await import("../lib/session_fetch");
-  expect((await sessionFetch("/api/login", { method: "POST" })).status).toBe(
-    401,
-  );
-  expect(fetch).toHaveBeenCalledOnce();
-});
+it.each(["/login", "/auth/second-factor", "/auth/google/complete", "/auth/web-handoff"])(
+  "never attempts refresh when signing in through %s is refused",
+  async (path) => {
+    const fetch = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValue(new Response(null, { status: 401 }));
+    const { sessionFetch } = await import("../lib/session_fetch");
+    expect((await sessionFetch(`/api${path}`, { method: "POST" })).status).toBe(401);
+    expect(fetch).toHaveBeenCalledOnce();
+  },
+);
 
 function decodePart(part: string) {
   return JSON.parse(atob(part.replace(/-/g, "+").replace(/_/g, "/")));

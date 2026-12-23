@@ -3,9 +3,10 @@ import { useLocation, useNavigate, useSearchParams } from "react-router";
 
 import { useAuth } from "@/AuthContext";
 import { Button, PaneLoading } from "@misty/ui";
-import { redeemWebHandoff } from "../Auth/api";
+import { redeemWebHandoff, SecondFactorRequired } from "../Auth/api";
 import AuthCard from "../Auth/AuthCard";
 import AuthShell from "../Auth/AuthShell";
+import SecondFactorStep from "../Auth/SecondFactorStep";
 
 function sitePath(next: string | null): string {
   if (!next || !next.startsWith("/") || next.startsWith("//") || next.startsWith("/\\")) return "/";
@@ -22,6 +23,7 @@ export default function ContinueFromApp() {
   );
   const [next] = useState(() => sitePath(params.get("next")));
   const [redeemFailed, setFailed] = useState(false);
+  const [challenge, setChallenge] = useState<string | null>(null);
   const failed = !code || redeemFailed;
   const started = useRef(false);
 
@@ -41,9 +43,29 @@ export default function ContinueFromApp() {
         await refreshSession().catch(() => undefined);
         navigate(next, { replace: true });
       },
-      () => setFailed(true),
+      (failure: unknown) => {
+        if (failure instanceof SecondFactorRequired) setChallenge(failure.challenge);
+        else setFailed(true);
+      },
     );
   }, [code, navigate, next, refreshSession]);
+
+  if (challenge) {
+    return (
+      <SecondFactorStep
+        challenge={challenge}
+        onSignedIn={async () => {
+          await refreshSession().catch(() => undefined);
+          navigate(next, { replace: true });
+        }}
+        onEnded={() => {
+          setFailed(true);
+          setChallenge(null);
+        }}
+        onBack={() => navigate("/signin", { state: { from: next } })}
+      />
+    );
+  }
 
   return (
     <AuthShell title="Continue from Misty">

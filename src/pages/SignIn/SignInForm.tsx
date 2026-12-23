@@ -49,7 +49,7 @@ export default function SignInForm({
             onChange={onPasswordChange}
           />
           <InlineLink asChild className="self-start text-control">
-            <NavLink to="/sign-in">Forgot your password?</NavLink>
+            <NavLink to="/forgot-password">Forgot password?</NavLink>
           </InlineLink>
         </div>
 
