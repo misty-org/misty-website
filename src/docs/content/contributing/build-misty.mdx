@@ -1,12 +1,12 @@
 ---
 title: Build Misty
 order: 0
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 
 # Build Misty
 
-Build the Misty app from source and send a change. The app is a Tauri app: React and TypeScript in `src/`, Rust in `src-tauri/`.
+Build the Misty app from source and send a change. The app is a Tauri app: React and TypeScript in `desktop/src/`, Rust in `desktop/src-tauri/`.
 
 ## Check out the repositories
 
@@ -73,9 +73,10 @@ A development build keeps its data in `~/.misty/dev/default`, apart from the rel
 
 | Path | What lives there |
 | --- | --- |
-| `src/` | The React and TypeScript app. `src/features/` has one folder per feature, `src/desktop/` and `src/mobile/` the two shells. |
-| `src-tauri/src/` | The Rust side: the app's native commands. |
-| `src-tauri/crates/` | Rust libraries the app is built from, such as the browser, the agent host and storage. |
+| `desktop/src/` | The React and TypeScript app. `features/` has one folder per feature, `desktop/` and `mobile/` the two shells. |
+| `desktop/src-tauri/src/` | The Rust side: the app's native commands. |
+| `desktop/src-tauri/crates/` | Rust libraries the app is built from, such as the browser, the agent host and storage. |
+| `mobile/` | The phone app in React Native, which has its own packages and README. |
 | `packages/` | The document editors for Docs, Sheets, Slides and Canvas, and other shared packages. |
 | `harness/` | The harness agents use to read and act on web pages. |
 | `tasks/` | The scripts behind `npm run tauri`, and their tests. |
@@ -84,7 +85,7 @@ A development build keeps its data in `~/.misty/dev/default`, apart from the rel
 
 ```bash
 npm run check                   # formatting, types, lint, tests, bundle size, dependency audit
-cd src-tauri && cargo test      # the Rust tests
+cd desktop/src-tauri && cargo test   # the Rust tests
 ```
 
 There is no hosted CI, so these are the checks a change has to pass.
