@@ -1,0 +1,26 @@
+/* The frame shared by the home page's pictures of the app: title bar, rail and pane headers. */
+.misty-window {
+  container-type: inline-size; overflow: hidden; text-align: left;
+  background: var(--misty-theme-bg); color: var(--misty-theme-text); font-size: 0.875rem; line-height: 1.5;
+  box-shadow: 0 2.5rem 5rem -2rem rgb(0 0 0 / .5);
+}
+.misty-window :is(svg, img) { flex: none; }
+.misty-window b { color: var(--misty-theme-text-bright); font-weight: 600; }
+.misty-window small { color: var(--misty-theme-text-muted); font-size: 0.8125rem; white-space: nowrap; }
+.misty-window ul { margin: 0; padding: 0; list-style: none; }
+
+.misty-window-top { position: relative; display: flex; align-items: center; gap: 0.4375rem; height: 2.375rem; padding: 0 0.875rem; border-bottom: 1px solid var(--misty-theme-border); }
+.misty-window-top i { width: 0.6875rem; height: 0.6875rem; border-radius: 50%; background: var(--misty-theme-border-strong); }
+.misty-window-top span { position: absolute; inset: 0; display: grid; place-items: center; color: var(--misty-theme-text-muted); font-size: 0.8125rem; }
+
+.misty-window-panes { display: grid; }
+.misty-window-panes > * { min-width: 0; min-height: 0; }
+.misty-window-panes > * + * { border-left: 1px solid var(--misty-theme-border); }
+.misty-window-panes > section { display: flex; flex-direction: column; }
+.misty-window-panes header { flex: none; display: flex; align-items: center; gap: 0.5rem; height: 3rem; padding: 0 1rem; color: var(--misty-theme-text-muted); }
+.misty-window-panes header > :is(span, small) { display: flex; gap: 0.25rem; margin-left: auto; }
+.misty-window-panes .misty-window-message { margin: auto 1rem 1rem; padding: 0.625rem 0.875rem; border: 1px solid var(--misty-theme-border-strong); border-radius: 0.75rem; color: var(--misty-theme-text-muted); }
+
+.misty-window-rail { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; padding-top: 0.5rem; color: var(--misty-theme-text-muted); }
+.misty-window-rail span { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 0.625rem; }
+.misty-window-rail [data-on] { background: var(--color-row-active); color: var(--misty-theme-text-bright); }

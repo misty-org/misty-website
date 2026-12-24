@@ -9,14 +9,15 @@ export const cloudTermsSection: LegalSectionDef = {
   id: "cloud",
   title: "Paid plans",
   inShort:
-    "Plus and Pro are subscriptions on Misty Cloud, the Misty server we run: each adds storage and unlimited calls. We don't charge for AI, and you can cancel at any time, effective at the end of the period you've paid for.",
+    "Plus and Pro are subscriptions on Misty Cloud, the Misty server we run: each adds more storage, unlimited HD calls and more shared Spaces. We don't charge for AI, and you can cancel at any time, effective at the end of the period you've paid for.",
   body: (
     <>
       <p>
         Misty Cloud is a Misty server that we run. Anyone can use it on the
-        Free plan. Plus and Pro are paid plans with more storage and unlimited calls.
-        You don't need a paid plan to use Misty: the app, Misty Cloud on Free,
-        and running your own Misty server are free.
+        Free plan. Plus and Pro are paid plans with more storage, unlimited HD
+        calls and more shared Spaces. You don't need a paid plan to use Misty:
+        the app, Misty Cloud on Free, and running your own Misty server are
+        free.
       </p>
       <LegalSubheading>Payment and your account</LegalSubheading>
       <p>
@@ -37,11 +38,11 @@ export const cloudTermsSection: LegalSectionDef = {
       <LegalList
         items={[
           <>
-            Your plan includes the storage and other limits shown on our{" "}
+            Your plan includes the storage, call and shared Space limits shown on our{" "}
             <LegalLink to="/pricing">pricing page</LegalLink> when you
             subscribe.
           </>,
-          "When you reach a limit, Misty Cloud refuses what would go over it, such as a new upload, until you make room. You can always open, download and delete what you have, and the rest of Misty keeps working.",
+          "When you reach a limit, Misty Cloud refuses what would go over it, such as a new upload or shared Space, until you make room. You can always open, download and delete what you have, and the rest of Misty keeps working.",
           "You can switch between Plus and Pro, and between monthly and yearly, in your account settings. A change takes effect right away: a larger one charges the difference for the rest of the billing period, and a smaller one credits it toward your next bills.",
           "Misty Cloud runs no AI models and sells no AI use. Your agents' engines, such as Claude Code or Codex, run on your own accounts with their providers, and any voice key you add is your own; you pay those providers directly.",
         ]}

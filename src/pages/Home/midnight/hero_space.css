@@ -1,0 +1,47 @@
+.hero-space .misty-window-panes { grid-template-columns: 3.25rem 17.5rem minmax(0, 1fr) 19rem; height: 33rem; }
+
+.hero-space-chat article { display: flex; gap: 0.75rem; padding: 0.625rem 1rem; }
+.hero-space-chat article p > span { display: flex; align-items: baseline; gap: 0.5rem; }
+
+.hero-space-doc { display: grid; gap: 0.5rem; padding: 1.25rem 2rem; font-size: 0.9375rem; }
+.hero-space-doc strong { color: var(--misty-theme-text-bright); font-size: 1.5rem; font-weight: 600; line-height: 1.3; letter-spacing: -.02em; }
+.hero-space-doc em { margin-left: 0.25rem; padding: 0.0625rem 0.4375rem; border-radius: 0.1875rem 0.5rem 0.5rem 0.5rem; background: #b04a3a; color: #fff; font-size: 0.75rem; font-style: normal; font-weight: 600; }
+.hero-space-doc [data-order] { padding: 0.25rem 0.625rem; margin-inline: -0.625rem; border-radius: 0.375rem; background: color-mix(in srgb, var(--tone-done) 14%, transparent); }
+
+.hero-space-tasks { margin-top: auto !important; border-top: 1px solid var(--misty-theme-border); }
+.hero-space-tasks li { display: grid; grid-template-columns: 3.75rem minmax(0, 1fr) auto; align-items: center; gap: 0.5rem; height: 2.75rem; padding: 0 1.25rem; }
+.hero-space-tasks li + li { border-top: 1px solid var(--misty-theme-border); }
+.hero-space-tasks b { overflow: hidden; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.hero-space-tasks li > :last-child { display: flex; align-items: center; gap: 0.4375rem; }
+.hero-space-tasks i { width: 0.4375rem; height: 0.4375rem; border-radius: 50%; background: var(--misty-theme-text-muted); }
+.hero-space-tasks [data-state=done] { background: var(--tone-done); }
+.hero-space-tasks [data-state=review] { background: var(--tone-waiting); }
+
+.hero-space-agent > :is(p, ul) { margin-inline: 1rem !important; }
+.hero-space-ask { margin-top: 0.5rem !important; padding: 0.625rem 0.875rem; border-radius: 0.875rem; background: var(--color-row-active); color: var(--misty-theme-text-bright); }
+.hero-space-agent > ul { display: grid; gap: 0.5rem; margin-block: 1rem !important; color: var(--misty-theme-text-muted); }
+.hero-space-agent li { display: flex; align-items: center; gap: 0.5rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-space [data-order] { animation: hero-space-land .5s var(--mist-ease) calc(.4s + var(--at) * .9s) both; }
+  .hero-space [data-order="1"] { --at: 1; }
+  .hero-space [data-order="2"] { --at: 2; }
+  .hero-space [data-order="3"] { --at: 3; }
+  .hero-space [data-order="4"] { --at: 4; }
+}
+@keyframes hero-space-land { from { opacity: 0; translate: 0 0.375rem; } }
+
+/* Tablets: the notes and your agent. */
+@container (max-width: 60rem) {
+  .hero-space .misty-window-panes { grid-template-columns: minmax(0, 1fr) 18rem; height: 29rem; }
+  .hero-space .misty-window-panes > :is(.misty-window-rail, .hero-space-chat) { display: none; }
+  .hero-space .misty-window-panes > .hero-space-page { border-left: 0; }
+}
+/* Phones: what Ana asked, then what your agent did about it. */
+@container (max-width: 38rem) {
+  .hero-space .misty-window-panes { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .hero-space .misty-window-panes > .hero-space-page, .hero-space-chat article ~ article, .hero-space .misty-window-panes .misty-window-message { display: none; }
+  .hero-space .misty-window-panes > .hero-space-chat { display: flex; padding-bottom: 0.5rem; border-left: 0; }
+  .hero-space .misty-window-panes > .hero-space-agent { border-left: 0; border-top: 1px solid var(--misty-theme-border); }
+  .hero-space .misty-window-panes .misty-window-message { margin-top: 1.25rem; }
+}

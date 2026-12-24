@@ -43,6 +43,7 @@ export default function Navbar({
     <Collapsible open={mobileOpen} onOpenChange={setMobileOpen} asChild>
       <nav
         aria-label="Primary navigation"
+        data-floating={!isDocsPath(location.pathname)}
         className="site-pinned-navbar pointer-events-none fixed inset-x-0 z-50 flex justify-center px-[var(--site-gutter)]"
       >
         {sessionReady ? (
@@ -51,7 +52,7 @@ export default function Navbar({
             style={{ maxWidth: "var(--site-content-max)" }}
           >
             <div
-              className="rounded-xl border border-[var(--marketing-border)] bg-[var(--marketing-surface)]"
+              className="site-navbar-bar rounded-xl border border-[var(--marketing-border)]"
             >
               <div
                 className="flex h-12 items-center justify-between px-5"

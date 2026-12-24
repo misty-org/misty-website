@@ -62,10 +62,14 @@ function switchDescription(from: CheckoutPlan, to: CheckoutPlan): string {
       : `You'll pay $${plans[next.plan].monthly} a month from now on. What's left of your year is credited toward those bills.`;
   }
   const smaller = paidPlans.indexOf(next.plan) < paidPlans.indexOf(now.plan);
+  const spaceLimit = plans[next.plan].sharedSpaces;
+  const limitPhrase = spaceLimit
+    ? `${storage} or ${spaceLimit} shared Spaces`
+    : storage;
   return [
     `You move to ${name}, with ${includesLine(next.plan)}, right away, and pay ${priceLine(next.plan, next.yearly)} from now on. What's left of the period you've paid for counts toward it.`,
     smaller
-      ? `Nothing is deleted: if you're over ${storage}, you can still open, download and delete everything, but you can't add more until you're under.`
+      ? `Nothing is deleted: if you're over ${limitPhrase}, you can still open, download and delete everything, but you can't add more until you're under.`
       : "",
   ]
     .filter(Boolean)
@@ -146,7 +150,7 @@ export function SubscriptionPanel({ onClose }: { onClose: () => void }) {
             {`${callHours(state.usage.call_seconds)} of ${freeCalls.hours} hours`}
           </Row>
         ) : null}
-        <DesktopSettingsRow label="More storage and unlimited calls with Plus or Pro">
+        <DesktopSettingsRow label="More storage, unlimited HD calls and more shared Spaces with Plus or Pro">
           <Button asChild>
             <SiteLink to="/pricing" onClick={onClose}>
               See plans
@@ -250,9 +254,11 @@ export function SubscriptionPanel({ onClose }: { onClose: () => void }) {
             <AlertDialogTitle>Cancel {name}?</AlertDialogTitle>
             <AlertDialogDescription>
               You keep {name} until {ends}. Then your account moves to Free, with{" "}
-              {plans.free.storage} of storage and calls up to{" "}
-              {freeCalls.hours} hours a month. Nothing is deleted: if you're over, you can still
-              open, download and delete everything, but you can't add more until you're under.
+              {plans.free.storage} of storage, calls at {freeCalls.quality} up to{" "}
+              {freeCalls.hours} hours a month, and {plans.free.sharedSpaces} shared Space (up to{" "}
+              {plans.free.spaceMembers} members). Nothing is deleted: if you're over Free's limits,
+              you can still open, download and delete everything, but you can't add more until
+              you're under.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

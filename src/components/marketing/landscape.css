@@ -1,0 +1,23 @@
+.landscape {
+  --sky-top: #14111f; --sky-mid: #3d2739; --sky-low: #a8644d;
+  --hill-1: #503645; --hill-2: #362834; --hill-3: #211a22;
+  position: absolute; inset: 0 0 auto; z-index: 0; overflow: hidden; pointer-events: none;
+  background: linear-gradient(var(--sky-top), var(--sky-mid) 48%, var(--sky-low) 82%, var(--background) 97%);
+}
+:root[data-theme="light"] .landscape {
+  --sky-top: #cfe4ef; --sky-mid: #eef0ea; --sky-low: #fbdcc0;
+  --hill-1: #d3e0d1; --hill-2: #bdd4c1; --hill-3: #a6c4ae;
+}
+.landscape-hills { position: absolute; inset: auto 0 -1px; width: 100%; height: 52%; }
+.landscape-hills path:nth-child(1) { fill: var(--hill-1); }
+.landscape-hills path:nth-child(2) { fill: var(--hill-2); }
+.landscape-hills path:nth-child(3) { fill: var(--hill-3); }
+.landscape-hills path:nth-child(4) { fill: var(--background); }
+.landscape-stars {
+  /* Keep the sky clear behind the headline and its text. */
+  --clear: radial-gradient(ellipse 34% 48% at 50% 54%, transparent 82%, #000);
+  position: absolute; inset: 0 0 auto; width: 100%; height: 50%; fill: #fff; opacity: .55;
+  -webkit-mask-image: var(--clear); mask-image: var(--clear);
+}
+@media (max-width: 880px) { .landscape-stars { --clear: linear-gradient(#000 12%, transparent 20%); } }
+:root[data-theme="light"] .landscape-stars { display: none; }

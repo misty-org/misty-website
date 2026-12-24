@@ -133,89 +133,6 @@ body {
   }
 }
 
-.brand-marquee {
-  width: 100%;
-  min-width: 0;
-  overflow: hidden;
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 7%,
-    black 93%,
-    transparent
-  );
-}
-
-.brand-marquee-track {
-  display: flex;
-  width: max-content;
-  animation: brand-marquee var(--brand-marquee-duration, 36s) linear infinite;
-  will-change: transform;
-}
-
-.brand-marquee-list {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: clamp(2rem, 4vw, 4.25rem);
-  padding-inline: clamp(1rem, 2vw, 2.125rem);
-}
-
-.brand-marquee-item {
-  flex: none;
-}
-
-.brand-marquee-link {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  color: var(--marketing-foreground);
-  font-size: 0.9rem;
-  font-weight: 550;
-  text-decoration: none;
-  white-space: nowrap;
-  opacity: 0.82;
-  transition: opacity 180ms ease;
-}
-
-.brand-marquee-link:hover {
-  opacity: 1;
-}
-
-.brand-marquee-link:focus-visible {
-  border-radius: 0.35rem;
-  outline: 0.125rem solid var(--ring);
-  outline-offset: 0.3rem;
-  opacity: 1;
-}
-
-@keyframes brand-marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .brand-marquee {
-    overflow-x: auto;
-    mask-image: none;
-    scrollbar-width: none;
-  }
-
-  .brand-marquee::-webkit-scrollbar {
-    display: none;
-  }
-
-  .brand-marquee-track {
-    animation: none;
-    will-change: auto;
-  }
-
-  .brand-marquee-list[aria-hidden="true"] {
-    display: none;
-  }
-}
-
 @layer base {
   * {
     border-color: var(--border);
@@ -325,7 +242,14 @@ button:disabled {
   padding-top: 0;
   padding-bottom: 0;
 }
-.site-pinned-navbar::before {
+.site-navbar-bar {
+  background: var(--marketing-surface);
+}
+.site-pinned-navbar[data-floating="true"] .site-navbar-bar {
+  background: color-mix(in srgb, var(--marketing-surface) 82%, transparent);
+  backdrop-filter: blur(1.125rem) saturate(1.4);
+}
+.site-pinned-navbar:not([data-floating="true"])::before {
   content: "";
   position: absolute;
   inset-inline: 0;

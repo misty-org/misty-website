@@ -16,7 +16,7 @@ export const marketingCopy: MarketingCopy = {
   metadata: {
     home: "Work with your own AI agents and the people around you in one app, with shared chat, calls, tasks and documents.",
     pricing:
-      "Misty is free with every feature, on Misty Cloud or a server you run yourself. Plus and Pro add storage and unlimited calls, from $8 a month.",
+      "Misty is free with every feature, on Misty Cloud or a server you run yourself. Plus and Pro add more storage, unlimited HD calls and more shared Spaces, from $9 a month.",
     docs:
       "How Misty works, how to run your own Misty server, how to connect the app, and which models you can use.",
     download:

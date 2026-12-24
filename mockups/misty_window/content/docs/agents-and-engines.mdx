@@ -1,0 +1,72 @@
+---
+title: Agents and engines
+description: Set up the engines your agents run on, and give them skills, MCP servers and memory.
+---
+
+An agent does the work, and an engine runs it. Set up your engines once on each computer, then give your agents the
+skills, tools and memory they need.
+
+## Two kinds of agent
+
+- **Workspace agents** work in a folder on your computer. You start a conversation in **Work**, pick an engine, and
+  give it a task. See [Working with an agent](/docs/using-misty/chats).
+- **Bots** are agents you name and keep. A Bot has its own instructions, and runs on a computer you pick. See
+  [Bots](/docs/bots).
+
+Both belong to you. Nobody else in a Space can run, steer or stop them.
+
+## Engines
+
+An engine is a command-line tool that runs on your computer under your own sign-in, such as Claude Code, Codex, Grok,
+Gemini CLI, OpenCode or Cursor. Your agreement and your bill are with its maker. Misty adds no charge and
+never sees the sign-in.
+
+1. Open **Settings › Engines** and go to **Installed**.
+2. Install the engine you want.
+3. Sign in on its maker's page.
+
+Engines and their sign-ins stay on each computer, so set them up again on every computer you use.
+
+### The default engine
+
+Misty runs its own small jobs on one engine. Choose it under **Default engine** in **Settings › Engines**. It has to
+be an installed engine that takes images, uses Misty's tools and searches the web, such as Claude Code or Codex.
+
+## Skills and MCP servers
+
+Open **Hub** to see what your engines can use on this computer:
+
+- **Skills** lists the skills your engines have found, with where each one lives. Select **New skill** to write one.
+- **MCP** lists MCP servers. Add one to give your agents another tool.
+
+## How agents use Misty
+
+When Misty starts a run, it gives the engine Misty's own tools, with a token made for that run. The agent can then read
+and change the things you can reach, such as tasks and artifacts. An agent started outside Misty has no
+such access.
+
+## Memory
+
+An agent can save facts worth keeping. Each memory has one of two audiences, set under **Who can see it**:
+
+- **Private:** only you and your own agents.
+- **This Space:** everyone in the Space, and every Bot there.
+
+Open **Memory** from a conversation's **Activity** to read, edit or delete what's saved. Memory is stored as plain text
+on your Misty server and protected by access checks, so keep passwords and keys out of it.
+
+## Limits and approvals
+
+**Settings › Agents** holds the rules your agents follow on this computer:
+
+- **Limits:** stop a turn past a number of tokens or a cost, and choose how many levels of workers an agent may
+  start.
+- **Approvals:** the approvals you chose to remember. Take any of them back here.
+- **Folder grants:** the extra folders you gave an agent. See [Your files](/docs/using-misty/your-files).
+- **Permissions:** whether agents may delete files, and whether they ask before paying.
+
+## Related
+
+- [Working with an agent](/docs/using-misty/chats)
+- [Bots](/docs/bots)
+- [Where things run](/docs/using-misty/where-things-run)

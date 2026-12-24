@@ -3,12 +3,12 @@ export type PaidPlanId = Exclude<PlanId, "free">;
 export type CheckoutPlan = PaidPlanId | `${PaidPlanId}_yearly`;
 
 export const plans = {
-  free: { name: "Free", storage: "5 GB" },
-  plus: { name: "Plus", monthly: 8, yearly: 80, storage: "50 GB" },
-  pro: { name: "Pro", monthly: 20, yearly: 200, storage: "500 GB" },
+  free: { name: "Free", storage: "2 GB", sharedSpaces: 1, spaceMembers: 5 },
+  plus: { name: "Plus", monthly: 9, yearly: 90, storage: "100 GB", sharedSpaces: 5 },
+  pro: { name: "Pro", monthly: 19, yearly: 190, storage: "500 GB", sharedSpaces: null },
 } as const;
 
-export const freeCalls = { hours: 10, quality: "720p" } as const;
+export const freeCalls = { hours: 5, quality: "720p" } as const;
 
 export const paidPlans: readonly PaidPlanId[] = ["plus", "pro"];
 
@@ -39,32 +39,49 @@ export function yearlySaving(monthly: number, yearly: number): number {
 }
 
 export function includesLine(plan: PlanId): string {
-  const { storage } = plans[plan];
-  return plan === "free" ? `${storage} of storage` : `${storage} of storage and unlimited calls`;
+  switch (plan) {
+    case "free":
+      return `${plans.free.storage} of storage, ${freeCalls.hours} hours of ${freeCalls.quality} calls a month, and ${plans.free.sharedSpaces} shared Space`;
+    case "plus":
+      return `${plans.plus.storage} of storage, unlimited HD calls, and up to ${plans.plus.sharedSpaces} shared Spaces`;
+    case "pro":
+      return `${plans.pro.storage} of storage, unlimited HD calls, and unlimited shared Spaces`;
+  }
 }
 
 export const taglines = {
   free: "Misty Cloud or your own server.",
-  plus: "More storage and unlimited calls.",
-  pro: "The most storage.",
+  plus: "More storage, unlimited HD calls and up to 5 shared Spaces.",
+  pro: "The most storage and unlimited shared Spaces.",
 } as const;
 
 export const includes = {
   free: [
-    "Every feature",
+    "Every Misty feature",
     "Works with Claude Code, Codex, Antigravity and more",
     `${plans.free.storage} on Misty Cloud`,
     `Calls at ${freeCalls.quality}, ${freeCalls.hours} hours a month`,
-    "Unlimited spaces",
+    `${plans.free.sharedSpaces} shared Space (up to ${plans.free.spaceMembers} members)`,
+    "Unlimited devices and joinable Spaces",
   ],
-  plus: ["Everything in Free", `${plans.plus.storage} of storage`, "Unlimited calls"],
-  pro: ["Everything in Plus", `${plans.pro.storage} of storage`],
+  plus: [
+    "Everything in Free",
+    `${plans.plus.storage} of storage`,
+    "Unlimited HD calls",
+    `Up to ${plans.plus.sharedSpaces} shared Spaces (unlimited members up to server cap)`,
+  ],
+  pro: [
+    "Everything in Plus",
+    `${plans.pro.storage} of storage`,
+    "Unlimited HD calls",
+    "Unlimited shared Spaces",
+  ],
 } as const;
 
 export const pricingQuestions: { question: string; answer: string }[] = [
   {
     question: "How do the plans differ?",
-    answer: `In storage and calls. Free has ${plans.free.storage} and calls at ${freeCalls.quality} for ${freeCalls.hours} hours a month. Plus has ${plans.plus.storage} and Pro ${plans.pro.storage}, each with unlimited calls. No plan limits how many people a space holds, how many agents or spaces you have, your devices or the size of a file.`,
+    answer: `In storage, calls and shared Spaces you own. Free includes ${plans.free.storage} of storage, ${freeCalls.hours} hours a month of ${freeCalls.quality} calls, and ${plans.free.sharedSpaces} shared Space with up to ${plans.free.spaceMembers} members. Plus includes ${plans.plus.storage} of storage, unlimited HD calls, and up to ${plans.plus.sharedSpaces} shared Spaces (unlimited members up to the server cap). Pro includes ${plans.pro.storage} of storage, unlimited HD calls, and unlimited shared Spaces. Joining other people's Spaces, your devices, local agents, and self-hosting have no plan limits.`,
   },
   {
     question: "Can I change plans?",
@@ -74,7 +91,7 @@ export const pricingQuestions: { question: string; answer: string }[] = [
   {
     question: "What happens if my plan ends?",
     answer:
-      "Nothing is deleted. Your account goes back to Free and keeps everything. Anything over Free's storage stays where it is and opens as before; you just can't add more until it's under again.",
+      "Nothing is deleted. Your account goes back to Free and keeps everything. Existing files, shared Spaces and members stay where they are and work as before; you just can't add more past Free's limits until you're back under them.",
   },
   {
     question: "Do you charge for agents?",

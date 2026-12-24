@@ -1,0 +1,49 @@
+@import "tailwindcss" source(none);
+@source "../../../../misty-ui/src";
+@import "fumadocs-ui/css/neutral.css";
+@import "fumadocs-ui/css/preset.css";
+@import "../../../../misty-ui/node_modules/tw-animate-css/dist/tw-animate.css";
+@import "../../../../misty-ui/styles/scrollbars.css";
+@import "../../../../misty-ui/styles/theme.css";
+@import "../../../../misty-ui/styles/overlays.css";
+@import "../../../../misty-ui/styles/components.css";
+@import "../../../../misty-ui/styles/focus.css";
+@import "../../../../misty-ui/styles/touch.css";
+@import "../../../../misty-ui/styles/layers.css";
+@import "../../../../misty-ui/styles/animations.css";
+@import "../../../../misty-ui/styles/glyphs.css";
+@import "../../../../misty-ui/styles/desktop.css";
+@import "./scenes.css";
+@import "./page.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face { font-family: "Besley Variable"; font-weight: 400 900; font-display: swap; src: url("@fontsource-variable/besley/files/besley-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "Besley Variable"; font-weight: 400 900; font-display: swap; src: url("@fontsource-variable/besley/files/besley-latin-ext-wght-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: "JetBrains Mono Variable"; font-weight: 100 800; font-display: swap; src: url("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); }
+@theme {
+  --font-sans: "Besley Variable", "Iowan Old Style", Georgia, serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, Menlo, monospace;
+}
+
+:root {
+  color-scheme: light; --bg: #fff; --ink: #211c18; --soft: #6a5f57; --line: rgb(60 40 25 / 0.13); --raise: #faf6f2; --cta: #211c18; --cta-ink: #fff; --glow: #c2562a; --glass: rgb(255 255 255 / 0.78);
+  --note: #7d746c; --good: #26734a; --bad: #b3402f; --word: #9b3d78; --text: #96591a; --call: #2b63a8; --num: #6d4bb0;
+}
+html:root.dark {
+  color-scheme: dark; --bg: #141110; --ink: #f8f1ea; --soft: #bcafa5; --line: rgb(255 236 220 / 0.12); --raise: #1d1917; --cta: #ffb585; --cta-ink: #2b1508; --glow: #ffb585; --glass: rgb(30 25 24 / 0.74);
+  --note: #8a827c; --good: #7fcf9f; --bad: #f0917f; --word: #e39ac6; --text: #ecc07f; --call: #8dbcf5; --num: #bda3f2;
+}
+html { scroll-padding-top: 92px; background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; user-select: auto; overflow: visible; }
+#root { min-height: 100vh; }
+.nav *, .home * { box-sizing: border-box; }
+h1, h2, h3, p { text-wrap: pretty; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@layer base { button { cursor: pointer; } }
+:where(.nav, .home) :is(a, button, summary):focus-visible { outline: 2px solid var(--glow); outline-offset: 3px; border-radius: 6px; }
+
+/* Docs: Fumadocs in Misty's colors */
+:root, :root.dark { --color-fd-background: var(--bg); --color-fd-foreground: var(--ink); --color-fd-muted: var(--raise); --color-fd-muted-foreground: var(--soft); --color-fd-popover: var(--raise); --color-fd-popover-foreground: var(--ink); --color-fd-card: var(--raise); --color-fd-card-foreground: var(--ink); --color-fd-border: var(--line); --color-fd-primary: var(--glow); --color-fd-primary-foreground: var(--cta-ink); --color-fd-secondary: var(--raise); --color-fd-secondary-foreground: var(--ink); --color-fd-accent: color-mix(in srgb, var(--ink) 8%, transparent); --color-fd-accent-foreground: var(--ink); --color-fd-ring: var(--glow); }
+#nd-docs-layout { --fd-banner-height: 78px; } #nd-page { padding-top: 100px; } #nd-page :is(h2, h3) { scroll-margin-top: 110px; } .copy-page { display: inline-flex; align-items: center; gap: 7px; width: fit-content; height: 36px; padding: 0 13px; border: 0; border-radius: 18px; background: var(--raise); box-shadow: inset 0 0 0 1px var(--line); color: inherit; font: 500 14.5px var(--font-sans); cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }

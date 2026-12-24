@@ -1,14 +1,14 @@
 ---
 title: Plans
 order: 2
-updated: 2026-12-21
+updated: 2026-12-24
 description: What Free, Plus and Pro on Misty Cloud include, and how to change or cancel a plan.
 ---
 
 # Plans
 
-Plans apply only on Misty Cloud, and they differ in storage and calls. Use this page to compare them and to
-change or cancel yours.
+Plans apply only on Misty Cloud, and they differ in storage, calls and shared Spaces you own. Use this page to compare
+them and to change or cancel yours.
 
 > [!NOTE]
 > A server you run yourself has no plans. It has every feature, with no limits unless whoever runs it sets
@@ -16,15 +16,16 @@ change or cancel yours.
 
 ## Compare plans
 
-| Plan | Price | Storage | Calls |
-| --- | --- | --- | --- |
-| **Free** | $0 | 5 GB | 720p, 10 hours a month |
-| **Plus** | $8 a month, or $80 a year | 50 GB | Unlimited |
-| **Pro** | $20 a month, or $200 a year | 500 GB | Unlimited |
+| Plan | Price | Storage | Calls | Shared Spaces |
+| --- | --- | --- | --- | --- |
+| **Free** | $0 | 2 GB | 720p, 5 hours a month | 1 shared Space (up to 5 members) |
+| **Plus** | $9 a month, or $90 a year | 100 GB | Unlimited HD | Up to 5 shared Spaces (unlimited members up to the server cap) |
+| **Pro** | $19 a month, or $190 a year | 500 GB | Unlimited HD | Unlimited shared Spaces |
 
-- Every plan has every feature, and works with Claude Code, Codex, Antigravity and the other engines.
+- Every plan has every Misty feature, and works with Claude Code, Codex, Antigravity and the other engines.
+- Joining other people's Spaces, your devices, and your local agents have no plan limits.
 - Your agents run on your own engines, under your own plans with their makers, so Misty never charges for them.
-- Prices are in US dollars. See [Pricing](https://mistysys.com/pricing) on the Misty website.
+- Yearly billing saves 17% (two months free). Prices are in US dollars, plus tax where it applies. See [Pricing](https://mistysys.com/pricing) on the Misty website.
 
 ## Get Plus or Pro
 
@@ -48,5 +49,5 @@ settings on the Misty website.
 
 When Plus or Pro ends, whether you cancelled or a payment failed, your account moves to Free.
 
-- Nothing is deleted. Everything you stored stays where it is and opens as before.
-- If you're over Free's 5 GB, you can't add more until you're under it again.
+- Nothing is deleted. Everything you stored and every Space you own stays where it is and opens as before.
+- If you're over Free's 2 GB of storage, 1 shared Space or 5 members per Space, you can't add more past those limits until you're under them again.

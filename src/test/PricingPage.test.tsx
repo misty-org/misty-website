@@ -73,8 +73,8 @@ afterEach(() => {
 
 describe("plans", () => {
   it("names a plan and works out the yearly saving", () => {
-    expect(yearlySaving(10, 100)).toBe(17);
-    expect(yearlySaving(8, 80)).toBe(17);
+    expect(yearlySaving(9, 90)).toBe(17);
+    expect(yearlySaving(19, 190)).toBe(17);
   });
 
   it("checks out every paid plan monthly or yearly", () => {
@@ -89,12 +89,21 @@ describe("the pricing page", () => {
     serve();
     renderPricing();
     expect(within(plan("Free")).getByRole("link", { name: "Download Misty" })).toHaveAttribute("href", "/download");
-    expect(within(plan("Plus")).getByText("$8")).toBeInTheDocument();
-    expect(within(plan("Pro")).getByText("$20")).toBeInTheDocument();
-    expect(within(plan("Free")).getByText("Calls at 720p, 10 hours a month")).toBeInTheDocument();
-    expect(within(plan("Plus")).getByText("50 GB of storage")).toBeInTheDocument();
-    expect(within(plan("Plus")).getByText("Unlimited calls")).toBeInTheDocument();
+    expect(within(plan("Plus")).getByText("$9")).toBeInTheDocument();
+    expect(within(plan("Pro")).getByText("$19")).toBeInTheDocument();
+    expect(within(plan("Pro")).getByText("Recommended")).toBeInTheDocument();
+    expect(within(plan("Free")).getByText("2 GB on Misty Cloud")).toBeInTheDocument();
+    expect(within(plan("Free")).getByText("Calls at 720p, 5 hours a month")).toBeInTheDocument();
+    expect(within(plan("Free")).getByText("1 shared Space (up to 5 members)")).toBeInTheDocument();
+    expect(within(plan("Free")).getByText("Unlimited devices and joinable Spaces")).toBeInTheDocument();
+    expect(within(plan("Plus")).getByText("100 GB of storage")).toBeInTheDocument();
+    expect(within(plan("Plus")).getByText("Unlimited HD calls")).toBeInTheDocument();
+    expect(
+      within(plan("Plus")).getByText("Up to 5 shared Spaces (unlimited members up to server cap)"),
+    ).toBeInTheDocument();
     expect(within(plan("Pro")).getByText("500 GB of storage")).toBeInTheDocument();
+    expect(within(plan("Pro")).getByText("Unlimited HD calls")).toBeInTheDocument();
+    expect(within(plan("Pro")).getByText("Unlimited shared Spaces")).toBeInTheDocument();
     fireEvent.click(within(plan("Pro")).getByRole("button", { name: "Get Pro" }));
     expect(await screen.findByText("At /signin from /pricing?checkout=pro")).toBeInTheDocument();
   });
@@ -103,8 +112,8 @@ describe("the pricing page", () => {
     serve();
     renderPricing();
     fireEvent.click(screen.getByRole("radio", { name: /Yearly/ }));
-    expect(within(plan("Plus")).getByText("$80")).toBeInTheDocument();
-    expect(within(plan("Pro")).getByText("$200")).toBeInTheDocument();
+    expect(within(plan("Plus")).getByText("$90")).toBeInTheDocument();
+    expect(within(plan("Pro")).getByText("$190")).toBeInTheDocument();
     expect(within(plan("Pro")).getByText("/year plus tax")).toBeInTheDocument();
     fireEvent.click(within(plan("Pro")).getByRole("button", { name: "Get Pro" }));
     expect(await screen.findByText("At /signin from /pricing?checkout=pro_yearly")).toBeInTheDocument();
@@ -170,6 +179,10 @@ describe("the pricing page", () => {
   it("answers questions about plans and billing", () => {
     serve();
     renderPricing();
+    fireEvent.click(screen.getByRole("button", { name: "How do the plans differ?" }));
+    expect(
+      screen.getByText(/Free includes 2 GB of storage, 5 hours a month of 720p calls, and 1 shared Space with up to 5 members/),
+    ).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Do you charge for agents?" }));
     expect(screen.getByText(/Misty never charges for them/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "How does billing work?" }));

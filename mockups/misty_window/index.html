@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en" data-theme="dark" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Misty website mockup</title>
+    <meta name="claude:search" content="A clickable mockup of a new website for Misty, a desktop app for working with coding agents and a team. The page follows one piece of work through a day, from a first message to agents, an editor, a browser, a review and a phone, with landscapes that change with the hour. Includes a documentation page, and dark and light modes." />
+    <script>
+      try {
+        if (localStorage.getItem("misty-mode") === "light") {
+          document.documentElement.dataset.theme = "light";
+          document.documentElement.classList.remove("dark");
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

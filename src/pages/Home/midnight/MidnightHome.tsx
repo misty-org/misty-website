@@ -1,29 +1,17 @@
 import Footer from "@/components/layout/Footer";
 import { DownloadSection } from "@/pages/Download/DownloadSection";
+import { Landscape } from "@/components/marketing/Landscape";
 import { HomeCtaButtons } from "../components/HomeCtaButtons";
+import { AgentLogos } from "./AgentLogos";
 import { UseCasesChapter } from "./UseCases";
-import { EngineCarousel } from "./EngineCarousel";
 import { FeaturesChapter } from "./FeatureTiles";
+import { HeroSpace } from "./HeroSpace";
 import { HomeFaq } from "./HomeFaq";
 import { HomeGoals } from "./HomeGoals";
+import { WorkChapter } from "./WorkChapter";
 import { useReveal } from "./use_reveal";
 import { useMistMotion } from "./use_mist_motion";
 import "./midnight.css";
-
-function HeroDemo() {
-  return (
-    <div className="mist-container mist-hero-demo">
-      <img
-        className="mist-hero-screenshot"
-        src="/screenshots/home/hero-layout.webp"
-        alt="Misty with web pages, an agent chat and a space's chat side by side."
-        width={1919}
-        height={1029}
-        fetchPriority="high"
-      />
-    </div>
-  );
-}
 
 export function MidnightHome() {
   const ref = useMistMotion();
@@ -31,14 +19,20 @@ export function MidnightHome() {
   return (
     <div ref={ref} className="mist-home">
       <section id="overview" className="mist-hero" aria-labelledby="mist-hero-title" data-mist-scene>
+        <Landscape className="mist-hero-landscape" />
         <div className="mist-container mist-hero-copy">
           <h1 id="mist-hero-title">The space for humans and agents</h1>
+          <p className="mist-hero-line">
+            Bring your agents into one multiplayer platform with shared context, live artifacts, and powerful tools to
+            collaborate in real time.
+          </p>
           <HomeCtaButtons className="mist-hero-actions justify-center" />
         </div>
-        <HeroDemo />
-        <EngineCarousel />
+        <HeroSpace />
       </section>
+      <AgentLogos />
       <div id="features">
+        <WorkChapter />
         <FeaturesChapter />
       </div>
       <UseCasesChapter />

@@ -49,7 +49,7 @@ describe("the homepage", () => {
     stubMatchMedia(() => false);
     renderHome();
     expect(screen.getByRole("heading", { level: 1, name: "The space for humans and agents" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Works with your favorite engines" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Works with your favorite agents" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Why we're building Misty" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Questions" })).toBeInTheDocument();
     const closing = screen.getByRole("region", { name: "Ready to build together with AI?" });
