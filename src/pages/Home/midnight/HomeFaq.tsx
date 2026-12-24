@@ -10,7 +10,7 @@ type Faq = { q: string; a: ReactNode };
 const START: Faq[] = [
   {
     q: "Is Misty free?",
-    a: <>Yes. Misty is free and open source under the GNU AGPL-3.0, with every feature included, on Misty Cloud or your own server. Plus and Pro add more storage, unlimited HD calls and more shared Spaces, from $9 a month. Your agents run on your own engines, so Misty never charges for them. See <Link to="/pricing">pricing</Link>.</>,
+    a: <>Yes. Misty is free and open source under the GNU AGPL-3.0, with every feature included, on Misty Cloud or your own server. Plus and Pro add more storage, unlimited HD calls and more shared Spaces, from $8 a month. Your agents run on your own engines, so Misty never charges for them. See <Link to="/pricing">pricing</Link>.</>,
   },
   {
     q: "Do I need an account?",

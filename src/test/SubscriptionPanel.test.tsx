@@ -153,12 +153,12 @@ it("moves Plus to Pro yearly after confirming, posting the plan", async () => {
     </MemoryRouter>,
   );
   expect(await screen.findByText("Plus, monthly")).toBeInTheDocument();
-  expect(screen.getByText("$9 a month")).toBeInTheDocument();
+  expect(screen.getByText("$8 a month")).toBeInTheDocument();
   expect(
     screen.getByText("100 GB of storage, unlimited HD calls, and up to 5 shared Spaces"),
   ).toBeInTheDocument();
   const choices = screen.getByRole("group", { name: "Change plan" });
-  fireEvent.click(within(choices).getByRole("button", { name: "Pro, $190 a year" }));
+  fireEvent.click(within(choices).getByRole("button", { name: "Pro, $200 a year" }));
   const dialog = await screen.findByRole("alertdialog");
   expect(calls).toHaveLength(1);
   expect(dialog).toHaveTextContent(
@@ -166,7 +166,7 @@ it("moves Plus to Pro yearly after confirming, posting the plan", async () => {
   );
   fireEvent.click(within(dialog).getByRole("button", { name: "Switch plan" }));
   expect(await screen.findByText("Pro, yearly")).toBeInTheDocument();
-  expect(screen.getByText("$190 a year")).toBeInTheDocument();
+  expect(screen.getByText("$200 a year")).toBeInTheDocument();
   expect(calls[1]).toMatch(/\/account\/subscription\/plan$/);
   expect(new URLSearchParams(bodies[1]).get("plan")).toBe("pro_yearly");
 });
@@ -174,7 +174,7 @@ it("moves Plus to Pro yearly after confirming, posting the plan", async () => {
 it("does nothing when the current plan is picked again", async () => {
   const calls = stubBilling(json(active));
   const choices = await screen.findByRole("group", { name: "Change plan" });
-  fireEvent.click(within(choices).getByRole("button", { name: "Pro, $19 a month" }));
+  fireEvent.click(within(choices).getByRole("button", { name: "Pro, $20 a month" }));
   expect(screen.queryByRole("alertdialog")).toBeNull();
   expect(calls).toHaveLength(1);
 });
@@ -182,10 +182,10 @@ it("does nothing when the current plan is picked again", async () => {
 it("keeps the plan and says why when the card declines a switch", async () => {
   stubBilling(json(active), json({ code: "payment_needed" }, 402));
   const choices = await screen.findByRole("group", { name: "Change plan" });
-  fireEvent.click(within(choices).getByRole("button", { name: "Pro, $190 a year" }));
+  fireEvent.click(within(choices).getByRole("button", { name: "Pro, $200 a year" }));
   fireEvent.click(within(await screen.findByRole("alertdialog")).getByRole("button", { name: "Switch plan" }));
   expect(await screen.findByRole("alert")).toHaveTextContent("card didn't go through");
-  expect(screen.getByText("$19 a month")).toBeInTheDocument();
+  expect(screen.getByText("$20 a month")).toBeInTheDocument();
 });
 
 it("says a cancelled Pro goes back to Free, not deleted", async () => {
@@ -204,12 +204,12 @@ it("offers every plan to switch between, and says a smaller one deletes nothing"
   stubBilling(json(active));
   const choices = await screen.findByRole("group", { name: "Change plan" });
   expect(within(choices).getAllByRole("button").map((button) => button.textContent)).toEqual([
-    "Plus, $9 a month",
-    "Plus, $90 a year",
-    "Pro, $19 a month",
-    "Pro, $190 a year",
+    "Plus, $8 a month",
+    "Plus, $80 a year",
+    "Pro, $20 a month",
+    "Pro, $200 a year",
   ]);
-  fireEvent.click(within(choices).getByRole("button", { name: "Plus, $9 a month" }));
+  fireEvent.click(within(choices).getByRole("button", { name: "Plus, $8 a month" }));
   const dialog = await screen.findByRole("alertdialog");
   expect(dialog).toHaveTextContent(
     "You move to Plus, with 100 GB of storage, unlimited HD calls, and up to 5 shared Spaces, right away",

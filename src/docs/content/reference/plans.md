@@ -19,8 +19,8 @@ them and to change or cancel yours.
 | Plan | Price | Storage | Calls | Shared Spaces |
 | --- | --- | --- | --- | --- |
 | **Free** | $0 | 2 GB | 720p, 5 hours a month | 1 shared Space (up to 5 members) |
-| **Plus** | $9 a month, or $90 a year | 100 GB | Unlimited HD | Up to 5 shared Spaces (unlimited members up to the server cap) |
-| **Pro** | $19 a month, or $190 a year | 500 GB | Unlimited HD | Unlimited shared Spaces |
+| **Plus** | $8 a month, or $80 a year | 100 GB | Unlimited HD | Up to 5 shared Spaces (unlimited members up to the server cap) |
+| **Pro** | $20 a month, or $200 a year | 500 GB | Unlimited HD | Unlimited shared Spaces |
 
 - Every plan has every Misty feature, and works with Claude Code, Codex, Antigravity and the other engines.
 - Joining other people's Spaces, your devices, and your local agents have no plan limits.

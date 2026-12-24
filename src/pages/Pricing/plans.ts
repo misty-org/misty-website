@@ -4,8 +4,8 @@ export type CheckoutPlan = PaidPlanId | `${PaidPlanId}_yearly`;
 
 export const plans = {
   free: { name: "Free", storage: "2 GB", sharedSpaces: 1, spaceMembers: 5 },
-  plus: { name: "Plus", monthly: 9, yearly: 90, storage: "100 GB", sharedSpaces: 5 },
-  pro: { name: "Pro", monthly: 19, yearly: 190, storage: "500 GB", sharedSpaces: null },
+  plus: { name: "Plus", monthly: 8, yearly: 80, storage: "100 GB", sharedSpaces: 5 },
+  pro: { name: "Pro", monthly: 20, yearly: 200, storage: "500 GB", sharedSpaces: null },
 } as const;
 
 export const freeCalls = { hours: 5, quality: "720p" } as const;

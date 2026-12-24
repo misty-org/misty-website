@@ -89,8 +89,8 @@ describe("the pricing page", () => {
     serve();
     renderPricing();
     expect(within(plan("Free")).getByRole("link", { name: "Download Misty" })).toHaveAttribute("href", "/download");
-    expect(within(plan("Plus")).getByText("$9")).toBeInTheDocument();
-    expect(within(plan("Pro")).getByText("$19")).toBeInTheDocument();
+    expect(within(plan("Plus")).getByText("$8")).toBeInTheDocument();
+    expect(within(plan("Pro")).getByText("$20")).toBeInTheDocument();
     expect(within(plan("Pro")).getByText("Recommended")).toBeInTheDocument();
     expect(within(plan("Free")).getByText("2 GB on Misty Cloud")).toBeInTheDocument();
     expect(within(plan("Free")).getByText("Calls at 720p, 5 hours a month")).toBeInTheDocument();
@@ -112,8 +112,8 @@ describe("the pricing page", () => {
     serve();
     renderPricing();
     fireEvent.click(screen.getByRole("radio", { name: /Yearly/ }));
-    expect(within(plan("Plus")).getByText("$90")).toBeInTheDocument();
-    expect(within(plan("Pro")).getByText("$190")).toBeInTheDocument();
+    expect(within(plan("Plus")).getByText("$80")).toBeInTheDocument();
+    expect(within(plan("Pro")).getByText("$200")).toBeInTheDocument();
     expect(within(plan("Pro")).getByText("/year plus tax")).toBeInTheDocument();
     fireEvent.click(within(plan("Pro")).getByRole("button", { name: "Get Pro" }));
     expect(await screen.findByText("At /signin from /pricing?checkout=pro_yearly")).toBeInTheDocument();
