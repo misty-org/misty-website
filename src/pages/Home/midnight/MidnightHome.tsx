@@ -2,6 +2,7 @@ import Footer from "@/components/layout/Footer";
 import { DownloadSection } from "@/pages/Download/DownloadSection";
 import { HomeCtaButtons } from "../components/HomeCtaButtons";
 import { AgentLogos } from "./AgentLogos";
+import { CrewHills } from "./CrewHills";
 import { HeroSpace } from "./HeroSpace";
 import { HomeFaq } from "./HomeFaq";
 import { HomeGoals } from "./HomeGoals";
@@ -33,6 +34,7 @@ export function MidnightHome() {
         <AgentLogos />
         <div id="features">
           <WorkChapter />
+          <CrewHills />
           <ToolsChapter />
           <SpacesChapter />
         </div>

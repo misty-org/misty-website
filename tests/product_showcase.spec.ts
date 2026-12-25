@@ -11,11 +11,13 @@ test("the homepage tells its story, then answers questions", async ({ page }) =>
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("The space for humans and agents");
   await expect(page.locator(".agent-logos h2")).toHaveText(["Works with your favorite agents"]);
   await expect(page.locator(".bento-title")).toHaveText([
-    "Put all your agents to work at once", "You and your agents use the same tools", "Work doesn’t have to be solo",
+    "Control multiple agents on all your devices", "Bots help you orchestrate your agents automatically",
+    "You and your agents use the same tools", "Work doesn’t have to be solo",
   ]);
-  await expect(page.locator("#tools [role=tab]")).toHaveCount(4);
-  await expect(page.locator("#spaces [role=tab]")).toHaveCount(5);
-  await expect(page.locator(".tile")).toHaveCount(6);
+  await expect(page.locator("#tools .tools-list > li > h3")).toHaveText(["Browser", "Changes", "Files", "Terminal", "Simulator", "Background tasks", "Automations"]);
+  await expect(page.locator("#spaces .sp-list > li > h3")).toHaveText(["Chat & Calls", "Tasks", "Calendar", "Memory", "Library"]);
+  await expect(page.locator(".dev-frame")).toHaveCount(1);
+  await expect(page.locator(".bot-window")).toHaveCount(1);
   await expect(page.locator(".mist-feature-label")).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Give your agents a better place to work" })).toBeVisible();
   const order = await page.locator(".mist-home [id]").evaluateAll((nodes) => nodes.map((node) => node.id));

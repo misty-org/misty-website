@@ -5,20 +5,8 @@
 .live-board [data-slot=task-board] { grid-auto-columns: minmax(0, 1fr); overflow: visible; }
 .live-board [data-slot=task-board-column], .live-board [data-slot=task-board-column] > * { overflow: visible; }
 
-.live-memory { display: flex; flex-direction: column; gap: 1rem; }
 .live-ask { align-self: flex-end; max-width: 85%; padding: .625rem .875rem; }
-.live-notes { display: grid; gap: .5rem; }
-.live-memory > :last-child { min-height: 4.25rem; }
 .live-answer { color: var(--mist-ink); font-size: .9375rem; line-height: 1.5; }
-
-.live-library .lib-section-heading { display: none; }
-.live-library .live-inner > div { position: relative; }
-.live-library .lib-create-grid, .live-team { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .75rem; }
-.live-library .lib-create-item { max-width: none; }
-.live-library .lib-create-tile { height: 13rem; }
-.live-team { position: absolute; inset: 0; height: 13rem !important; }
-.live-team > span { display: flex; align-items: flex-end; gap: .25rem; padding: .625rem; }
-.live-team i { position: relative; display: block; border-radius: 99px; font-style: normal; }
 
 .live-status { display: flex; align-items: center; gap: .5rem; height: 1.75rem; padding-inline: .5rem; opacity: 0; transition: opacity .3s; }
 .live-status[data-on=true] { opacity: 1; }
@@ -27,27 +15,14 @@
 .live-composer > i { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 99px; background: var(--mist-card-border); color: var(--mist-subtle); transition: background-color .3s, color .3s, scale .3s; }
 .live-composer > i[data-ready=true] { background: var(--mist-ink); color: var(--mist-background); scale: 1.12; }
 
-.live-skill { display: flex; align-items: center; gap: .875rem; padding: .75rem .875rem; opacity: 0; translate: 0 -1rem; transition: opacity .5s, translate .6s var(--mist-ease); }
-.live-skill[data-on=true] { opacity: 1; translate: none; }
-
-.live-editor { display: flex; flex-direction: column; }
-.live-editor [data-slot=code-diff] { padding-top: .75rem; font-size: .875rem; line-height: 1.8; }
-
 .live-browser { display: flex; flex-direction: column; }
-.live-browser > :first-child { display: flex; align-items: center; gap: .75rem; padding: .5rem .75rem; border-bottom: 1px solid var(--mist-card-border); }
-.live-browser > :first-child > svg { flex: none; width: 1rem; color: var(--mist-subtle); }
-.live-browser > :first-child > :nth-child(4) { flex: 1; min-width: 0; padding: .3125rem .75rem; }
-.live-browser .shop { font-size: clamp(.6875rem, 2.5cqw, 1.125rem); }
-.live-browser > :last-child { position: relative; flex: 1; min-height: 0; container-type: inline-size; }
-
-.live-files { display: flex; }
-.live-files > :first-child { display: grid; flex: none; align-content: start; gap: .125rem; width: 12rem; padding: .75rem; border-right: 1px solid var(--mist-card-border); }
-.live-files > :first-child > * { display: flex; align-items: center; gap: .625rem; padding: .4375rem .625rem; }
-.live-files > :first-child svg { width: 1rem; color: var(--mist-subtle); }
-.live-files > :last-child { flex: 1; min-width: 0; }
-/* Two folders fit whole, so the ones before them make room. */
-.live-files [data-slot=column-browser] > [role=listbox] { width: 50%; }
-.live-files [data-slot=column-browser] > [role=listbox]:nth-last-child(n + 3) { display: none; }
+.live-tabs { display: flex; gap: .125rem; padding: .5rem .5rem 0; }
+.live-tabs > * { display: flex; align-items: center; gap: .5rem; min-width: 0; padding: .375rem .625rem; }
+.live-tabs svg { flex: none; width: 1rem; color: var(--mist-subtle); }
+.live-address { display: flex; align-items: center; gap: .75rem; padding: .5rem .75rem; border-bottom: 1px solid var(--mist-card-border); }
+.live-address > svg { flex: none; width: 1rem; color: var(--mist-subtle); }
+.live-address > :nth-child(4) { flex: 1; min-width: 0; padding: .3125rem .75rem; }
+.live-page { position: relative; flex: 1; min-height: 0; overflow: hidden; container-type: inline-size; }
 
 /* The shop is a website, so it looks the same in both themes. */
 .shop { display: flex; flex-direction: column; width: 100%; height: 100%; background: #f6f1e8; color: #2b2a27; font-size: clamp(.625rem, 1.9cqw, .875rem); }
@@ -64,27 +39,10 @@
 .shop aside > i { display: block; height: 7em; margin-bottom: 1em; border-radius: .6em; background: radial-gradient(circle 2.3em, #4d7f8f 97%, transparent), #d9cdb6; }
 .shop aside > p { display: flex; justify-content: space-between; margin: .3em 0; }
 
-@keyframes live-in { from { opacity: 0; translate: 0 .75rem; } }
-@keyframes live-look { to { translate: .375rem 0; } }
-
 @media (max-width: 880px) {
   .live-board [data-slot=task-board-column]:nth-child(n + 3) { display: none; }
-  .live-library .lib-create-tile, .live-team { height: 5.5rem !important; }
-  .live-library .lib-create-grid, .live-team { gap: .25rem; }
-  .live-library .lib-create-label { padding-inline: 0; font-size: .6875rem; letter-spacing: -.02em; }
-  .live-team > span { padding: .375rem; }
-  .live-team i { zoom: .75; }
-  .live-team i + i { margin-left: -.875rem; }
-  .live-editor [data-slot=editor-keep-undo-bar] > :first-child > :last-child { display: none; }
-  .live-editor [data-slot=editor-keep-undo-bar] * { font-size: .6875rem; }
-  .live-editor [data-slot=editor-keep-undo-bar] button { padding-inline: .5rem; }
   /* The whole address fits once the arrows go. */
-  .live-browser > :first-child > svg { display: none; }
-  /* Only the places' icons fit beside two folders. */
-  .live-files { zoom: 1; }
-  .live-files > :first-child { width: 3.25rem; padding: .5rem; }
-  .live-files > :first-child > * > :not(svg) { display: none; }
+  .live-address > svg { display: none; }
   .shop header span, .shop aside { display: none; }
   .shop .shop-body { grid-template-columns: 1fr; padding: 1.25em 2em; }
-  .live-editor [data-slot=code-diff] { font-size: .6875rem; }
 }

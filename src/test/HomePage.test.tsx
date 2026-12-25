@@ -44,7 +44,8 @@ describe("the homepage", () => {
     renderHome();
     expect(screen.getByRole("heading", { level: 1, name: "The space for humans and agents" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Works with your favorite agents" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Put all your agents to work at once" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Control multiple agents on all your devices" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Bots help you orchestrate your agents automatically" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Work doesn’t have to be solo" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "You and your agents use the same tools" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Why we're building Misty" })).toBeInTheDocument();
@@ -57,34 +58,45 @@ describe("the homepage", () => {
 });
 
 describe("the tools and spaces sections", () => {
-  it("switches tools on click with one steady templated layout", () => {
+  it("marks the tool the page has scrolled to and jumps to one on click", () => {
     stubMatchMedia(() => false);
     const { root } = renderHome();
-    const tools = within(root.querySelector<HTMLElement>("#tools")!);
-    expect(tools.getByRole("tab", { name: "Editor" })).toHaveAttribute("aria-selected", "true");
-    expect(tools.getByRole("heading", { level: 3, name: /Keep or undo every edit/ })).toBeInTheDocument();
+    const section = root.querySelector<HTMLElement>("#tools")!;
+    const tools = within(section);
+    expect(tools.getAllByRole("button", { name: /^(Browser|Changes|Files|Terminal|Simulator|Background tasks|Automations)$/ })).toHaveLength(7);
+    expect(tools.getByRole("button", { name: "Browser" })).toHaveAttribute("aria-current", "step");
+    expect(tools.getByRole("img", { name: /The Files pane/ })).toBeInTheDocument();
 
-    fireEvent.click(tools.getByRole("tab", { name: "Browser" }));
-    expect(tools.getByRole("tab", { name: "Browser" })).toHaveAttribute("aria-selected", "true");
-    expect(tools.getByRole("heading", { level: 3, name: /Browse the web with your agents/ })).toBeInTheDocument();
+    // A third of the way through is the third tool's turn.
+    const height = innerHeight * 4;
+    vi.spyOn(section, "getBoundingClientRect").mockReturnValue({ top: -innerHeight, height } as DOMRect);
+    fireEvent.scroll(window);
+    act(() => frames.flush());
+    expect(tools.getByRole("button", { name: "Files" })).toHaveAttribute("aria-current", "step");
+    expect(tools.getByRole("button", { name: "Browser" })).not.toHaveAttribute("aria-current");
 
-    fireEvent.click(tools.getByRole("tab", { name: "Calendar" }));
-    expect(tools.getByRole("tab", { name: "Calendar" })).toHaveAttribute("aria-selected", "true");
-    expect(tools.getByRole("heading", { level: 3, name: /Plan the week with your Bots/ })).toBeInTheDocument();
+    fireEvent.click(tools.getByRole("button", { name: "Terminal" }));
+    expect(scrollTo).toHaveBeenCalledWith({ top: innerHeight * (3 * (3.5 / 7) - 1), behavior: "smooth" });
   });
 
-  it("switches Space views from either the tab bar or the feature strip", () => {
+  it("marks the Space page the scroll has reached and jumps to one on click", () => {
     stubMatchMedia(() => false);
     const { root } = renderHome();
-    const spaces = within(root.querySelector<HTMLElement>("#spaces")!);
-    expect(spaces.getByRole("tab", { name: "Chat & Calls" })).toHaveAttribute("aria-selected", "true");
+    const section = root.querySelector<HTMLElement>("#spaces")!;
+    const spaces = within(section);
+    // Only the bar's own buttons: the drawn pages below them have buttons of their own.
+    expect([...section.querySelectorAll(".sp-list > li > h3 button")].map((button) => button.textContent)).toEqual(["Chat & Calls", "Tasks", "Calendar", "Memory", "Library"]);
+    expect(spaces.getByRole("button", { name: "Chat & Calls" })).toHaveAttribute("aria-current", "step");
 
-    fireEvent.click(spaces.getByRole("tab", { name: "Tasks" }));
-    expect(spaces.getByRole("tab", { name: "Tasks" })).toHaveAttribute("aria-selected", "true");
-    expect(spaces.getByRole("heading", { level: 3, name: /Send any task straight to your agent/ })).toBeInTheDocument();
+    // Half of the way through is the middle of the third page's turn, where it holds still.
+    vi.spyOn(section, "getBoundingClientRect").mockReturnValue({ top: -innerHeight, height: innerHeight * 3 } as DOMRect);
+    fireEvent.scroll(window);
+    act(() => frames.flush());
+    expect(spaces.getByRole("button", { name: "Calendar" })).toHaveAttribute("aria-current", "step");
+    expect(section.style.getPropertyValue("--slide")).toBe("2.0000");
 
-    fireEvent.click(spaces.getByRole("button", { name: /Library/ }));
-    expect(spaces.getByRole("tab", { name: "Library" })).toHaveAttribute("aria-selected", "true");
+    fireEvent.click(spaces.getByRole("button", { name: "Library" }));
+    expect(scrollTo).toHaveBeenCalledWith({ top: expect.closeTo(innerHeight * 0.8), behavior: "smooth" });
   });
 });
 

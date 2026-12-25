@@ -79,13 +79,13 @@ export function BackgroundLive() {
   );
 }
 
-const COMPUTERS = [["MacBook", Laptop, ["Claude Code", "Codex"]], ["Mac mini", HardDrive, ["Claude Code", "Antigravity", "Grok"]], ["Linux server", Server, ["Codex"]]] as const;
+const COMPUTERS = [["Laptop", Laptop, ["Claude Code", "Codex"]], ["Home computer", HardDrive, ["Claude Code", "Antigravity", "Grok"]], ["Server", Server, ["Codex"]]] as const;
 
 /** Which computer each agent runs on. */
 export function ComputersLive() {
   const [ref, tick] = useTicks<HTMLDivElement>(1600);
   return (
-    <Live says="A MacBook, a Mac mini and a Linux server, each with its own agents running on it.">
+    <Live says="A laptop, a home computer and a server, each with its own agents running on it.">
       <div ref={ref} className="live-pad">
         {COMPUTERS.map(([name, Icon, agents], index) => (
           <Surface key={name} tone={tick % 3 === index ? "active" : "card"} edge="hairline" radius="lg" className="live-row live-computer transition-colors duration-500">

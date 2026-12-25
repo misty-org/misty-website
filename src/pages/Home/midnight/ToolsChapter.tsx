@@ -1,133 +1,80 @@
-import {
-  Calendar, CheckCircle2, FileCode2, FolderOpen, GitCommitHorizontal, Globe,
-  HardDrive, History, KeyRound, Lock, Puzzle, Sparkles,
-} from "lucide-react";
-import { TabbedShowcase, type ShowcaseTab } from "./Bento";
+import type { CSSProperties, ReactNode } from "react";
+import { chatToolIcons } from "@misty/ui";
+import { CalendarClock, Smartphone, type LucideIcon } from "lucide-react";
 import { BrowserLive } from "./live/BrowserLive";
-import { WeekLive } from "./live/CalendarLive";
-import { EditorLive } from "./live/EditorLive";
-import { FilesLive } from "./live/FilesLive";
+import { AutomationsLive, SimulatorLive, TasksLive } from "./live/ToolkitLive";
+import { useScrollSteps } from "./use_scroll_steps";
 import "./tools.css";
 
-const TOOL_TABS: readonly ShowcaseTab[] = [
+interface Tool { id: string; name: string; icon: LucideIcon; title: string; body: string; view: ReactNode }
+
+/** A real capture of one of the toolkit's panes. It can't load lazily: until it slides in it counts as off screen, so it would slide in blank. */
+const pane = (name: string, alt: string) => <img src={`/screenshots/home/${name}.webp`} width={1143} height={890} fetchPriority="low" decoding="async" alt={alt} />;
+
+/** Every pane of the app's toolkit, with the glyph it has there, and the automations agents can manage, in the order the page scrolls through them. */
+const TOOLS: readonly Tool[] = [
   {
-    id: "editor",
-    name: "Editor",
-    feature: "Editor",
-    title: "Keep or undo every edit.",
-    View: EditorLive,
-    points: [
-      {
-        icon: FileCode2,
-        feature: "In-place review",
-        title: "Keep or undo every edit.",
-        body: "Agent changes land directly on disk so tests run immediately, with line-by-line review.",
-      },
-      {
-        icon: Sparkles,
-        feature: "Inline edit",
-        title: "Ask for a change on any line.",
-        body: "Select code anywhere in a file and describe the change without leaving your editor.",
-      },
-      {
-        icon: GitCommitHorizontal,
-        feature: "Git with undo",
-        title: "Look it over before you commit.",
-        body: "Inspect diffs, preview history changes, and roll back safely from a saved recovery point.",
-      },
-    ],
+    id: "browser", name: "Browser", icon: chatToolIcons.browser, title: "Browse the web with your agents.",
+    body: "Watch them work in their own tabs and take over anytime. Not on every computer yet.",
+    view: <BrowserLive />,
   },
   {
-    id: "browser",
-    name: "Browser",
-    feature: "Browser",
-    title: "Browse the web with your agents.",
-    View: BrowserLive,
-    points: [
-      {
-        icon: Globe,
-        feature: "Built-in Chromium",
-        title: "Browse alongside your agents.",
-        body: "Watch an agent test a checkout or research a page, then take over the pointer anytime.",
-      },
-      {
-        icon: KeyRound,
-        feature: "Isolated sign-ins",
-        title: "Each Bot has its own profile.",
-        body: "Per-Bot sign-ins stay sealed on your computer—never synced across accounts or devices.",
-      },
-      {
-        icon: Puzzle,
-        feature: "Chrome extensions",
-        title: "Bring the extensions you use.",
-        body: "Password managers, blockers, and everyday Chrome extensions work in your own tabs.",
-      },
-    ],
+    id: "changes", name: "Changes", icon: chatToolIcons.changes, title: "See every line an agent changed.",
+    body: "Revert what you don’t want, then commit and open a pull request.",
+    view: pane("toolkit-changes", "The Changes pane. Three files changed in the storefront project, with added lines in green and removed lines in red."),
   },
   {
-    id: "files",
-    name: "Files",
-    feature: "Files",
-    title: "Find all your files in one place.",
-    View: FilesLive,
-    points: [
-      {
-        icon: FolderOpen,
-        feature: "Every computer",
-        title: "Browse local and remote folders.",
-        body: "Open files on this computer and your other paired Misty computers from one view.",
-      },
-      {
-        icon: HardDrive,
-        feature: "Storage providers",
-        title: "Connect the drives you already use.",
-        body: "Sign in directly to Google Drive, OneDrive, Dropbox, S3, WebDAV, or SFTP with no broker.",
-      },
-      {
-        icon: Lock,
-        feature: "Explicit access",
-        title: "Agents ask before they look.",
-        body: "Every folder permission is yours to approve or revoke on the computer that holds it.",
-      },
-    ],
+    id: "files", name: "Files", icon: chatToolIcons.files, title: "Keep or undo each edit.",
+    body: "Open any file in the project, and fix the rest yourself.",
+    view: pane("toolkit-files", "The Files pane. An agent’s edits in order_summary.ts, each with Keep and Undo buttons, and Keep all above them."),
   },
   {
-    id: "calendar",
-    name: "Calendar",
-    feature: "Calendar",
-    title: "Plan the week with your Bots.",
-    View: WeekLive,
-    points: [
-      {
-        icon: Calendar,
-        feature: "Private week view",
-        title: "See your work and Bots together.",
-        body: "Scheduled Bot runs appear alongside your own week so nothing overlaps silently.",
-      },
-      {
-        icon: CheckCircle2,
-        feature: "Suggestions",
-        title: "Your Bot asks first.",
-        body: "Bots propose schedule adjustments and wait for you to accept or decline.",
-      },
-      {
-        icon: History,
-        feature: "History",
-        title: "Undo what a Bot changed.",
-        body: "Every calendar update made by a Bot is tracked with one-click undo.",
-      },
-    ],
+    id: "terminal", name: "Terminal", icon: chatToolIcons.terminal, title: "Run commands in the same project.",
+    body: "It opens in the project’s folder, ready to try what your agent built.",
+    view: pane("toolkit-terminal", "The Terminal pane. The storefront project’s seven tests, all passing."),
+  },
+  {
+    id: "simulator", name: "Simulator", icon: Smartphone, title: "Try your app on a phone.",
+    body: "Run a phone simulator beside the chat. Agents can open pages in it and take screenshots.",
+    view: <SimulatorLive />,
+  },
+  {
+    id: "tasks", name: "Background tasks", icon: chatToolIcons.tasks, title: "See what’s still running.",
+    body: "Follow every helper and command your agent started, step by step.",
+    view: <TasksLive />,
+  },
+  {
+    id: "automations", name: "Automations", icon: CalendarClock, title: "Put a job on a schedule.",
+    body: "A Bot runs it every hour, every day or every week, on the computer you pick.",
+    view: <AutomationsLive />,
   },
 ];
 
-/** Everything people and agents both work in: click-tabbed showcase with one steady layout per tool. */
+/**
+ * The tools people and agents share. The section stays in place while the page scrolls through it: the markers on the
+ * left light up in turn, and each tool's pane slides over the one before it, which hangs back.
+ * On a phone nothing is pinned, and each tool has its pane under it.
+ */
 export function ToolsChapter() {
+  const { track, active, goTo } = useScrollSteps();
   return (
-    <TabbedShowcase
-      id="tools"
-      title="You and your agents use the same tools"
-      subtitle="Switch between Editor, Browser, Files, and Calendar without juggling separate apps."
-      tabs={TOOL_TABS}
-    />
+    <section ref={track} id="tools" className="tools" aria-labelledby="tools-title" data-mist-scene style={{ "--count": TOOLS.length } as CSSProperties}>
+      <div className="tools-view">
+        <div className="mist-container tools-stage">
+          <div className="tools-side">
+            <h2 id="tools-title" className="bento-title">You and your agents use the same tools</h2>
+            <ol className="tools-list">
+              {TOOLS.map(({ id, name, icon: Icon, title, body, view }, index) => (
+                <li key={id} data-step data-active={index === active} style={{ "--i": index } as CSSProperties}>
+                  <h3><button type="button" aria-current={index === active ? "step" : undefined} onClick={() => goTo(index)}><Icon aria-hidden />{name}</button></h3>
+                  <div className="tool-words"><div><p><strong>{title}</strong> {body}</p></div></div>
+                  <div className="tool-pane" data-tool={id}><div>{view}</div></div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }

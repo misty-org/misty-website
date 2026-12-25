@@ -1,0 +1,72 @@
+.crew { padding-block: clamp(4.5rem, 8vw, 7rem) 0; }
+.crew-words { z-index: 1; display: grid; justify-items: center; gap: .875rem; text-align: center; }
+.mist-home .crew-words h2 { font-size: clamp(1.625rem, 2.6vw, 2.25rem); font-weight: 500; line-height: 1.2; letter-spacing: -.045em; text-wrap: balance; }
+.crew-words p { max-width: 36rem; color: var(--mist-text-2); font-size: 1.0625rem; line-height: 1.55; text-wrap: balance; }
+
+/* Three hills in the valley's own grays. The ground fades into the page's backdrop below the last walkers. */
+.crew-hills {
+  --ground: linear-gradient(#000 80%, transparent);
+  --hill-1: #272b32; --hill-2: #1d2026; --hill-3: #15171c;
+  /* Room above the hills for what the highest walkers say. */
+  --sky: 3.5rem;
+  position: relative; height: calc(var(--sky) + clamp(24rem, 44vw, 36rem)); margin-bottom: -3.5rem;
+  overflow: hidden; pointer-events: none; -webkit-mask-image: var(--ground); mask-image: var(--ground);
+}
+:root[data-theme="light"] .crew-hills { --hill-1: #cfd5dc; --hill-2: #bec6cf; --hill-3: #adb6c0; }
+/* `--mist-progress` goes 0 → 1 while the scene crosses the window. */
+.crew-hill { position: absolute; inset: var(--sky) 0 0; transform: translateY(calc((.5 - var(--mist-progress, .5)) * var(--speed) * 7rem)); will-change: transform; }
+.crew-hill > svg { position: absolute; top: 0; left: 50%; width: max(100%, var(--min)); height: 100%; translate: -50% 0; overflow: visible; }
+.crew-hill[data-hill="0"] > svg { fill: var(--hill-1); }
+.crew-hill[data-hill="1"] > svg { fill: var(--hill-2); }
+.crew-hill[data-hill="2"] > svg { fill: var(--hill-3); }
+.crew-hill > [data-walker] { position: absolute; top: 0; left: 0; width: var(--size); height: var(--size); line-height: 0; will-change: transform; }
+.crew-body { display: block; width: 100%; height: 100%; transform-origin: 50% 100%; }
+.crew-body svg { width: 100%; height: 100%; }
+.crew-hill > [data-talking=true] { z-index: 1; }
+
+/* What a walker says, as a chat message. It is as light as paper in both themes, and smaller and dimmer on the far hills. */
+.crew-says {
+  --nudge: var(--shift, 0px);
+  position: absolute; bottom: calc(100% + .8125em); left: 50%; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center;
+  width: var(--wide, auto); height: 2.375em; padding: 0 1em; border-radius: 1.1875em; background: var(--says); color: #17181b;
+  box-shadow: 0 .625em 1.5em -.5em rgb(0 0 0 / .4);
+  font-size: var(--say-size); font-weight: 500; line-height: 1; letter-spacing: -.012em; white-space: nowrap;
+  translate: calc(-50% + var(--nudge)) 0; transform-origin: calc(50% - var(--nudge)) calc(100% + .625em);
+  opacity: 0; scale: .7; transition: opacity .2s ease, scale .2s ease;
+}
+/* The tail stays over the walker's head when the message is nudged in from the window's edge. */
+.crew-says::after {
+  content: ""; position: absolute; top: calc(100% - .5px); left: calc(50% - var(--nudge)); width: 18px; height: 8px; margin-left: -9px;
+  background: inherit; clip-path: path("M0 0C4.5 0 6 2.2 7.2 5.2 7.8 6.8 8.2 7.6 9 7.6S10.2 6.8 10.8 5.2C12 2.2 13.5 0 18 0Z");
+}
+.crew-says > * { grid-area: 1 / 1; }
+.crew-line { transition: opacity .25s ease .12s; }
+.crew-dots { display: flex; gap: .3em; opacity: 0; transition: opacity .12s ease; }
+.crew-dots i { width: .4em; height: .4em; border-radius: 50%; background: currentColor; opacity: .3; }
+.crew-hill[data-hill="0"] { --says: #d3d6dc; --say-size: .75rem; }
+.crew-hill[data-hill="1"] { --says: #e4e6ea; --say-size: .8125rem; }
+.crew-hill[data-hill="2"] { --says: #f6f6f7; --say-size: .9375rem; }
+:root[data-theme="light"] .crew-hill { --says: #fff; }
+:root[data-theme="light"] .crew-says { box-shadow: 0 .625em 1.5em -.5em rgb(30 40 55 / .28); }
+
+[data-typing=true] > .crew-says { --nudge: 0px; width: 3.375em; }
+[data-typing=true] .crew-line { opacity: 0; transition: none; }
+[data-typing=true] .crew-dots { opacity: 1; }
+[data-typing=true] .crew-dots i { animation: crew-typing 1s ease-in-out var(--wait, 0s) infinite; }
+.crew-dots i:nth-child(2) { --wait: .14s; }
+.crew-dots i:nth-child(3) { --wait: .28s; }
+@keyframes crew-typing { 0%, 60%, 100% { opacity: .3; translate: 0 0; } 30% { opacity: .75; translate: 0 -.22em; } }
+[data-talking=true] > .crew-says {
+  opacity: 1; scale: 1;
+  /* It pops up a little past its size, then opens from the dots into the message. */
+  transition: opacity .15s ease, scale .4s cubic-bezier(.34, 1.45, .64, 1), width .38s var(--mist-ease), translate .38s var(--mist-ease), transform-origin .38s var(--mist-ease);
+}
+[data-talking=true] > .crew-says::after { transition: left .38s var(--mist-ease); }
+
+@media (max-width: 704px) {
+  .crew-hills { height: calc(var(--sky) + 21rem); }
+  .crew-hill[data-hill="2"] { --say-size: .8125rem; }
+  .crew-hill[data-hill="1"] { --say-size: .75rem; }
+  .crew-hill > [data-walker] { width: calc(var(--size) * .8); height: calc(var(--size) * .8); }
+  .crew-hill > [data-walker]:last-child { display: none; }
+}

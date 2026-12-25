@@ -1,7 +1,7 @@
 ---
 title: What Misty is
 order: 1
-updated: 2026-12-21
+updated: 2026-12-25
 description: Work with your own agents and your team in one app, on desktop and phone.
 ---
 
@@ -40,11 +40,13 @@ The rail on the left opens Misty's main places:
 | Place | What it's for |
 | --- | --- |
 | **Work** | Your workspaces, threads and Bots |
-| **Browser** | Misty's own web browser, on Mac only for now |
 | **Tasks** | Tasks, pull requests and issues |
 | **Hub** | Skills and MCP servers |
 | **Chats** | Channels, direct messages and groups |
 | **Library** | The Space's artifacts |
+
+Beside each agent's conversation, the [toolkit](/docs/using-misty/chats#the-toolkit) holds the project's changes and files, a
+terminal and, on Mac, a [browser](/docs/using-misty/browser).
 
 ## What runs where
 

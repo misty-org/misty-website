@@ -1,7 +1,7 @@
 ---
 title: Your files
 order: 7
-updated: 2026-12-21
+updated: 2026-12-25
 description: Attach files, give an agent another folder, and bring back a file it changed.
 ---
 
@@ -34,10 +34,10 @@ Permissions**.
 ## Bring back a file
 
 When an agent changes a file in a folder you gave it, Misty keeps the earlier version on your computer. Open the file's
-menu in the **Files** pane to open or restore one.
+menu in the toolkit's **Files** pane to open or restore one.
 
 Misty keeps every version from the last day, one for each hour of the last week, and one for each day of the last 30.
-**Settings › Agents › Versions** sets how much room they may take. The oldest go first.
+The oldest go first when they take up too much room.
 
 ## What stays on your computer
 

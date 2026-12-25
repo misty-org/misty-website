@@ -1,11 +1,94 @@
-/* Calm styling for the live tool previews inside the shared TabbedShowcase frame. */
+/* The toolkit: markers on the left, and on the right one pane that the page scrolls through. */
+.tools {
+  /* How much scrolling each tool gets, on top of the window the section fills. */
+  --turn: 36svh;
+  position: relative; height: calc(100svh + var(--count) * var(--turn));
+}
+.tools-view { position: sticky; top: 0; height: 100vh; height: 100svh; padding-top: var(--mist-nav-offset); }
+/* The panes are placed against this, so nothing between it and them may be positioned or transformed. */
+.tools-stage {
+  --pane-width: min(65%, (100svh - var(--mist-nav-offset) - 4rem) * 1143 / 838);
+  display: flow-root; height: 100%;
+}
+.tools-side { width: calc(100% - var(--pane-width) - clamp(2rem, 4vw, 4rem)); max-width: 25rem;
+  /* Starts level with the pane, so the headline holds still while the markers under it open and close. */
+  margin-top: max(0px, (100svh - var(--mist-nav-offset) - var(--pane-width) * 838 / 1143) / 2);
+}
+.tools-list { display: grid; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.mist-home .tools-list h3 { margin: 0; font-size: 1.0625rem; font-weight: 560; line-height: 1.35; letter-spacing: -.02em; }
+.tools-list h3 button { display: flex; align-items: center; gap: .75rem; width: 100%; padding: .4375rem 0; color: var(--mist-subtle); font: inherit; letter-spacing: inherit; text-align: left; transition: color .3s ease; }
+.tools-list h3 svg { flex: none; width: 1.125rem; height: 1.125rem; }
+.tools-list :is(h3 button:hover, [data-active=true] h3 button) { color: var(--mist-ink); }
+.tool-words { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .4s var(--mist-ease), opacity .3s ease; }
+.tool-words > div { min-height: 0; overflow: hidden; }
+.tool-words p { padding: 0 0 .625rem 1.875rem; color: var(--mist-text-2); font-size: .9375rem; line-height: 1.55; text-wrap: pretty; }
+.tool-words strong { color: var(--mist-ink); font-weight: 550; }
+[data-active=true] > .tool-words { grid-template-rows: 1fr; opacity: 1; }
+
+/* Every pane sits in the same place and clips its own content. The captures end just above a line of text they cut. */
+.tool-pane {
+  position: absolute; top: 50%; right: 0; width: var(--pane-width); aspect-ratio: 1143 / 838; overflow: hidden;
+  translate: 0 -50%; border: 1px solid var(--mist-border-strong); border-radius: 1rem;
+}
+.tools-list > li + li > .tool-pane { border-color: transparent; pointer-events: none; }
+/* `--in` goes 0 → 1 as a pane slides up at the start of its turn, `--out` as the next one covers it. */
+.tool-pane > div {
+  --in: clamp(0, var(--slide, 0) - var(--i) + 1, 1);
+  --out: clamp(0, var(--slide, 0) - var(--i), 1);
+  height: 100%; background: var(--mist-background);
+  transform: translateY(calc((1 - var(--in)) * 101% - var(--out) * 22%)); will-change: transform;
+}
+.tool-pane > div::after { content: ""; position: absolute; inset: 0; background: #000; opacity: calc(var(--out) * .5); pointer-events: none; }
+.tool-pane > div > * { height: 100%; }
+.tool-pane img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+@media (max-width: 880px) {
+  .tools { height: auto; padding-top: clamp(3.5rem, 6vw, 5.5rem); }
+  .tools-view { position: static; height: auto; padding-top: 0; }
+  .tools-stage { display: block; height: auto; }
+  .tools-side { width: auto; max-width: none; margin-top: 0; }
+  .tools-list { gap: 2.5rem; margin-top: 1.75rem; }
+  .mist-home .tools-list h3 button { padding: 0; color: var(--mist-ink); pointer-events: none; }
+  .tool-words, [data-active=true] > .tool-words { display: block; opacity: 1; }
+  .tool-words p { padding: .375rem 0 1rem; }
+  .tool-pane, .tools-list > li + li > .tool-pane { position: relative; top: auto; right: auto; width: 100%; translate: none; border-color: var(--mist-border-strong); }
+  .tool-pane:has(.live-inner) { aspect-ratio: auto; height: 29rem; }
+  .tool-pane > div { transform: none; will-change: auto; }
+  .tool-pane > div::after { display: none; }
+}
+
+/* The toolkit's panes, laid out as they are in the app. */
+.live-pane { padding: 1rem 1.25rem; overflow: hidden; }
+.live-pane-bar { display: flex; align-items: center; gap: .25rem; padding: .5rem .5rem .5rem 1.25rem; border-bottom: 1px solid var(--mist-card-border); }
+.live-pane-bar > [data-slot=badge] { margin-right: .5rem; }
+.live-steps { padding: 0 .5rem .5rem; }
+.live-steps li { opacity: 0; transition: opacity .4s ease; }
+.live-steps li[data-on=true] { opacity: 1; }
+/* The last finished task shows only where the pane is high enough for all of it. */
+.tool-pane[data-tool=tasks] > div { container-type: size; }
+.live-if-room { display: none; }
+@container (min-height: 31rem) { .live-if-room { display: flex; } }
+.live-automations { display: flex; flex-direction: column; gap: .75rem; }
+
+.live-simulator { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+/* The phone is as high as the pane allows. */
+.live-phone { display: grid; place-items: center; min-height: 0; padding: 1.25rem; container-type: size; }
+.live-phone > div { position: relative; height: 100cqh; aspect-ratio: 9 / 19; overflow: hidden; border: .4375rem solid #050506; border-radius: 2.25rem; box-shadow: 0 0 0 1px #55555b; container-type: inline-size; }
+.live-phone > div > i { position: absolute; z-index: 1; top: .5rem; left: 50%; width: 30%; height: .875rem; margin-left: -15%; border-radius: 99px; background: #050506; }
+.live-phone .shop { padding-top: 1.75rem; font-size: .6875rem; }
+.live-phone .shop header { padding: .75em 1.25em; }
+.live-phone .shop :is(header span, aside) { display: none; }
+.live-phone .shop .shop-body { grid-template-columns: 1fr; padding: 1.25em; }
+
 .live-pad { display: flex; flex-direction: column; justify-content: center; gap: .625rem; padding: 1rem; }
-.live-pad > [data-slot=editor-inline-edit-box] { padding: .75rem .875rem; }
 .live-row { display: flex; align-items: center; gap: .75rem; min-width: 0; }
 
-.live-code { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); }
-.live-code > nav { display: flex; flex-direction: column; gap: .125rem; padding: .75rem .5rem; border-right: 1px solid var(--mist-card-border); }
-.live-code > div { min-width: 0; }
+.live-changes { display: grid; grid-template-columns: 19rem minmax(0, 1fr); }
+.live-changes > :first-child { display: flex; flex-direction: column; gap: .875rem; padding: 1.125rem 1rem; border-right: 1px solid var(--mist-card-border); }
+.live-changes .live-row { gap: .5rem; }
+.live-changes .live-row > svg { flex: none; width: 1rem; color: var(--mist-subtle); }
+.live-changes > :first-child > :last-child { margin-top: auto; }
+.live-changes [data-slot=code-diff] { min-width: 0; padding-top: .75rem; font-size: .875rem; line-height: 1.8; }
 
 .live-week { padding: 1rem; }
 .live-week > section { height: 100%; zoom: .92; }
@@ -19,11 +102,12 @@
   .live-week :is([role=checkbox], [data-slot=calendar-muted-event] .tabular-nums) { display: none; }
 }
 @media (max-width: 880px) {
-  .live-code { grid-template-columns: minmax(0, 1fr); }
-  .live-code > nav { display: none; }
-  .live-code [data-slot=code-diff] { font-size: .65625rem; line-height: 1.6; }
-  .live-code [role=row] > :first-child, .live-code [role=row]:nth-last-child(-n + 2) { display: none; }
-  .live-browser .shop header, .live-browser > :first-child > :nth-child(5) { display: none; }
+  .live-changes { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); }
+  .live-changes > :first-child { gap: .625rem; padding: .875rem; border-right: 0; border-bottom: 1px solid var(--mist-card-border); }
+  .live-changes > :first-child > :last-child { display: none; }
+  .live-changes [data-slot=code-diff] { overflow: hidden; font-size: .65625rem; line-height: 1.6; }
+  .live-changes [role=row] > :first-child { display: none; }
+  .live-page .shop header { display: none; }
   .live-week [data-slot=calendar-due-strip] { display: none; }
   .live-week :is([data-slot=calendar-day-names], [data-slot=calendar-hour-grid]) { grid-template-columns: 3rem repeat(3, minmax(0, 1fr)) !important; }
   .live-week :is([data-slot=calendar-day-names], [data-slot=calendar-hour-grid]) > :nth-child(n + 5) { display: none; }

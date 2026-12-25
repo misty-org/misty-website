@@ -26,15 +26,15 @@ export const people = [
           },
           {
             engine: "codex",
-            title: "Explain Keep and Undo to me",
+            title: "Check what an agent changed",
             turns: [
               [
-                "how does keep and undo work when an agent edits my files",
-                "The edit is saved right away, so tests can run on it. You then see each change in the file and choose Keep or Undo.",
+                "how do i see what an agent changed in my files",
+                "Open Changes beside the chat. It lists every file the agent changed, with its diff.",
               ],
               [
-                "and if i'm typing in the same file?",
-                "Both get merged. You only have to choose when you and the agent changed the same lines.",
+                "and if i don't want one of them?",
+                "Revert that one and keep the rest. Then commit when you're ready.",
               ],
             ],
           },
@@ -104,12 +104,12 @@ export const people = [
             title: "Do we keep people's files?",
             turns: [
               [
-                "when i open a file from my other computer does the server keep a copy",
-                "No. It passes through the server and is never stored there.",
+                "does the server keep a copy of my project files",
+                "No. They stay on your computer unless you attach or post one.",
               ],
               [
-                "and the other computer can still say no?",
-                "Yes. Each request is for one computer, and that computer checks its own access first.",
+                "and when i add one to a space?",
+                "That one goes to the server, so the people in the Space can open it.",
               ],
               ["ok good. just wanted to be sure", "Makes sense. It's worth saying on the website too."],
             ],

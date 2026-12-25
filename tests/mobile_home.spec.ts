@@ -19,9 +19,11 @@ test("the full homepage fits phone widths", async ({ page }) => {
   }
 });
 
-test("phone visitors have a download CTA and the feature tiles", async ({ page }) => {
+test("phone visitors have a download CTA and the feature sections", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(page.locator(".mist-hero").getByRole("link", { name: "Download Misty" })).toHaveAttribute("href", "/download");
-  await page.locator(".tile").last().scrollIntoViewIfNeeded();
-  await expect(page.locator(".tile")).toHaveCount(6);
+  await page.locator(".bot-window").scrollIntoViewIfNeeded();
+  await expect(page.locator(".dev-frame")).toBeVisible();
+  await expect(page.locator(".bot-window")).toBeVisible();
+  await expect(page.locator(".sp-pane")).toHaveCount(5);
 });

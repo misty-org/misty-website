@@ -1,5 +1,5 @@
 import { CountMark, MemberGroupHeading, MemberRow, NavGroupHeading, NavRow, NavRowLabel, Text, VoiceFaces, spaceIcons } from "@misty/ui";
-import { ChevronDown, Hash } from "lucide-react";
+import { Hash } from "lucide-react";
 import { Live } from "../Bento";
 import { useTicks } from "../use_live";
 import { CallLive } from "./CallLive";
@@ -19,7 +19,6 @@ export function SpaceLive() {
     <Live says="Harbor’s Space. Its channels are on the left. Ana, Theo and Mara are in a call, with the new checkout page shared, over the launch channel. Theo asks when it goes live, Ana asks the Bot Scout, and Scout writes a draft in Ana’s message box to send. On the right are the people and Bots in the Space.">
       <div ref={ref} className="live-space">
         <div className="space-channels">
-          <div className="space-bar"><Text size="control" weight="semibold" tone="bright" className="flex-1">Harbor</Text><ChevronDown aria-hidden className="size-4" /></div>
           <NavGroupHeading name="Text channels" />
           {CHANNELS.map(([name, unread]) => (
             <NavRow key={name} still current={name === "launch"} className="gap-2.5">

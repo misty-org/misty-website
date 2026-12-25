@@ -1,65 +1,102 @@
-/* Work: clean 8/4 split for Workspace agents, then a calm full-width Bots timeline + 3-col strip. */
-.work-kind {
-  display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .875rem;
-  grid-column: 1 / -1; margin-bottom: .125rem;
+/* Work: one window that changes from device to device, then Misty's window with Bots taking turns in it. */
+/* The page scrolls 1.5 windows while the frame goes from computer to phone to tablet. */
+.dev-track { position: relative; height: 250vh; height: 250svh; }
+.dev-view { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; padding: calc(var(--mist-nav-offset) + 1rem) 0 1.75rem; }
+.dev-layout { display: flex; flex-direction: column; gap: 1.5rem; height: 100%; }
+.dev-layout > header { display: grid; justify-items: center; gap: .5rem; text-align: center; }
+.dev-lines { display: grid; }
+.dev-lines p { grid-area: 1 / 1; color: var(--mist-text-2); font-size: 1.0625rem; opacity: 0; translate: 0 .75rem; transition: opacity .3s, translate .45s var(--mist-ease); }
+.dev-lines p[data-past=true] { translate: 0 -.75rem; }
+.dev-lines p[data-on=true] { opacity: 1; translate: 0; }
+.dev-stage { display: grid; flex: 1; place-items: center; min-height: 0; }
+
+.dev-frame { width: var(--w); height: var(--h); padding: var(--bezel); border-radius: calc(var(--corner) + var(--bezel)); background: #08080a; box-shadow: 0 0 0 1px rgb(255 255 255 / .16), 0 2rem 4rem -2rem rgb(0 0 0 / .7); user-select: none; }
+.dev-screen { display: flex; position: relative; flex-direction: column; height: 100%; overflow: hidden; border-radius: var(--corner); background: var(--mist-background); }
+.dev-bar { position: relative; flex: none; height: 2.75rem; }
+.dev-bar::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: var(--mist-card-border); opacity: var(--computer); }
+.dev-bar > div { position: absolute; inset: 0; display: flex; align-items: center; gap: .5rem; padding-inline: 1.125rem; font-size: .75rem; }
+.dev-bar svg { width: 1.125rem; height: 1.125rem; }
+.dev-bar > .dev-computer { opacity: calc(var(--computer) * 3 - 2); }
+.dev-bar > .dev-phone { justify-content: space-between; padding-inline: 1.5rem; opacity: calc(var(--phone) * 3 - 2); }
+.dev-bar > .dev-tablet { opacity: calc(var(--tablet) * 3 - 2); }
+.dev-tablet > span { flex: 1; }
+.dev-computer > i { width: .6875rem; height: .6875rem; border-radius: 99px; background: var(--mist-border-strong); }
+.dev-phone > i { position: absolute; top: 1rem; left: 50%; width: .75rem; height: .75rem; margin-left: -.375rem; border-radius: 99px; background: #000; }
+.dev-computer .dev-walkers { position: absolute; inset: auto 1rem 0 17rem; height: 2rem; }
+
+.dev-shot { position: absolute; inset: 0; }
+.dev-shot > .recording, .bot-slide > .recording { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+.dev-body { display: flex; flex: 1; min-height: 0; }
+/* The sidebar keeps its width and slides out to the left as its room closes. */
+.dev-side { display: flex; flex: none; justify-content: flex-end; width: var(--side); overflow: hidden; box-shadow: inset -1px 0 var(--mist-card-border); }
+.dev-side > nav { flex: none; display: flex; flex-direction: column; gap: .875rem; width: max(15.5rem, var(--side)); padding: .875rem .625rem; }
+.dev-group { display: grid; gap: .125rem; }
+.dev-heading { padding: .125rem .5rem .25rem; color: var(--mist-subtle); font-size: .8125rem; font-weight: 550; }
+.dev-heading span { margin-left: .25rem; opacity: .7; font-weight: 400; }
+/* The colors the app gives these groups. */
+.dev-heading[data-place="Needs you"] { color: #d9705f; }
+.dev-heading[data-place=Working] { color: #d9b23c; }
+
+.dev-chat { display: flex; flex: 1; flex-direction: column; min-width: 0; padding: 0 clamp(.75rem, calc(var(--w) * .03), 1.75rem) .875rem; }
+.dev-title { display: flex; flex: none; align-items: center; gap: .625rem; height: 3rem; min-width: 0; }
+.dev-where { display: flex; flex: none; align-items: center; gap: .3125rem; color: var(--mist-subtle); font-size: .75rem; white-space: nowrap; }
+.dev-where svg { width: .875rem; }
+.dev-thread { display: flex; flex: 1; flex-direction: column; gap: .875rem; min-height: 0; padding-top: .5rem; overflow: hidden; }
+.dev-thread > * { flex: none; }
+.dev-chat .live-composer { align-items: center; }
+.dev-chat .live-composer > svg { color: var(--mist-subtle); }
+.dev-approve { display: grid; gap: .375rem; max-width: 26rem; padding: .875rem; border-color: color-mix(in srgb, var(--tone-waiting) 45%, transparent) !important; }
+.dev-approve > div { display: flex; gap: .375rem; margin-top: .375rem; }
+.dev-approve [data-tap] { position: relative; transition: scale .2s; }
+.dev-approve [data-tap=true] { scale: .94; }
+.dev-approve [data-tap=true]::after { content: ""; position: absolute; top: 50%; left: 50%; width: 2.5rem; height: 2.5rem; margin: -1.25rem; border-radius: 99px; background: rgb(130 130 140 / .55); animation: dev-tap .3s ease-out both; }
+
+.mist-home .bot-section { padding-block: clamp(4rem, 8vw, 7rem) 0; }
+.bot-section .tpl-head { justify-items: center; text-align: center; }
+.bot-section .tpl-lead { max-width: 46rem; text-wrap: balance; }
+.mist-home .bot-section .bento-title { max-width: none; }
+/* Misty's window: the bar, the sidebar and two chats side by side. */
+.bot-window { display: grid; grid-template: 2.75rem minmax(0, 1fr) / 14.5rem repeat(2, minmax(0, 1fr)); height: 42.25rem; margin-top: 2rem; overflow: hidden; border-radius: .875rem; background: var(--mist-background); box-shadow: 0 0 0 1px var(--mist-border-strong), 0 2rem 4rem -2rem rgb(0 0 0 / .65); user-select: none; }
+.bot-bar { position: relative; grid-column: 1 / -1; display: flex; align-items: center; gap: .5rem; padding-inline: 1.125rem; border-bottom: 1px solid var(--mist-card-border); }
+.bot-bar .dev-walkers { right: 2rem; left: 14.5rem; }
+.bot-window > nav { display: flex; flex-direction: column; gap: .875rem; min-height: 0; padding: .875rem .625rem; }
+.bot-slot { position: relative; min-width: 0; overflow: hidden; border-left: 1px solid var(--mist-card-border); }
+.bot-slide { position: absolute; inset: 0; background: var(--mist-background); }
+.bot-slide:not([data-old=true]) { animation: bot-slide .8s cubic-bezier(.3, .8, .2, 1) both; }
+.bot-slide[data-old=true] { animation: bot-leave .8s cubic-bezier(.3, .8, .2, 1) both; }
+.bot-pane { display: flex; flex-direction: column; height: 100%; }
+.bot-stream { flex: 1; min-height: 0; padding-top: .25rem; overflow: hidden; }
+.bot-tasks { margin-top: .625rem; }
+.bot-tasks .misty-turn-task-text { flex: 1; }
+.bot-task { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.bot-worker { display: inline-flex; flex: none; align-items: center; gap: .375rem; color: var(--mist-subtle); font-size: .8125rem; }
+
+.bot-worker b { font-weight: 400; }
+/* The homepage's own headline styles must not reach the app's. */
+.mist-home .bot-pane h1 { font-size: 1rem; font-weight: 600; line-height: 1.5; letter-spacing: -.01em; }
+.bot-dock { padding: 0 .875rem .875rem; }
+.bot-report { display: grid; gap: .75rem; margin-top: .75rem; padding: .875rem; }
+.bot-report > div { display: grid; gap: .25rem; }
+.bot-report [data-slot=section-heading], .bot-report > div > :first-child { min-height: 0; height: auto; padding: 0; }
+.bot-needs { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .5rem .5rem .5rem .75rem; }
+
+.dev-in { animation: dev-in .45s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes dev-in { from { opacity: 0; translate: 0 .5rem; } }
+@keyframes dev-tap { from { opacity: 0; scale: 1.6; } }
+
+@keyframes bot-slide { from { translate: 100% 0; } }
+@keyframes bot-leave { to { translate: -22% 0; opacity: .4; visibility: hidden; } }
+
+@media (max-width: 1100px) {
+  .bot-window { grid-template-columns: 14.5rem minmax(0, 1fr); }
+  .bot-slot + .bot-slot { display: none; }
+  .bot-slide > .recording { object-fit: contain; }
 }
-.mist-home .work-kind h3 { margin: 0; color: var(--mist-ink); font-size: 1.0625rem; font-weight: 600; letter-spacing: -.02em; }
-.mist-home .work-kind p { color: var(--mist-text-2); font-size: .9375rem; }
-
-[data-at=agents] { grid-column: span 8; grid-row: span 2; }
-:is([data-at=background], [data-at=computers]) { grid-column: span 4; }
-#work .tile > .tile-body { height: 14.75rem; padding: 0; }
-#work .tile[data-at=agents] > .tile-body { height: auto; min-height: 0; }
-
-.work-bots { grid-column: 1 / -1; display: grid; gap: .875rem; margin-top: 2.25rem; }
-.work-bots > .tpl-strip { margin-top: 0; }
-#work .tile[data-at=bots] > .tile-body { height: 18.5rem; }
-
-.live-work { display: grid; grid-template: minmax(0, 1fr) / 15.5rem minmax(0, 1fr); }
-.live-work > * { min-width: 0; min-height: 0; }
-.live-work > nav { display: flex; flex-direction: column; gap: .125rem; padding: .875rem .625rem; border-right: 1px solid var(--mist-card-border); }
-/* The chat starts at the top and its message box stays at the bottom. */
-.live-turn { display: flex; flex-direction: column; gap: .75rem; padding: 1.125rem 1.5rem; overflow: hidden; }
-.live-turn > * { flex: none; }
-.live-turn .live-ask { max-width: 80%; }
-.live-turn > [data-glide=composer] { margin-top: auto; }
-
-.live-running { flex: 0 1 3rem; }
-.live-running + .live-running { border-top: 1px solid var(--mist-card-border); }
-.live-computer { flex: 0 1 3.25rem; min-height: 0; padding-inline: .875rem; }
-
-/* A Bot's day: its job, the line it walks along, and how the last run went. */
-.live-day { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)) auto; padding: .5rem 1.5rem 1rem; }
-.live-job, .live-hours { display: grid; grid-template-columns: 11rem minmax(0, 1fr) 10.5rem; align-items: center; gap: 1.75rem; }
-.live-job + .live-job { border-top: 1px solid var(--mist-card-border); }
-.live-job > .grid { gap: .125rem; }
-.live-line { position: relative; height: 3.25rem; border-bottom: 2px solid var(--mist-card-border); }
-.live-line > i { position: absolute; bottom: -.3125rem; width: .5rem; height: .5rem; margin-left: -.25rem; border-radius: 99px; background: var(--mist-border-strong); }
-.live-line > i[data-done=true] { background: var(--mist-ink); }
-.live-line > span { position: absolute; bottom: .25rem; left: var(--now); translate: -50% 0; line-height: 0; }
-.live-result { display: flex; align-items: center; gap: .5rem; opacity: 0; }
-.live-result[data-on=true] { opacity: 1; }
-.live-hours > div { display: flex; justify-content: space-between; margin-inline: -1rem; }
-
-@media (max-width: 1160px) {
-  .live-work { grid-template-columns: 13rem minmax(0, 1fr); }
-  .live-turn > :is([data-glide=first], [data-glide=reason]) { display: none; }
-  .live-job, .live-hours { grid-template-columns: 9rem minmax(0, 1fr); gap: 1.25rem; }
-  .live-result, .live-hours > :last-child { display: none; }
-}
-@media (max-width: 880px) {
-  .work-bots { margin-top: 1.5rem; }
-  #work .tile > .tile-body { height: auto; }
-  #work .tile[data-at=agents] > .tile-body { flex: none; height: 24rem; }
-  #work .tile[data-at=bots] > .tile-body { height: 19rem; }
-  .live-work { grid-template-columns: minmax(0, 1fr); }
-  .live-work > nav, .live-turn .misty-tool-row-dim, .live-turn > [data-glide=composer] { display: none; }
-  .live-turn { padding: 1rem; }
-  .live-day { padding-inline: 1rem; }
-  .live-job { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 0; padding-inline: .5rem; }
-  .live-job > .grid { grid-template-columns: auto 1fr; gap: 0 .5rem; align-items: baseline; }
-  .live-job > .grid > :last-child { display: none; }
-  .live-hours { grid-template-columns: minmax(0, 1fr); }
-  .live-hours > span { display: none; }
-  .live-hours > div { margin-inline: 0; }
+@media (max-width: 720px) {
+  .bot-window { grid-template-columns: minmax(0, 1fr); height: 48rem; }
+  .bot-worker b { display: none; }
+  .bot-bar .dev-walkers { left: 5rem; }
+  .bot-window > nav { display: none; }
+  .bot-slot { border-left: 0; }
 }

@@ -1,7 +1,7 @@
 ---
 title: Working with an agent
 order: 2
-updated: 2026-12-21
+updated: 2026-12-25
 description: Start a conversation in a workspace, choose how much the agent may do, and review its work.
 ---
 
@@ -48,7 +48,7 @@ engine's context is, and what the agent made and changed.
 
 - **Changes** (⇧⌘D): every file the agent changed, with its diff. You can revert a change, commit, push and open a pull
   request.
-- **Browser** (⇧⌘B): a page beside the conversation. See [Browser](/docs/using-misty/browser).
+- **Browser** (⇧⌘B): your tabs and the pages your agents open, on Mac only for now. See [Browser](/docs/using-misty/browser).
 - **Files** (⇧⌘F): the workspace's files and any other folders you gave the agent.
 - **Terminal** (⌘J): a shell in the workspace.
 - **Background tasks**: what the agent left running, with **Stop** beside each.

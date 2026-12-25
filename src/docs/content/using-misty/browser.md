@@ -1,26 +1,30 @@
 ---
 title: Browser
 order: 8
-updated: 2026-12-21
-description: Browse the web in Misty, and let your agents use it with you.
+updated: 2026-12-25
+description: Browse the web beside a conversation, together with your agents.
 ---
 
 # Browser
 
-Misty has its own web browser, built on Chromium. Open **Browser** in the rail to browse yourself, or the **Browser**
-pane (⇧⌘B) to have a page beside an agent's conversation.
+Misty has its own web browser, built on Chromium.
+
+The browser is a pane in the [toolkit](/docs/using-misty/chats#the-toolkit), beside an agent's conversation. Open it with
+**Browser** (⇧⌘B). Each page you open is its own tab in the toolkit, next to the pages that conversation's agents open.
 
 > [!NOTE]
-> The Browser is on Mac only for now. On Windows, Misty opens links in your usual browser, and agents can't browse in
+> The browser is on Mac only for now. On Windows, Misty opens links in your usual browser, and agents can't browse in
 > Misty.
 
 ## Your own browsing
 
-The Browser has tabs, private tabs, tab groups, favorites, bookmarks, history and downloads.
+The browser has tabs, private tabs, tab groups, favorites, bookmarks, history, downloads and developer tools.
 
-- **Profiles** keep separate sign-ins apart, such as one for work and one for testing. Make one from the Browser menu
+- **Tabs** open with **+**, then **Browser**. Right-click one to group it, rename it, mute it or add it to your favorites.
+  **Hide browser tabs** puts them all away without closing them. Your tabs are the same beside every conversation.
+- **Profiles** keep separate sign-ins apart, such as one for work and one for testing. Make one from the browser menu
   with **New profile…**.
-- **Extensions** come from the Chrome Web Store. Open **Extensions** in the Browser menu.
+- **Extensions** come from the Chrome Web Store. Open **Extensions** in the browser menu.
 - **Import cookies…** brings sign-ins over from another browser on this computer.
 - **Clear browsing data…** removes history, cookies and cached files.
 
@@ -39,5 +43,5 @@ the page yourself, for example to sign in.
 
 ## What leaves your computer
 
-The Browser runs on your computer, and its history and sign-ins stay there. When an agent reads a page, the page goes to
+The browser runs on your computer, and its history and sign-ins stay there. When an agent reads a page, the page goes to
 the engine's maker as part of the agent's work.

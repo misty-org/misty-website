@@ -1,4 +1,83 @@
-/* Calm styling for SpaceLive and Devices inside the shared TabbedShowcase frame. */
+/* One Space: a centered headline, the line for the page that shows, the pages' names, and a window whose pages slide sideways. */
+.sp-track { position: relative; height: calc(100svh + var(--count) * 40svh); }
+.sp-view { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; padding: calc(var(--mist-nav-offset) + 1rem) 0 2rem; }
+.sp-layout {
+  /* The window has the shape of the recordings that go in it. It is as wide as its height leaves room for. */
+  --shape: 2280 / 1200;
+  --window: min(100%, (100svh - var(--mist-nav-offset) - 12.75rem) * var(--shape));
+  display: grid; grid-template: auto auto 2.75rem auto / minmax(0, 1fr) repeat(var(--count), var(--tab, 8.25rem)) minmax(0, 1fr);
+  align-content: center; height: 100%;
+}
+.mist-home .sp-layout > h2 { grid-area: 1 / 1 / 2 / -1; max-width: none; text-align: center; }
+/* The list's parts sit in the window's own grid: words under the headline, names in the bar, pages below it. */
+.sp-list, .sp-list > li { display: contents; }
+.mist-home .sp-words {
+  grid-area: 2 / 1 / 3 / -1; margin: .5rem 0 1.125rem; color: var(--mist-text-2); font-size: 1.0625rem; line-height: 1.5; text-align: center;
+  opacity: 0; translate: 0 .75rem; transition: opacity .3s, translate .45s var(--mist-ease);
+}
+.mist-home .sp-words strong { color: var(--mist-ink); font-weight: 550; }
+.mist-home [data-past=true] > .sp-words { translate: 0 -.75rem; }
+.mist-home [data-active=true] > .sp-words { opacity: 1; translate: 0; }
+
+.sp-bar { grid-area: 3 / 2 / 4 / -2; margin-inline: -.25rem; border-radius: .875rem; background: var(--mist-background); box-shadow: 0 0 0 1px var(--mist-border-strong); }
+.sp-window, .sp-pane { grid-area: 4 / 1 / 5 / -1; justify-self: center; width: var(--window); aspect-ratio: var(--shape); margin-top: 1rem; border-radius: 1rem; }
+.sp-window { background: var(--mist-background); box-shadow: 0 0 0 1px var(--mist-border-strong), 0 2rem 4rem -2rem rgb(0 0 0 / .65); }
+/* The highlight moves with the pages. */
+.sp-pill { grid-area: 3 / 2 / 4 / 3; margin: .25rem .125rem; border-radius: .625rem; background: color-mix(in srgb, var(--mist-ink) 9%, transparent); transform: translateX(calc(var(--slide, 0) * (100% + .25rem))); will-change: transform; }
+.mist-home .sp-list h3 { z-index: 1; grid-row: 3; grid-column: calc(var(--i) + 2); margin: 0; font-size: .875rem; font-weight: 550; letter-spacing: -.015em; }
+.sp-list h3 button { display: flex; align-items: center; justify-content: center; gap: .4375rem; width: 100%; height: 100%; color: var(--mist-subtle); font: inherit; letter-spacing: inherit; white-space: nowrap; transition: color .3s ease; }
+.sp-list h3 svg { flex: none; width: 1rem; height: 1rem; }
+.sp-list :is(h3 button:hover, [data-active=true] h3 button) { color: var(--mist-ink); }
+
+.sp-pane { container: sp-pane / inline-size; position: relative; min-height: 0; overflow: hidden; pointer-events: none; }
+/* `--in` goes 0 → 1 as a page slides in from the right, `--out` as the next one covers it. Once covered it leaves the window, so its clip stops playing. */
+.sp-pane > div {
+  --in: clamp(0, var(--slide, 0) - var(--i) + 1, 1);
+  --out: clamp(0, var(--slide, 0) - var(--i), 1);
+  height: 100%; background: var(--mist-background); box-shadow: -1px 0 var(--mist-card-border);
+  transform: translateX(calc((1 - var(--in)) * 101% - var(--out) * 22% - clamp(0, (var(--out) - .999) * 1000, 1) * 80%)); will-change: transform;
+}
+.sp-pane .recording { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sp-pane > div::after { content: ""; position: absolute; inset: 0; background: #000; opacity: calc(var(--out) * .5); }
+.sp-pane > div > * { height: 100%; }
+.sp-pane[data-page=tasks] > div { padding: 1.25rem; }
+
+/* A list on the left and what is open in it on the right. */
+.live-split { display: grid; grid-template-columns: 20rem minmax(0, 1fr); overflow: hidden; }
+.live-split > * { min-width: 0; min-height: 0; }
+.live-split > :first-child { border-right: 1px solid var(--mist-card-border); }
+
+.live-notes { display: grid; align-content: start; gap: .5rem; padding: 1.125rem 1rem; }
+.live-notes > :first-child { padding: 0 .25rem .25rem; }
+.live-note { display: flex; align-items: center; gap: .625rem; padding: .5625rem .75rem; }
+.live-shared { display: flex; flex: none; align-items: center; gap: .3125rem; animation: sp-in .5s ease both; }
+.live-shared svg { width: .8125rem; height: .8125rem; }
+@keyframes sp-in { from { opacity: 0; } }
+.live-talk { display: flex; flex-direction: column; gap: 1rem; width: 100%; max-width: 44rem; margin-inline: auto; padding: 1.125rem 1.5rem 1.25rem; }
+.live-talk > * { flex: none; }
+.live-talk > .live-composer { margin-top: auto; align-items: center; }
+.live-talk > .live-composer > svg { color: var(--mist-subtle); }
+
+.live-library > nav { display: flex; flex-direction: column; gap: .25rem; padding: .875rem .75rem; }
+.live-file { gap: .75rem; height: auto; padding-block: .5rem; }
+.live-library .lib-type-icon { width: 2rem; height: 2rem; }
+.live-library .lib-type-icon svg { width: 1.125rem; height: 1.125rem; }
+.live-in { display: flex; gap: .25rem; }
+.live-doc { width: 100%; max-width: 40rem; margin-inline: auto; padding: clamp(1.25rem, 5vh, 2.75rem) 2rem 1rem; color: var(--mist-text-2); font-size: 1rem; line-height: 1.65; }
+.mist-home .live-doc :is(h4, h5) { margin: 0 0 .625rem; color: var(--mist-ink); font-size: 1.125rem; font-weight: 600; line-height: 1.3; letter-spacing: -.02em; }
+.mist-home .live-doc h4 { font-size: 1.625rem; letter-spacing: -.03em; }
+.mist-home .live-doc p { margin: 0 0 1.125rem; }
+.mist-home .live-doc ul { display: grid; gap: .5rem; margin: 0 0 1.75rem; padding: 0; list-style: none; }
+.live-doc li { display: flex; align-items: center; gap: .625rem; }
+.live-doc li > i { display: grid; place-items: center; width: 1.125rem; height: 1.125rem; border: 1px solid var(--mist-border-strong); border-radius: .3125rem; color: transparent; transition: background-color .3s, color .3s; }
+.live-doc li > i svg { width: .75rem; height: .75rem; stroke-width: 3; }
+.live-doc li[data-done=true] > i { border-color: transparent; background: #3f7d5a; color: #fff; }
+/* Room above for the name at the cursor. */
+.mist-home .live-doc .live-writing { margin-top: 1.75rem; color: var(--mist-ink); }
+.live-writing > i { position: relative; display: inline-block; width: 0; height: 1.1em; vertical-align: text-bottom; font-style: normal; }
+.live-writing > i::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 2px; background: var(--who); }
+.live-writing b { position: absolute; bottom: 100%; left: 0; padding: .1875rem .4375rem; border-radius: .375rem .375rem .375rem 0; background: var(--who); color: #0e0f12; font-size: .6875rem; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+
 .live-space {
   display: grid; grid-template-columns: 14rem minmax(0, 1fr) 13.5rem; overflow: hidden;
 }
@@ -6,21 +85,21 @@
 .live-space > * + * { border-left: 1px solid var(--mist-card-border); }
 .space-channels, .space-people { gap: .125rem; padding: 0 .625rem .75rem; }
 .space-channels > [data-slot=nav-row] ~ :not([data-slot=nav-row]) { margin-top: .75rem; }
-.space-people { padding-top: .75rem; }
+.space-channels, .space-people { padding-top: .75rem; }
 .space-bar { display: flex; flex: none; align-items: center; gap: .625rem; height: 3rem; padding-inline: .625rem; color: var(--mist-subtle); }
 .space-main > .space-bar { padding-inline: 1.25rem; }
 
-.live-call { display: flex; flex: none; flex-direction: column; height: 17.5rem; padding: 0 1.25rem .75rem; border-bottom: 1px solid var(--mist-card-border); }
+.live-call { display: flex; flex: none; flex-direction: column; height: min(17.5rem, 50%); padding: 0 1.25rem .75rem; border-bottom: 1px solid var(--mist-card-border); }
 .live-call [data-slot=call-stage] { grid-template: minmax(0, 1fr) / minmax(0, 1fr) 9.5rem; }
 .live-call [data-slot=call-stage-tiles] { flex-direction: column; overflow: hidden; }
 .live-call [data-slot=call-stage-tiles] > * { flex: 1; width: 100%; min-height: 0; aspect-ratio: auto; }
 .live-call [data-slot=call-stage-focus] > * { container-type: inline-size; }
 
 .live-chat { display: flex; flex: 1; flex-direction: column; min-height: 0; padding: 0 1.25rem 1rem; }
-.live-messages { display: flex; flex: 1; flex-direction: column; justify-content: flex-end; min-height: 0; overflow: hidden; }
+.live-messages { display: flex; flex: 1; flex-direction: column; justify-content: flex-end; min-height: 0; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 1.25rem); mask-image: linear-gradient(transparent, #000 1.25rem); }
 .live-messages > * { flex: none; }
 
-/* An iPad and an iPhone side by side, crisp static posters inside the showcase frame. */
+/* A tablet and a phone side by side, crisp static posters inside the showcase frame. */
 .devices { display: flex; align-items: flex-end; justify-content: center; gap: 1.25rem; }
 .devices > * { container-type: inline-size; }
 .devices > [data-device=tablet] { width: 71%; --bezel: 2.6cqw; --corner: 2.4cqw; }
@@ -28,7 +107,7 @@
 .devices span { display: block; padding: var(--bezel); border-radius: calc(var(--corner) + var(--bezel)); background: #050506; box-shadow: inset 0 0 0 1px #55555b; }
 .devices .recording { display: block; width: 100%; height: auto; border-radius: var(--corner); }
 
-@media (max-width: 1160px) {
+@container sp-pane (max-width: 62rem) {
   .live-space { grid-template-columns: 12.5rem minmax(0, 1fr); }
   .space-people { display: none !important; }
 }
@@ -41,4 +120,44 @@
   .live-call [data-slot=call-stage-tiles] { flex-direction: row; }
   .live-call [data-slot=call-stage-tiles] > * { width: 0; height: 5rem; }
   .live-chat { padding: 0 .75rem .75rem; }
+}
+
+@media (max-width: 1000px) {
+  .live-split { grid-template-columns: 17rem minmax(0, 1fr); }
+}
+@media (max-width: 880px) {
+  .sp-track { height: auto; padding-top: clamp(3.5rem, 6vw, 5.5rem); }
+  .sp-view { position: static; height: auto; padding: 0; overflow: visible; }
+  .sp-layout, .sp-list > li { display: block; height: auto; }
+  .mist-home .sp-layout > h2 { text-align: left; }
+  .sp-window, .sp-bar, .sp-pill { display: none; }
+  .sp-list { display: grid; gap: 2.5rem; margin: 1.75rem 0 0; padding: 0; list-style: none; }
+  .mist-home .sp-list h3 { font-size: 1.0625rem; }
+  .sp-list h3 button { justify-content: flex-start; gap: .75rem; height: auto; color: var(--mist-ink); pointer-events: none; }
+  .sp-list h3 svg { width: 1.125rem; height: 1.125rem; }
+  .mist-home .sp-list > li > .sp-words { margin: .375rem 0 1rem; font-size: .9375rem; text-align: left; opacity: 1; translate: none; }
+  .sp-pane { justify-self: stretch; width: 100%; height: 29rem; margin: 0; aspect-ratio: auto; border: 1px solid var(--mist-border-strong); border-radius: 1rem; }
+  .sp-pane:has(.recording) { height: auto; aspect-ratio: var(--shape); }
+  .sp-pane > div { transform: none; will-change: auto; }
+  .sp-pane > div::after { display: none; }
+  .live-split { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); }
+  .live-split > :first-child { border-right: 0; border-bottom: 1px solid var(--mist-card-border); }
+  .sp-pane[data-page=tasks] > div { padding: .625rem; }
+  /* Only what fits: the notes the story needs, and the lines people are writing. */
+  .live-notes { padding: .875rem .875rem 1rem; }
+  .live-note:is(:nth-child(2), :nth-child(4), :nth-child(5)), .live-talk > :is(:first-child, .live-composer) { display: none; }
+  .live-talk { gap: .75rem; padding: 1rem; }
+  .live-library > nav { gap: 0; padding: .5rem; }
+  .live-file { padding-block: .3125rem; }
+  .live-file .grid > .text-caption, .mist-home .live-doc > :is(ul, h5, h4 + p) { display: none; }
+  .live-library .lib-type-icon { width: 1.75rem; height: 1.75rem; }
+  .live-doc { padding: 1rem 1.25rem; }
+}
+/* In a short window the shared screen gets the whole call, only the newest message shows, and the doc skips its first line. */
+@media (max-height: 740px) and (min-width: 881px) {
+  .live-call [data-slot=call-stage] { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+  .live-call [data-slot=call-stage-tiles], .live-messages > :not(:last-child) { display: none; }
+  .live-call { height: 45%; }
+  .live-doc { padding-top: 1.25rem; }
+  .mist-home .live-doc > h4 + p { display: none; }
 }

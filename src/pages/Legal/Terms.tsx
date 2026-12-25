@@ -119,7 +119,7 @@ const sections: LegalSectionDef[] = [
         <p>
           Misty includes AI features, such as chat and agents
           that can read and change files, run commands, work on web pages in
-          Misty's Browser, use the apps and MCP servers you connect, and, if you allow
+          Misty's browser, use the apps and MCP servers you connect, and, if you allow
           it, use your computer's screen, keyboard, and mouse. Misty hosts no
           model. Agents run on your computer, on AI that is your own: an AI
           tool such as Claude Code or Codex signed in with your own account, a

@@ -7,7 +7,7 @@ export function HeroSpace() {
     <div className="mist-container hero-video">
       <Recording
         name="hero-mac" width={1920} height={1022}
-        alt="Misty on a Mac. Ana asks Claude Code to show shipping before people pay. It edits three files, runs the tests, and the changes open beside the chat."
+        alt="Misty on a computer. Ana asks Claude Code to show shipping before people pay. It edits three files, runs the tests, and the changes open beside the chat."
       />
     </div>
   );

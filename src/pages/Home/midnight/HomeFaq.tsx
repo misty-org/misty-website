@@ -26,7 +26,7 @@ const START: Faq[] = [
   },
   {
     q: "Which computers does Misty run on?",
-    a: "Mac and Windows. Misty's own browser is on Mac only for now.",
+    a: "Laptops and desktops. The download page lists the systems it supports today. The browser beside your chats isn't on all of them yet.",
   },
 ];
 const TRUST: Faq[] = [

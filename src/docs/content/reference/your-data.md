@@ -1,7 +1,7 @@
 ---
 title: Your data
 order: 3
-updated: 2026-12-21
+updated: 2026-12-25
 description: What Misty keeps on your computer and on the server, and how to get a copy or delete your account.
 ---
 
@@ -17,7 +17,7 @@ This page explains what Misty stores, where, and how to remove it. The
   [Account security](/docs/using-misty/account-security).
 - **Your agent conversations.** They stay on the computer they run on.
 - **Your files.** Workspace folders, uncommitted changes, terminals, and the earlier versions of files an agent changed.
-- **The Browser's data:** history, bookmarks, cookies, sign-ins and extensions, for each profile.
+- **The browser's data:** history, bookmarks, cookies, sign-ins and extensions, for each profile.
 
 Misty keeps its own data in a `.misty` folder in your home folder.
 

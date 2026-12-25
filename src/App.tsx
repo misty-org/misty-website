@@ -91,7 +91,7 @@ export default function App() {
     const title = handle?.title ?? "Misty | The space for humans and agents";
     const description =
       handle?.description ??
-      "Chat, files and apps, all shared between you, your friends and your agents.";
+      "Chat, calls, tasks and documents, shared between you, your friends and your agents.";
     const canonicalUrl = new URL(
       location.pathname,
       SITE_URL,
