@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mockup: Work, Bots, tools, Spaces</title>
+<!-- A rough mockup of the homepage's order and its linking animation. Gray blocks stand in for captures not taken yet. -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html { background: #0f0f11; color: #f4f4f5; font-family: Inter, "Inter Variable", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { overflow-x: clip; background: linear-gradient(#121215, #0d0f13 45%, #1a1d21); }
+  h1, h2 { font-weight: 600; letter-spacing: -.05em; line-height: 1.02; text-align: center; text-wrap: balance; }
+  h1 { font-size: clamp(2.5rem, 6.4vw, 5.25rem); padding: 22vh 1.25rem 4vh; }
+  .stage { position: relative; }
+  .view { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  .caps { position: absolute; inset: clamp(3.5rem, 9vh, 6rem) 1.25rem auto; height: 6rem; }
+  .caps h2 { position: absolute; inset: 0; font-size: clamp(1.75rem, 4.4vw, 3.5rem); opacity: 0; }
+  .set { position: absolute; left: 50%; transform-origin: 0 0; }
+  .set > * { position: absolute; left: 0; top: 0; transform-origin: 0 0; opacity: 0; will-change: transform, opacity; }
+  .frame { overflow: hidden; border: 1px solid #ffffff24; border-radius: 14px; background: #101012; box-shadow: 0 30px 70px #0009; }
+  .frame img { display: block; width: 100%; }
+
+  .list { width: 360px; padding: 8px; border: 1px solid #ffffff24; border-radius: 16px; background: #1b1c1f; box-shadow: 0 30px 70px #0009; }
+  .list div { display: flex; align-items: center; gap: 10px; padding: 11px 12px; font-size: 14px; }
+  .list i { width: 9px; height: 9px; border-radius: 50%; background: #6fcf97; animation: beat 1.4s infinite; }
+  .list .ask i { background: #e8b64c; }
+  .list span { margin-left: auto; color: #a3a3aa; font-size: 13px; }
+  @keyframes beat { 50% { opacity: .3; } }
+  .phone { width: 260px; padding: 7px; border-radius: 42px; background: #050506; box-shadow: inset 0 0 0 1px #55555b, 0 30px 60px #000a; }
+  .phone img { display: block; width: 100%; border-radius: 36px; }
+  .wire { height: 2px; width: 100px; background: repeating-linear-gradient(90deg, #f4f4f5 0 6px, transparent 6px 14px); animation: run .8s linear infinite; }
+  @keyframes run { to { background-position: 14px 0; } }
+
+  .panel { width: 560px; height: 480px; }
+  .panel > div { position: absolute; inset: 44px 0 0; border-top: 1px solid #ffffff1a; }
+  .chip { display: flex; align-items: center; gap: 8px; width: 116px; height: 34px; padding: 0 11px; border-radius: 9px; background: #2b2c30; font-size: 14px; font-weight: 500; white-space: nowrap; }
+  .chip svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .chip span { position: relative; }
+  .chip b { position: absolute; left: 0; font-weight: 600; opacity: 0; }
+
+  .bot { width: 120px; height: 120px; }
+  .bot svg { width: 100%; height: 100%; overflow: visible; }
+  .job { width: 300px; text-align: center; font-size: 22px; font-weight: 600; letter-spacing: -.03em; }
+
+  .card { width: 760px; height: 470px; }
+  .card > .in { position: absolute; inset: 50px 0 0; display: flex; border-top: 1px solid #ffffff1a; }
+  .side { flex: 0 0 170px; padding: 16px 14px; border-right: 1px solid #ffffff14; color: #b4b4ba; font-size: 13px; line-height: 2.3; }
+  .side b { color: #fff; font-weight: 500; }
+  .crop { flex: 1; overflow: hidden; }
+  .web { width: 100%; height: 100%; padding: 14px; background: #101012; }
+  .web .url { padding: 7px 14px; border-radius: 9px; background: #1e1f22; color: #a3a3aa; font-size: 13px; }
+  .web .page { display: grid; grid-template-columns: 1.3fr 1fr; gap: 26px; height: calc(100% - 46px); margin-top: 14px; padding: 26px 30px; border-radius: 9px; background: #ececee; color: #17171a; }
+  .web p { font-size: 22px; font-weight: 600; letter-spacing: -.03em; margin-bottom: 14px; }
+  .web .f { height: 34px; margin-bottom: 11px; padding: 8px 11px; border: 1px solid #c9c9ce; border-radius: 7px; background: #fff; font-size: 13px; }
+  .web .go { background: #17171a; color: #fff; text-align: center; }
+  .web .sum { border-radius: 9px; background: #dcdce0; }
+  .pics { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 1fr; gap: 12px; padding: 18px; }
+  .pics i { border-radius: 9px; background: linear-gradient(160deg, #565b62, #2b2e33); }
+  .pics i:nth-child(3n) { background: linear-gradient(200deg, #7b8087, #3a3d42); }
+  .pics i:nth-child(4n+1) { background: linear-gradient(140deg, #3a3e45, #6d7178); }
+
+  .cur { display: flex; align-items: flex-start; filter: drop-shadow(0 2px 5px #0008); }
+  .cur svg { width: 20px; height: 26px; }
+  .cur span { margin: 18px 0 0 -2px; padding: 4px 11px; border-radius: 99px; font-size: 14px; font-weight: 600; }
+
+  .rest { width: min(72.5rem, 100% - 2.5rem); margin: 0 auto; }
+  .bots-first { display: flex; justify-content: center; gap: clamp(1rem, 7vw, 7rem); padding: 4vh 0 16vh; }
+  .bots-first > div { display: grid; justify-items: center; gap: 1rem; text-align: center; font-size: clamp(.9rem, 1.6vw, 1.35rem); font-weight: 600; letter-spacing: -.03em; }
+  .bots-first svg { width: clamp(4.5rem, 10vw, 8rem); overflow: visible; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; padding: 4vh 0 24vh; }
+  .big { padding: 2.5rem 2.5rem 0; overflow: hidden; border: 1px solid #ffffff14; border-radius: 1.75rem; background: linear-gradient(#17181a, #34383d); }
+  .big h2 { max-width: 12ch; margin-bottom: 2.25rem; font-size: clamp(1.75rem, 3vw, 2.5rem); text-align: left; }
+  .big .slot { display: grid; gap: 12px; height: 20rem; padding: 18px; border: 1px solid #ffffff24; border-bottom: 0; border-radius: 1rem 1rem 0 0; background: #101012; }
+  .cols { grid-template-columns: repeat(3, 1fr); }
+  .cols div { display: grid; gap: 10px; align-content: start; color: #a3a3aa; font-size: 13px; }
+  .cols i, .doc i { display: block; height: 58px; border-radius: 9px; background: #232428; }
+  .cols i.on { background: #3a3d43; box-shadow: 0 0 0 1px #ffffff55; }
+  .doc { align-content: start; }
+  .doc i { height: 14px; }
+
+  .bar { position: fixed; z-index: 9; left: 50%; bottom: 1rem; display: flex; gap: 4px; padding: 5px; translate: -50% 0; border: 1px solid #ffffff24; border-radius: 13px; background: #1b1c1fee; box-shadow: 0 10px 30px #0008; white-space: nowrap; }
+  .bar button { padding: 8px 13px; border: 0; border-radius: 9px; background: none; color: #b4b4ba; font: 500 13px/1 inherit; font-family: inherit; cursor: pointer; }
+  .bar button[aria-pressed=true] { background: #34363b; color: #fff; }
+  .bar .play { background: #f4f4f5; color: #111; }
+  [hidden] { display: none !important; }
+  @media (max-width: 760px) {
+    .pair { grid-template-columns: 1fr; }
+    .big { padding: 1.5rem 1.5rem 0; }
+    .bar button { padding: 8px 9px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Agents that keep working</h1>
+<section class="stage" id="sync">
+  <div class="view">
+    <div class="caps"></div>
+    <div class="set">
+      <div class="frame" id="mac"><img src="/screenshots/home/work-loop-2.webp" alt="Codex waiting for an answer in Misty"></div>
+      <div class="frame" id="mac2"><img src="/screenshots/home/work-loop-1.webp" alt="A finished change in Misty"></div>
+      <div class="wire" id="wire"></div>
+      <div class="list" id="list">
+        <div><i></i>Show shipping sooner<span>Working</span></div>
+        <div class="ask"><i></i>Speed up product search<span>Needs you</span></div>
+        <div><i></i>Find why the menu stays shut<span>Working</span></div>
+      </div>
+      <div class="phone" id="phone"><img src="/screenshots/home/hero-phone.webp" alt="The same agents on an iPhone"></div>
+    </div>
+  </div>
+</section>
+
+<div class="rest" id="bots-first" hidden>
+  <h1>Bots with jobs of their own</h1>
+  <div class="bots-first"></div>
+</div>
+
+<section class="stage" id="link">
+  <div class="view">
+    <div class="caps"></div>
+    <div class="set">
+      <div class="frame" id="win"><img src="/screenshots/home/work-loop-1.webp" alt="An agent’s chat with its toolkit on the right"></div>
+      <div class="frame panel" id="panel">
+        <div><img src="/screenshots/home/toolkit-changes.webp" alt="The Changes panel"></div>
+        <div data-web></div>
+        <div><img src="/screenshots/home/toolkit-files.webp" alt="The Files panel"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rest">
+  <h1>Work together in a Space</h1>
+  <div class="pair">
+    <div class="big"><h2>Send any task to your agent.</h2><div class="slot cols">
+      <div>To do<i></i><i></i><i></i></div><div>Doing<i class="on"></i><i></i></div><div>Done<i></i><i></i><i></i></div></div></div>
+    <div class="big"><h2>Write, plan and draw together.</h2><div class="slot doc">
+      <i style="width:45%;height:30px"></i><i></i><i style="width:92%"></i><i style="width:70%"></i><i style="height:120px"></i><i style="width:85%"></i></div></div>
+  </div>
+</div>
+
+<div class="bar" role="group" aria-label="Mockup controls">
+  <button type="button" data-take="carry" aria-pressed="true">A. Bots carry the tools</button>
+  <button type="button" data-take="open" aria-pressed="false">B. Toolkit opens up</button>
+  <button type="button" class="play">Play</button>
+</div>
+
+<script>
+const $ = (q, root = document) => root.querySelector(q);
+const el = (cls, html = "") => { const e = document.createElement("div"); e.className = cls; e.innerHTML = html; return e; };
+const clamp = v => Math.max(0, Math.min(1, v));
+const ease = v => { v = clamp(v); return v * v * (3 - 2 * v); };
+const mix = (a, b, k) => a + (b - a) * k;
+const put = (e, x, y, s = 1, o = 1, r = 0) => {
+  e.style.transform = `translate(${x}px, ${y}px) scale(${s}) rotate(${r}deg)`;
+  e.style.opacity = o; e.style.visibility = o < .01 ? "hidden" : "visible";
+};
+
+/* ---- Pieces ---- */
+const eyes = (xs, y, rx, ry) => xs.map(x => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff"><animate attributeName="ry" values="${ry};${ry};.3;${ry};${ry}" keyTimes="0;.82;.88;.94;1" dur="3.6s" repeatCount="indefinite"/></ellipse>`).join("");
+const BOTS = [
+  { job: "Scout answers support", svg: `<path d="M12 2.4c5.9 0 9.6 2.8 9.6 9.6s-3.7 9.6-9.6 9.6S2.4 18.8 2.4 12 6.1 2.4 12 2.4Z" fill="#43b3a0"/>${eyes([9.4, 14.6], 12.1, 1.55, 2.8)}` },
+  { job: "Penny tracks orders", svg: `<path d="M12 3.1c1.8 0 3.1 1.7 4.9 5.1l3.6 6.8c1.9 3.6.3 6.6-3.7 6.6H7.2c-4 0-5.6-3-3.7-6.6l3.6-6.8C8.9 4.8 10.2 3.1 12 3.1Z" fill="#e84a9b"/>${eyes([9.7, 14.3], 13.6, 1.35, 2.35)}` },
+  { job: "Patch fixes small bugs", svg: `<rect x="3.1" y="2.7" width="17.8" height="18.6" rx="6.2" fill="#2e7cf6"/>${eyes([9.3, 14.7], 12.4, 2.05, 2.15)}` },
+].map(b => ({ ...b, svg: `<svg viewBox="0 0 24 24">${b.svg}</svg>` }));
+const ICONS = [
+  '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M9 10h6M12 13V7M9 17h6"/>',
+  '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/>',
+  '<path d="m6 14 1.5-2.9A2 2 0 0 1 9.2 10H20a2 2 0 0 1 1.9 2.5l-1.5 6a2 2 0 0 1-2 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.7.9l.8 1.2a2 2 0 0 0 1.7.9H18a2 2 0 0 1 2 2v2"/>',
+  '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/>',
+];
+const WEB = `<div class="web"><div class="url">storefront.test/checkout</div><div class="page"><div><p>Checkout</p><div class="f">Ana Silva</div><div class="f">12 Harbor Street</div><div class="f">Express shipping</div><div class="f go">Pay</div></div><div class="sum"></div></div></div>`;
+$("[data-web]").innerHTML = WEB;
+const cursor = (name, color, ink) => el("cur", `<svg viewBox="0 0 16 22"><path d="M1 1v15.6l3.7-3.5 2.4 5.7 2.8-1.2-2.4-5.6h5.2z" fill="${color}" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg><span style="background:${color};color:${ink}">${name}</span>`);
+
+const linkSet = $("#link .set");
+const cards = [
+  `<div class="side">storefront<br>&nbsp; cart<br>&nbsp; <b>checkout</b><br>&nbsp; search<br>&nbsp; styles</div><div class="crop"><img src="/screenshots/home/toolkit-files.webp" alt="A file with an agent’s edits, each with Keep and Undo"></div>`,
+  WEB,
+  `<div class="side"><b>This Mac</b><br>Studio PC<br>Google Drive<br>Dropbox<br>Photos</div><div class="pics">${"<i></i>".repeat(12)}</div>`,
+].map(html => el("frame card", `<div class="in">${html}</div>`));
+const bots = BOTS.map(b => el("bot", b.svg));
+const jobs = BOTS.map(b => el("job", b.job));
+const chips = [["Changes", "Editor"], ["Browser", "Browser"], ["Files", "Files"], ["Terminal", "Terminal"]]
+  .map(([a, b], i) => el("chip", `<svg viewBox="0 0 24 24">${ICONS[i]}</svg><span><u style="text-decoration:none">${a}</u><b style="top:0">${b}</b></span>`));
+const claude = cursor("Claude", "#d97757", "#1a0f0a"), you = cursor("You", "#f4f4f5", "#111");
+linkSet.append(...bots, ...cards, ...jobs, ...chips, claude, you);
+$(".bots-first").append(...BOTS.map(b => el("", b.svg + `<span>${b.job}</span>`)));
+
+/* ---- Time: each scene is a list of beats, in screens of scrolling ---- */
+const beats = list => {
+  let end = 0; const at = {};
+  for (const [name, length] of list) at[name] = [end, end += length];
+  return { total: end, k: (name, from = 0, to = 1) => u => clamp((u - mix(...at[name], from)) / (mix(...at[name], to) - mix(...at[name], from) || 1e-6)), at };
+};
+const captions = (box, list, time) => {
+  box.innerHTML = list.map(([, text]) => `<h2>${text}</h2>`).join("");
+  return u => list.forEach(([beat], i) => {
+    const from = time.at[beat][0], to = i + 1 < list.length ? time.at[list[i + 1][0]][0] : Infinity;
+    const o = Math.min(i ? clamp((u - from) / .22) : 1, clamp((to - u) / .18));
+    box.children[i].style.opacity = o;
+    box.children[i].style.transform = `translateY(${i ? (1 - clamp((u - from) / .3)) * 18 : 0}px)`;
+  });
+};
+
+let take = "carry", small = false, scenes = [];
+
+function syncScene() {
+  const time = beats([["home", .9], ["close", 1], ["phone", 1.5], ["back", 1.3]]);
+  const say = captions($("#sync .caps"), [
+    ["home", "Every project gets a workspace."], ["close", "Close the window. Your agents keep working."],
+    ["phone", "Answer them from your phone."], ["back", "Come back to everything in sync."],
+  ], time);
+  const W = small ? 360 : 1160, macW = small ? 360 : 1060, macX = (W - macW) / 2;
+  $("#mac").style.width = $("#mac2").style.width = macW + "px";
+  const ls = small ? .9 : 1.25, lx = (W - 360 * ls) / 2, ly = small ? 40 : 170;
+  return { root: $("#sync"), W, H: 590, time, draw(u) {
+    say(u);
+    const shut = ease(time.k("close", 0, .55)(u)), call = ease(time.k("phone", 0, .45)(u)), back = ease(time.k("back", 0, .6)(u));
+    // The window shrinks into the list of agents that go on without it.
+    put($("#mac"), mix(macX, lx + 90, shut), mix(0, ly, shut), mix(1, .25, shut), 1 - clamp((shut - .55) / .45));
+    const slide = small ? 0 : -230 * call * (1 - back);
+    put($("#list"), lx + slide, ly, mix(.85, 1, shut) * ls, clamp((shut - .5) / .5) * (1 - clamp(back * 2.2)));
+    const ps = small ? .62 : 1, px = small ? 100 : 750, py = small ? 215 : 0;
+    const rest = small ? [255, 60, .38] : [900, 120, .78];
+    put($("#phone"), mix(px, rest[0], back), mix(mix(py + 260, py, call), rest[1], back), mix(ps, rest[2], back), call);
+    put($("#wire"), 580, 255, 1.6, small ? 0 : clamp((call - .7) / .3) * (1 - clamp(back * 4)));
+    put($("#mac2"), mix(lx, small ? 0 : 20, back), mix(ly, 0, back), mix(.25, small ? 1 : .92, back), clamp((back - .15) / .4));
+    $("#phone").style.zIndex = 3;
+  } };
+}
+
+function linkScene() {
+  const carry = take === "carry";
+  const time = beats([["win", .7], ["lift", .9], ["use", 1.9], ["split", carry ? 1 : .01], ["bots", carry ? 1.1 : .01], ["move", 1.4], ["three", .7], ["one", 1.1], ["two", 1.1], ["last", 1.1]]);
+  const say = captions($("#link .caps"), [
+    ["win", "A toolkit built for agents"], ...(carry ? [["split", "Bots with jobs of their own"]] : []), ["move", "Tools you share with your agents"],
+    ["one", "Keep or undo every edit."], ["two", "Browse the web together."], ["last", "Find all your files in one place."],
+  ], time);
+  const W = small ? 360 : 1160, winW = small ? 360 : 1060, winX = (W - winW) / 2, winH = winW * .533;
+  $("#win").style.width = winW + "px";
+  const from = { x: winX + winW * .652, y: winH * .05, s: winW * .348 / 560 };
+  const lift = small ? { x: 2, y: 60, s: .636 } : { x: 258, y: 0, s: 1.15 };
+  const three = i => small ? { x: 62, y: i * 172, s: .34 } : { x: 25 + i * 380, y: 90, s: .46 };
+  const front = d => { const s = (small ? .474 : 1.2) * (1 - .22 * Math.min(1, Math.abs(d))); return { x: W / 2 - 380 * s + d * (small ? 330 : 900), y: small ? 90 : 0, s, o: 1 - .6 * Math.min(1, Math.abs(d)) }; };
+  const row = i => small ? { x: 60 + i * 120, y: 230, s: .68 } : { x: 330 + i * 250, y: 220, s: 1.15 };
+  const bs = small ? .62 : 1.25, chipS = small ? .92 : 1.5;
+  return { root: $("#link"), W, H: 590, time, draw(u) {
+    say(u);
+    const up = ease(time.k("lift")(u)), use = time.k("use")(u), gone = ease((carry ? time.k("split", 0, .45) : time.k("move", .3, .7))(u));
+    put($("#win"), winX, 0, 1, 1 - .92 * up - .08 * gone);
+    const p = { x: mix(from.x, lift.x, up), y: mix(from.y, lift.y, up), s: mix(from.s, lift.s, up) };
+    put($("#panel"), p.x, p.y + 30 * gone, p.s, clamp(up * 3) * (1 - gone));
+    const open = use < .36 ? 0 : use < .68 ? 1 : 2;
+    [...$("#panel").children].forEach((page, i) => page.style.visibility = up * 3 > .01 && gone < .99 && i === open ? "visible" : "hidden");
+
+    // Three tabs leave the panel, ride across on the Bots, and become the title of a whole window.
+    const come = ease(time.k("split", .15, 1)(u)), move = time.k("move")(u), solo = ease(time.k("one", 0, .55)(u));
+    const lead = ease(time.k("two", 0, .55)(u)) + ease(time.k("last", 0, .55)(u));
+    const walking = (come > 0 && come < 1) || (move > 0 && move < .6);
+    for (let i = 0; i < 4; i++) {
+      const tab = { x: p.x + (10 + i * 122) * p.s, y: p.y + 5 * p.s, s: p.s };
+      const lit = up > .3 && i === open && gone < .3;
+      chips[i].style.background = lit || gone > .3 ? "#2b2c30" : "#2b2c3000";
+      if (i === 3) { put(chips[3], tab.x, tab.y, tab.s, clamp(up * 3) * (1 - clamp(gone * 2))); continue; }
+      const t = three(i), f = front(i - lead), r = row(i);
+      const hop = walking ? Math.abs(Math.sin(u * 26 + i)) * 9 : 0;
+      const go = ease((move - (carry ? 0 : .1)) / .55), grow = ease((move - (carry ? .45 : .2)) / .5);
+      const c = { x: mix(t.x, f.x, solo), y: mix(t.y, f.y, solo), s: mix(mix(.16, t.s, grow), f.s, solo) };
+      const half = 60 * bs, under = small ? { x: 22, y: t.y + 60 } : { x: t.x + 760 * t.s / 2, y: t.y + 470 * t.s + 4 };
+      const walkX = mix(r.x - W - 80, r.x, come), bx = mix(walkX, under.x, go), by = mix(r.y + 4, under.y, go);
+      if (carry && !small && !solo) { c.x = bx - 380 * c.s; c.y = by - 4 - hop - 470 * c.s; }
+      const cx = mix(t.x + 14 * t.s, f.x + 14 * f.s, solo), cy = mix(t.y + 8 * t.s, f.y + 8 * f.s, solo), cs = mix(t.s, f.s, solo) * mix(1.5, 1, solo);
+      const up1 = carry ? { x: r.x - 58 * chipS, y: r.y - 27 * chipS - hop, s: chipS } : tab;
+      const lifted = carry ? ease(time.k("split", .1, .75)(u)) : 0;
+      const start = carry ? { x: mix(tab.x, up1.x, lifted), y: mix(tab.y, up1.y, lifted) - Math.sin(lifted * Math.PI) * 40, s: mix(tab.s, up1.s, lifted) } : tab;
+      // Carried, a tab stays on its Bot's head until the window grows out from under it.
+      const ride = carry && !small, held = ride ? grow : go;
+      const hx = ride ? mix(start.x, bx - 58 * chipS, go) : start.x, hy = ride ? mix(start.y, by - 28 * chipS - hop, go) : start.y;
+      put(chips[i], mix(hx, cx, held), mix(hy, cy, held) - (ride ? 0 : Math.sin(go * Math.PI) * 50), mix(start.s, cs, held), clamp(up * 3) * mix(1, f.o, solo));
+      chips[i].firstChild.nextSibling.firstChild.style.opacity = 1 - grow; $("b", chips[i]).style.opacity = grow;
+      put(cards[i], ride ? c.x : mix(cx - 14 * c.s, c.x, solo), ride ? c.y : mix(cy - 8 * c.s, c.y, solo), c.s, clamp(grow * 2) * mix(1, f.o, solo));
+      cards[i].style.zIndex = 2; chips[i].style.zIndex = 3;
+
+      // The Bots walk in from the left, stand still for their jobs, then hold the windows up as they open.
+      const size = mix(bs, small ? .34 : 1, go);
+      put(bots[i], bx - (small ? mix(half, 0, go) : 60 * size), by - hop + solo * 160, size, carry && come > 0 ? 1 - clamp(solo * 1.6) : 0, walking ? Math.sin(u * 26 + i) * 4 : 0);
+      const js = small ? .42 : 1;
+      put(jobs[i], r.x - 150 * js, r.y + 150 * bs * (small ? 1 : .98), js, carry ? ease(time.k("bots", 0, .25)(u)) * (1 - clamp(move * 6)) : 0);
+    }
+
+    // Claude's mouse works in the panel. Yours joins it once the windows open.
+    const k = small ? .55 : 1, both = clamp((solo - .7) / .3);
+    const sway = Math.sin(u * 5) * 60;
+    const a = both ? { x: W * .34 + sway, y: (small ? 200 : 330) + Math.cos(u * 4) * 50 } : { x: lift.x + (300 + sway * 1.8) * lift.s, y: lift.y + (260 + Math.cos(u * 6) * 90) * lift.s };
+    put(claude, a.x, a.y, k, both || clamp((up - .8) / .2) * (1 - clamp(gone * 3)));
+    put(you, mix(W + 60, W * .62, ease(both)) - sway * .8, (small ? 150 : 230) + Math.sin(u * 4.4) * 60, k, both);
+    claude.style.zIndex = you.style.zIndex = 5;
+  } };
+}
+
+/* ---- Scrolling ---- */
+function fit() {
+  small = innerWidth < 760;
+  $("#bots-first").hidden = take === "carry";
+  scenes = [syncScene(), linkScene()];
+  for (const { root, W, H, time } of scenes) {
+    root.style.height = `${(time.total * .95 + 1) * 100}vh`;
+    const top = Math.max(150, innerHeight * .235), room = innerHeight - top - 76;
+    const s = Math.min((innerWidth - (small ? 24 : 96)) / W, room / H);
+    const set = $(".set", root);
+    set.style.width = W + "px"; set.style.height = H + "px"; set.style.top = top + "px";
+    set.style.transform = `scale(${s}) translateX(-50%)`;
+  }
+  draw();
+}
+function draw() {
+  for (const { root, time, draw } of scenes) {
+    const box = root.getBoundingClientRect();
+    if (box.bottom < -50 || box.top > innerHeight + 50) continue;
+    draw(clamp(-box.top / (box.height - innerHeight)) * time.total);
+  }
+}
+let waiting = 0;
+addEventListener("scroll", () => { waiting ||= requestAnimationFrame(() => { waiting = 0; draw(); }); }, { passive: true });
+addEventListener("resize", fit);
+
+const play = $(".play");
+let running = 0;
+const stop = () => { cancelAnimationFrame(running); running = 0; play.textContent = "Play"; };
+play.onclick = () => {
+  if (running) return stop();
+  play.textContent = "Pause";
+  if (scrollY + innerHeight > document.body.scrollHeight - 10) scrollTo(0, 0);
+  let last = performance.now(), y = scrollY;
+  const tick = now => {
+    y += Math.min(now - last, 50) * innerHeight * .00042; last = now;
+    scrollTo(0, y);
+    if (y + innerHeight >= document.body.scrollHeight) return stop();
+    running = requestAnimationFrame(tick);
+  };
+  running = requestAnimationFrame(tick);
+};
+for (const event of ["wheel", "touchstart"]) addEventListener(event, e => { if (running && !e.target.closest?.(".bar")) stop(); }, { passive: true });
+document.querySelectorAll("[data-take]").forEach(button => button.onclick = () => {
+  take = button.dataset.take;
+  document.querySelectorAll("[data-take]").forEach(b => b.setAttribute("aria-pressed", b === button));
+  fit();
+  scrollTo(0, (take === "carry" ? $("#link") : $("#bots-first")).offsetTop);
+});
+fit();
+/** For checking one moment: seek("link", 4.2) */
+window.seek = (id, u) => { const s = scenes.find(s => s.root.id === id); scrollTo(0, s.root.offsetTop + u / s.time.total * (s.root.offsetHeight - innerHeight)); };
+</script>
+</body>
+</html>

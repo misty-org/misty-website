@@ -1,0 +1,6 @@
+.valley { position: relative; }
+/* One window's height of scenery, held in place until the page reaches the footer. */
+.valley-track { position: absolute; z-index: -1; inset: 0; pointer-events: none; }
+.valley-view { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
+.valley-view > div { position: absolute; inset: 0; }
+.valley-view .landscape { height: 100%; }

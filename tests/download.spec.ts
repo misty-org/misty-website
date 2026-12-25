@@ -10,7 +10,7 @@ test("the homepage ends with a call to download", async ({ page }, info) => {
   await page.goto("/");
   const section = page.locator("#download");
   await section.scrollIntoViewIfNeeded();
-  await expect(section.getByRole("heading", { level: 2, name: "Ready to build together with AI?" })).toBeInViewport();
+  await expect(section.getByRole("heading", { level: 2, name: "Give your agents a better place to work" })).toBeInViewport();
   const button = info.project.name === "mobile-chromium"
     ? section.getByRole("link", { name: "Download Misty" })
     : section.getByRole("link", { name: /^Download (Misty|for macOS|for Windows)$/ });

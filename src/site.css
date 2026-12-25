@@ -1,4 +1,7 @@
 @import "./index.css";
 
-@source not "../../misty-ui/src/patterns";
+/* All of @misty/ui's patterns but the calendar, which the home page shows a week of. */
+@source not "../../misty-ui/src/patterns/[!C]*";
+@source not "../../misty-ui/src/patterns/C[!a]*";
+@source not "../../misty-ui/src/patterns/Ca[!l]*";
 @source not "../../misty-ui/src/hooks";

@@ -43,6 +43,7 @@ dist-ssr
 # Generated artifacts and large media/package outputs
 artifacts/
 *.mp4
+!public/screenshots/home/*.mp4
 *.mov
 *.m4v
 *.avi

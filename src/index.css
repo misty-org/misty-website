@@ -5,12 +5,11 @@
 
 :root {
   color-scheme: dark;
-  --site-container-max: 100rem;
-  --site-gutter: clamp(0.75rem, 1.5vw, 1.5rem);
+  /* The one page width: the navbar, every section and the footer share these edges. */
+  --site-content-max: min(61.625rem + 15vw, 86rem);
+  --site-gutter: clamp(0.85rem, 4.25vw, 5.1rem);
   --site-nav-height: calc(4.5rem + 0.125rem);
-  --site-content-max: calc(
-    var(--site-container-max) - var(--site-gutter) - var(--site-gutter)
-  );
+  --site-container-max: calc(var(--site-content-max) + 2 * var(--site-gutter));
   --background: var(--misty-theme-bg);
   --foreground: var(--misty-theme-text);
   --card: var(--misty-theme-card);
@@ -102,10 +101,6 @@ body {
   max-width: var(--site-container-max);
   margin-inline: auto;
   padding-inline: var(--site-gutter);
-}
-
-.home-content-rail {
-  --site-gutter: clamp(0.75rem, 1.5vw, 1.5rem);
 }
 
 .home-content-rail > section + section {

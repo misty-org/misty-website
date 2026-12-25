@@ -3,7 +3,6 @@ import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import Home from "@/pages/Home";
-import { STEP } from "@/pages/Home/midnight/stepped_scroll";
 import {
   setScrollY,
   stubAnimationFrames,
@@ -12,12 +11,9 @@ import {
   stubResizeObserver,
 } from "./dom_stubs";
 
-const PINNED = (query: string) => !query.includes("reduce)");
-
 let frames: ReturnType<typeof stubAnimationFrames>;
 let sight: ReturnType<typeof stubIntersectionObserver>;
 let scrollTo: ReturnType<typeof vi.fn>;
-let stepsTop = 0;
 
 function renderHome(path = "/") {
   const router = createMemoryRouter([{ path: "*", element: <Home /> }], { initialEntries: [path] });
@@ -26,7 +22,6 @@ function renderHome(path = "/") {
 }
 
 beforeEach(() => {
-  stepsTop = 0;
   setScrollY(0);
   frames = stubAnimationFrames();
   sight = stubIntersectionObserver();
@@ -34,10 +29,9 @@ beforeEach(() => {
   scrollTo = vi.fn();
   vi.stubGlobal("scrollTo", scrollTo);
   vi.stubGlobal("fetch", vi.fn(() => Promise.resolve(new Response("[]", { status: 200 }))));
-  vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) {
-    const top = this.classList.contains("mist-steps") ? stepsTop : 0;
-    return { top, left: 0, right: 0, bottom: 0, width: 0, height: 200, x: 0, y: top, toJSON: () => ({}) } as DOMRect;
-  });
+  vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(
+    { top: 0, left: 0, right: 0, bottom: 0, width: 0, height: 200, x: 0, y: 0, toJSON: () => ({}) } as DOMRect,
+  );
 });
 
 afterEach(() => {
@@ -50,22 +44,47 @@ describe("the homepage", () => {
     renderHome();
     expect(screen.getByRole("heading", { level: 1, name: "The space for humans and agents" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Works with your favorite agents" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Put all your agents to work at once" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Work doesn’t have to be solo" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "You and your agents use the same tools" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Why we're building Misty" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Questions" })).toBeInTheDocument();
-    const closing = screen.getByRole("region", { name: "Ready to build together with AI?" });
+    const closing = screen.getByRole("region", { name: "Give your agents a better place to work" });
     expect(within(closing).getByRole("link", { name: /Download/ })).toHaveAttribute("href", "/download");
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
     await waitFor(() => expect(fetch).toHaveBeenCalled());
   });
+});
 
-  it("draws a sketch for every screenshot that can't load", () => {
-    stubMatchMedia(PINNED);
-    const { container } = renderHome();
-    const images = [...container.querySelectorAll<HTMLImageElement>(".mist-zoom-shot img")];
-    expect(images.length).toBeGreaterThan(0);
-    for (const image of images) fireEvent.error(image);
-    expect(images.filter((image) => image.isConnected)).toHaveLength(0);
-    expect(container.querySelectorAll(".mist-zoom-mock").length).toBeGreaterThan(0);
+describe("the tools and spaces sections", () => {
+  it("switches tools on click with one steady templated layout", () => {
+    stubMatchMedia(() => false);
+    const { root } = renderHome();
+    const tools = within(root.querySelector<HTMLElement>("#tools")!);
+    expect(tools.getByRole("tab", { name: "Editor" })).toHaveAttribute("aria-selected", "true");
+    expect(tools.getByRole("heading", { level: 3, name: /Keep or undo every edit/ })).toBeInTheDocument();
+
+    fireEvent.click(tools.getByRole("tab", { name: "Browser" }));
+    expect(tools.getByRole("tab", { name: "Browser" })).toHaveAttribute("aria-selected", "true");
+    expect(tools.getByRole("heading", { level: 3, name: /Browse the web with your agents/ })).toBeInTheDocument();
+
+    fireEvent.click(tools.getByRole("tab", { name: "Calendar" }));
+    expect(tools.getByRole("tab", { name: "Calendar" })).toHaveAttribute("aria-selected", "true");
+    expect(tools.getByRole("heading", { level: 3, name: /Plan the week with your Bots/ })).toBeInTheDocument();
+  });
+
+  it("switches Space views from either the tab bar or the feature strip", () => {
+    stubMatchMedia(() => false);
+    const { root } = renderHome();
+    const spaces = within(root.querySelector<HTMLElement>("#spaces")!);
+    expect(spaces.getByRole("tab", { name: "Chat & Calls" })).toHaveAttribute("aria-selected", "true");
+
+    fireEvent.click(spaces.getByRole("tab", { name: "Tasks" }));
+    expect(spaces.getByRole("tab", { name: "Tasks" })).toHaveAttribute("aria-selected", "true");
+    expect(spaces.getByRole("heading", { level: 3, name: /Send any task straight to your agent/ })).toBeInTheDocument();
+
+    fireEvent.click(spaces.getByRole("button", { name: /Library/ }));
+    expect(spaces.getByRole("tab", { name: "Library" })).toHaveAttribute("aria-selected", "true");
   });
 });
 
@@ -151,38 +170,6 @@ describe("the homepage's reveals", () => {
     expect(card.style.getPropertyValue("--mx")).toBe("30px");
     expect(card.style.getPropertyValue("--my")).toBe("40px");
     fireEvent.pointerMove(root, { clientX: 5, clientY: 5 });
-  });
-});
-
-describe("what you can do together", () => {
-  it("opens an example when it is picked on a small screen", () => {
-    stubMatchMedia(() => false);
-    renderHome();
-    const examples = screen.getByRole("list", { name: "Examples" });
-    const trip = within(examples).getByRole("button", { name: "Plan a trip with friends." });
-    expect(within(examples).getByRole("button", { name: "Catch the team up on a launch." })).toHaveAttribute("aria-current", "step");
-    fireEvent.click(trip);
-    expect(trip).toHaveAttribute("aria-current", "step");
-  });
-
-  it("follows the page's scroll while pinned, and scrolls to an example when it is picked", () => {
-    const media = stubMatchMedia(PINNED);
-    renderHome();
-    const examples = screen.getByRole("list", { name: "Examples" });
-    const third = within(examples).getByRole("button", { name: "Write the weekly update as a team." });
-
-    stepsTop = -2 * STEP;
-    fireEvent.scroll(window);
-    act(() => frames.flush());
-    expect(third).toHaveAttribute("aria-current", "step");
-
-    setScrollY(1000);
-    stepsTop = 50;
-    fireEvent.click(within(examples).getByRole("button", { name: "Plan a trip with friends." }));
-    expect(scrollTo).toHaveBeenCalledWith({ top: 50 + 1000 + 4 * STEP, behavior: "smooth" });
-
-    act(() => media.set(() => false));
-    act(() => frames.flush());
   });
 });
 

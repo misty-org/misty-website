@@ -1,0 +1,30 @@
+/* Calm styling for the live tool previews inside the shared TabbedShowcase frame. */
+.live-pad { display: flex; flex-direction: column; justify-content: center; gap: .625rem; padding: 1rem; }
+.live-pad > [data-slot=editor-inline-edit-box] { padding: .75rem .875rem; }
+.live-row { display: flex; align-items: center; gap: .75rem; min-width: 0; }
+
+.live-code { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); }
+.live-code > nav { display: flex; flex-direction: column; gap: .125rem; padding: .75rem .5rem; border-right: 1px solid var(--mist-card-border); }
+.live-code > div { min-width: 0; }
+
+.live-week { padding: 1rem; }
+.live-week > section { height: 100%; zoom: .92; }
+.live-week [data-slot=calendar-work-session] .tabular-nums { display: none; }
+.live-week [data-slot=calendar-week-scroller] { display: flex; flex-direction: column; overflow: hidden; }
+.live-week [data-slot=calendar-hour-grid] { flex: 1; grid-template-rows: minmax(0, 1fr); min-height: 0; }
+.live-week [data-slot=calendar-hour-grid] > * { grid-auto-rows: minmax(0, 1fr); min-height: 0; }
+.live-week [data-slot=calendar-hour-grid] .h-11 { height: auto; min-height: 0; }
+
+@media (max-width: 1160px) {
+  .live-week :is([role=checkbox], [data-slot=calendar-muted-event] .tabular-nums) { display: none; }
+}
+@media (max-width: 880px) {
+  .live-code { grid-template-columns: minmax(0, 1fr); }
+  .live-code > nav { display: none; }
+  .live-code [data-slot=code-diff] { font-size: .65625rem; line-height: 1.6; }
+  .live-code [role=row] > :first-child, .live-code [role=row]:nth-last-child(-n + 2) { display: none; }
+  .live-browser .shop header, .live-browser > :first-child > :nth-child(5) { display: none; }
+  .live-week [data-slot=calendar-due-strip] { display: none; }
+  .live-week :is([data-slot=calendar-day-names], [data-slot=calendar-hour-grid]) { grid-template-columns: 3rem repeat(3, minmax(0, 1fr)) !important; }
+  .live-week :is([data-slot=calendar-day-names], [data-slot=calendar-hour-grid]) > :nth-child(n + 5) { display: none; }
+}

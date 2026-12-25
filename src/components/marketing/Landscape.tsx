@@ -14,10 +14,13 @@ const STARS = Array.from({ length: 56 }, (_, i) => ({
   r: 0.4 + ((i * 7) % 10) / 12,
 }));
 
-/** Hills at dusk in the dark theme and by day in the light one. The nearest hill is the page's own color. */
-export function Landscape({ className }: { className?: string }) {
+/**
+ * One valley at three times of day, with paler versions for the light theme. The nearest hill is the page's own color.
+ * The hills never move, so one time of day can fade into the next.
+ */
+export function Landscape({ time = "dusk", className }: { time?: "dusk" | "night" | "dawn"; className?: string }) {
   return (
-    <div className={cn("landscape", className)} aria-hidden="true">
+    <div className={cn("landscape", className)} data-time={time} aria-hidden="true">
       <svg className="landscape-stars" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMin slice">
         {STARS.map(({ x, y, r }) => (
           <circle key={x} cx={x} cy={y} r={r} />

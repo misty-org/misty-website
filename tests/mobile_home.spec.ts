@@ -22,6 +22,6 @@ test("the full homepage fits phone widths", async ({ page }) => {
 test("phone visitors have a download CTA and the feature tiles", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(page.locator(".mist-hero").getByRole("link", { name: "Download Misty" })).toHaveAttribute("href", "/download");
-  await page.locator(".mist-tile").last().scrollIntoViewIfNeeded();
-  await expect(page.locator(".mist-tile")).toHaveCount(4);
+  await page.locator(".tile").last().scrollIntoViewIfNeeded();
+  await expect(page.locator(".tile")).toHaveCount(6);
 });

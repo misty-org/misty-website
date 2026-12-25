@@ -12,24 +12,36 @@
 .agent-logos-words p { padding-top: 0.875rem; color: var(--mist-text-2); font-size: 1.0625rem; line-height: 1.55; text-wrap: balance; }
 
 .agent-logos ul { position: absolute; z-index: 0; inset: 0; margin: 0; padding: 0; list-style: none; isolation: isolate; container-type: size; pointer-events: none; }
+/* `--near` goes 0 → 1 → 0 across a logo's turn, and `--rush` is the extra distance it covers while it is up front.
+   `--go` is the parallax: it holds still until the hero above has nearly left the screen (.4), then eases in.
+   Logos are laid out at their largest and scaled down, so they stay sharp when they grow. */
 .agent-logos li {
-  --size: min(3.5rem, 8cqw); --ink: .8;
-  position: absolute; z-index: 2; left: var(--x); top: var(--y); width: var(--size); height: var(--size); line-height: 0;
-  transform: translate(-50%, calc(-50% + (.5 - var(--mist-progress, .5)) * var(--speed) * 46svh)); will-change: transform;
+  --size: min(4.375rem, 9cqw); --layer: 3; --ink: .75; --window: .12; --rest: .8;
+  --past: max(0, var(--mist-progress, .5) - .4);
+  --go: (var(--past) * var(--past) / (var(--past) + .05));
+  --u: clamp(-1, (var(--mist-progress, .5) - var(--turn)) / var(--window), 1);
+  --near: (.5 + .5 * cos(var(--u) * 180deg));
+  --rush: (var(--u) + sin(var(--u) * 180deg) / 3.1416);
+  --slide: calc((.0667 - var(--go)) * var(--speed) * 75svh - var(--rush) * 8svh);
+  position: absolute; z-index: calc(var(--layer) + 3 * var(--near)); left: var(--x); top: var(--y); width: var(--size); height: var(--size); line-height: 0;
+  transform: translate(-50%, calc(-50% + var(--slide))) scale(calc(var(--rest) + (1 - var(--rest)) * var(--near))); will-change: transform;
 }
-.agent-logos li[data-depth="1"] { --size: min(2.25rem, 5.5cqw); --ink: .5; z-index: 1; }
-.agent-logos li[data-depth="3"] { --size: min(5.5rem, 12cqw); --ink: 1; z-index: 3; }
-.agent-logos li > * { opacity: var(--ink); }
+.agent-logos li[data-depth="1"] { --size: min(3.4375rem, 7.5cqw); --layer: 1; --ink: .45; }
+.agent-logos li[data-depth="3"] { --size: min(5.8125rem, 12cqw); --layer: 5; --ink: .9; }
+/* The soft edge is the page color, so a nearer logo reads as in front of the ones it covers. */
+.agent-logos li > * { opacity: calc(var(--ink) + (1 - var(--ink)) * var(--near)); filter: drop-shadow(0 0 0.25rem var(--mist-background)); }
 
-/* Phones: the words first, then every logo in even rows that still slide a little. */
+/* Phones: the words first, then every logo in even rows that still slide a little and take turns growing. */
 @media (max-width: 704px) {
   .agent-logos { overflow: visible; -webkit-mask-image: none; mask-image: none; }
   .agent-logos-stage { height: auto; padding-block: 5rem 4rem; }
   .agent-logos-words { position: static; width: auto; transform: none; }
   .agent-logos ul { position: static; container-type: normal; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; padding-top: 3rem; }
+  /* The turns run row by row here, since the rows replace the resting spots. */
   .agent-logos li, .agent-logos li[data-depth] {
-    --size: 2.25rem; --ink: 1; position: relative; left: auto; top: auto;
-    transform: translateY(calc((.5 - var(--mist-progress, .5)) * var(--speed) * 1.5rem));
+    --size: 2.25rem; --rest: 1; --ink: .7; --window: .07; --turn: calc(.39 + .23 * var(--order) / var(--count)) !important;
+    position: relative; left: auto; top: auto;
+    transform: translateY(calc((.5 - var(--mist-progress, .5)) * var(--speed) * 2.5rem)) scale(calc(1 + .2 * var(--near)));
   }
 }
 

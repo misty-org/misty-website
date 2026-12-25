@@ -10,11 +10,14 @@ test.beforeEach(async ({ page }) => {
 test("the homepage tells its story, then answers questions", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("The space for humans and agents");
   await expect(page.locator(".agent-logos h2")).toHaveText(["Works with your favorite agents"]);
-  await expect(page.locator(".mist-chapter-title")).toHaveText(["One app for your agents and the people you work with."]);
-  await expect(page.locator(".mist-chapter-title").first()).toHaveClass(/sr-only/);
-  await expect(page.locator(".mist-tile")).toHaveCount(4);
+  await expect(page.locator(".bento-title")).toHaveText([
+    "Put all your agents to work at once", "You and your agents use the same tools", "Work doesn’t have to be solo",
+  ]);
+  await expect(page.locator("#tools [role=tab]")).toHaveCount(4);
+  await expect(page.locator("#spaces [role=tab]")).toHaveCount(5);
+  await expect(page.locator(".tile")).toHaveCount(6);
   await expect(page.locator(".mist-feature-label")).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: "Ready to build together with AI?" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Give your agents a better place to work" })).toBeVisible();
   const order = await page.locator(".mist-home [id]").evaluateAll((nodes) => nodes.map((node) => node.id));
   expect(order.indexOf("features")).toBeLessThan(order.indexOf("faq"));
   await expect(page.locator("#faq + #download")).toHaveCount(1);

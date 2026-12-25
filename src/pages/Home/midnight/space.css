@@ -1,0 +1,44 @@
+/* Calm styling for SpaceLive and Devices inside the shared TabbedShowcase frame. */
+.live-space {
+  display: grid; grid-template-columns: 14rem minmax(0, 1fr) 13.5rem; overflow: hidden;
+}
+.live-space > * { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.live-space > * + * { border-left: 1px solid var(--mist-card-border); }
+.space-channels, .space-people { gap: .125rem; padding: 0 .625rem .75rem; }
+.space-channels > [data-slot=nav-row] ~ :not([data-slot=nav-row]) { margin-top: .75rem; }
+.space-people { padding-top: .75rem; }
+.space-bar { display: flex; flex: none; align-items: center; gap: .625rem; height: 3rem; padding-inline: .625rem; color: var(--mist-subtle); }
+.space-main > .space-bar { padding-inline: 1.25rem; }
+
+.live-call { display: flex; flex: none; flex-direction: column; height: 17.5rem; padding: 0 1.25rem .75rem; border-bottom: 1px solid var(--mist-card-border); }
+.live-call [data-slot=call-stage] { grid-template: minmax(0, 1fr) / minmax(0, 1fr) 9.5rem; }
+.live-call [data-slot=call-stage-tiles] { flex-direction: column; overflow: hidden; }
+.live-call [data-slot=call-stage-tiles] > * { flex: 1; width: 100%; min-height: 0; aspect-ratio: auto; }
+.live-call [data-slot=call-stage-focus] > * { container-type: inline-size; }
+
+.live-chat { display: flex; flex: 1; flex-direction: column; min-height: 0; padding: 0 1.25rem 1rem; }
+.live-messages { display: flex; flex: 1; flex-direction: column; justify-content: flex-end; min-height: 0; overflow: hidden; }
+.live-messages > * { flex: none; }
+
+/* An iPad and an iPhone side by side, crisp static posters inside the showcase frame. */
+.devices { display: flex; align-items: flex-end; justify-content: center; gap: 1.25rem; }
+.devices > * { container-type: inline-size; }
+.devices > [data-device=tablet] { width: 71%; --bezel: 2.6cqw; --corner: 2.4cqw; }
+.devices > [data-device=phone] { width: 23.5%; --bezel: 2.8cqw; --corner: 14.4cqw; }
+.devices span { display: block; padding: var(--bezel); border-radius: calc(var(--corner) + var(--bezel)); background: #050506; box-shadow: inset 0 0 0 1px #55555b; }
+.devices .recording { display: block; width: 100%; height: auto; border-radius: var(--corner); }
+
+@media (max-width: 1160px) {
+  .live-space { grid-template-columns: 12.5rem minmax(0, 1fr); }
+  .space-people { display: none !important; }
+}
+@media (max-width: 880px) {
+  .live-space { grid-template-columns: minmax(0, 1fr); }
+  .space-channels { display: none !important; }
+  .live-space > .space-main { border-left: 0; }
+  .live-call { height: 15rem; padding-inline: .75rem; }
+  .live-call [data-slot=call-stage] { grid-template: minmax(0, 1fr) 5rem / minmax(0, 1fr); }
+  .live-call [data-slot=call-stage-tiles] { flex-direction: row; }
+  .live-call [data-slot=call-stage-tiles] > * { width: 0; height: 5rem; }
+  .live-chat { padding: 0 .75rem .75rem; }
+}
