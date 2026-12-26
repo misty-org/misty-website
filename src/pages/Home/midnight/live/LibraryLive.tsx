@@ -6,7 +6,7 @@ import { useGlide, useTicks } from "../use_live";
 import { Face } from "./demo";
 
 const FILES: [kind: LibraryVisualKind, name: string, type: string][] = [
-  ["docs", "Launch plan", "Doc"], ["sheets", "Costs", "Sheet"], ["slides", "Shop tour", "Slides"], ["whiteboard", "Checkout flow", "Whiteboard"], ["canvas", "New packaging", "Canvas"],
+  ["docs", "Launch plan", "Doc"], ["sheets", "Costs", "Sheet"], ["slides", "Shop tour", "Slides"], ["whiteboard", "Checkout flow", "Whiteboard"], ["page", "New packaging", "Canvas"],
 ];
 /** Ana and Claude Code stay in the open doc. The others move between the rest. */
 const OTHERS = ["Theo", "Codex", "Mara"];
