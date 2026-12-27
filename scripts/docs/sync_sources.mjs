@@ -4,7 +4,7 @@
 //
 //   DOCS_SOURCES=pinned npm run build   (ignore sibling checkouts)
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, lstatSync, unlinkSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, realpathSync, rmSync, symlinkSync, lstatSync, unlinkSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -43,22 +43,15 @@ function linkUi(ui) {
   const link = join(root, "node_modules", "@misty", "ui");
   mkdirSync(dirname(link), { recursive: true });
   try {
-    if (lstatSync(link).isSymbolicLink() || existsSync(link)) {
-      if (existsSync(link) && resolve(dirname(link), readSafe(link)) === ui) return;
-      rmSync(link, { recursive: true, force: true });
-    }
+    const symbolic = lstatSync(link).isSymbolicLink();
+    if (existsSync(link) && realpathSync(link) === realpathSync(ui)) return;
+    if (symbolic) unlinkSync(link);
+    else rmSync(link, { recursive: true, force: true });
   } catch {
     /* nothing there yet */
   }
-  symlinkSync(ui, link, "dir");
-}
-
-function readSafe(path) {
-  try {
-    return spawnSync("readlink", [path], { encoding: "utf8" }).stdout.trim() || path;
-  } catch {
-    return path;
-  }
+  // A junction needs no special rights on Windows; other systems ignore the type.
+  symlinkSync(ui, link, "junction");
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
