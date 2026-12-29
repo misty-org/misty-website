@@ -1,7 +1,7 @@
 ---
 title: Server settings
 order: 3
-updated: 2026-12-21
+updated: 2026-12-29
 ---
 
 # Server settings
@@ -17,7 +17,7 @@ A missing or misspelled value stops the start with a message that names it.
 | Setting | What it is |
 | --- | --- |
 | `MISTY_URL` | The server's public hostname, such as `misty.example.com`, without `https://` or a path. It must be on a domain in your Cloudflare account. |
-| `MISTY_OWNER_EMAIL` | The owner's email, which must be a Google account. The owner sees the server's alerts in the app. |
+| `MISTY_OWNER_EMAIL` | Optional. The Google account that owns the server, if you let people sign in with Google. Without it, you become the owner with a one-time code. The owner sees the server's alerts in the app. |
 | `MISTY_EMAIL` | `on` sends email through Mailjet. `off` sends none. |
 | `MISTY_MIN_APP_VERSION` | The oldest Misty app the server accepts, such as `0.1.0`. An older app is asked to update. `0.0.0` accepts every app. |
 
@@ -40,7 +40,7 @@ Write one `NAME=value` per line, with no comment after a value.
 
 | File | Holds |
 | --- | --- |
-| `oauth.env` | `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` ([oauth.env](/docs/self-hosting/oauth-env)) |
+| `oauth.env` | Optional, to let people sign in with Google: `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`. Set both or none ([oauth.env](/docs/self-hosting/oauth-env)) |
 | `cloudflare.env` | `CLOUDFLARE_API_TOKEN` ([cloudflare.env](/docs/self-hosting/cloudflare-env)) |
 | `database.env` | `DB_NAME`, `DB_USER` and `DB_MIGRATION_USER`: the database, the API's role and the role that owns the schema, such as `misty`, `misty_app` and `misty`. Setup makes their passwords. |
 | `mailjet.env` | Only while email is on, below. |
@@ -52,7 +52,7 @@ Apply a change with `docker compose up -d --force-recreate`.
 
 Anyone who can reach your server's address can sign up. The server doesn't gate sign-up, so keep the address to yourself and the people you share it with. New accounts start with no limits; you can set limits on an account with the operator API ([Advanced options](/docs/self-hosting/advanced)).
 
-Registering first doesn't make an account the owner. Because Google proves the address, the owner's email can't register with a password, and a password account is never the owner.
+Registering first doesn't make an account the owner. You become the owner with a one-time code from the server, as [Set up a server](/docs/self-hosting/set-up-a-server) shows. The code works once and lasts 30 minutes, and a server that has an owner gives out no more. With `MISTY_OWNER_EMAIL` set and Google sign-in on, the owner is instead whoever signs in with Google at that address, and nobody can register it with a password.
 
 ## Email
 

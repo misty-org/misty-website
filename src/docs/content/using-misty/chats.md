@@ -1,22 +1,22 @@
 ---
 title: Working with an agent
 order: 2
-updated: 2026-12-25
+updated: 2026-12-29
 description: Start a conversation in a workspace, choose how much the agent may do, and review its work.
 ---
 
 # Working with an agent
 
-Open **Work**, choose a workspace, start a conversation and send a task. [Start your first
+Open **Build**, choose a workspace, start a thread and send a task. [Start your first
 agent](/docs/get-started/first-agent) walks through the first one.
 
 ## Workspaces and threads
 
-A **workspace** is a folder on your computer. Add one with **Add folder** or **Clone repository**.
+A **workspace** is a folder on your computer. Add one with **Add project**, from a folder or a repository.
 
-Inside it, a **thread** holds the conversations about one piece of work. In a Git repository, a thread can stay on the
-main checkout, or have its own branch in its own folder (a worktree), so two agents don't change the same files.
-Each conversation in a thread is a tab, and you pick its engine when you start it.
+Inside it, each **thread** is one conversation with an agent. In a Git repository, a thread can stay on the main
+checkout, or have its own branch in its own folder (a worktree), so two agents don't change the same files. You pick its
+engine when you start it.
 
 ## Send pictures and files
 
@@ -37,9 +37,9 @@ A mode says what the agent may do before it asks you. Each engine offers the one
 When the agent asks, read the command and the folder before you answer. Only you can answer for your agents, from your
 computer or your phone.
 
-## Activity
+## Overview
 
-**Activity** (⇧⌘A) docks beside the conversation. It shows the computer and folder, the memory and usage, how full the
+**Overview** (⇧⌘A) docks beside the conversation. It shows the computer and folder, the memory and usage, how full the
 engine's context is, and what the agent made and changed.
 
 ## The toolkit
@@ -48,7 +48,7 @@ engine's context is, and what the agent made and changed.
 
 - **Changes** (⇧⌘D): every file the agent changed, with its diff. You can revert a change, commit, push and open a pull
   request.
-- **Browser** (⇧⌘B): your tabs and the pages your agents open, on Mac only for now. See [Browser](/docs/using-misty/browser).
+- **Browser** (⇧⌘B): your tabs and the pages your agents open. See [Browser](/docs/using-misty/browser).
 - **Files** (⇧⌘F): the workspace's files and any other folders you gave the agent.
 - **Terminal** (⌘J): a shell in the workspace.
 - **Background tasks**: what the agent left running, with **Stop** beside each.

@@ -1,7 +1,7 @@
 ---
 title: Environment
 order: 1
-updated: 2026-12-21
+updated: 2026-12-29
 ---
 
 # Environment
@@ -63,7 +63,7 @@ MISTY_ROOT = ~/.misty/rel/1.0.0
 | Section | What it holds |
 | --- | --- |
 | `[metadata]` | The file's version and `MISTY_ROOT`, which must be a folder in `~/.misty/rel/` or `~/.misty/dev/`. |
-| `[client]` | Settings for the app. `MISTY_URL` is the server it uses. Without it, the app uses Misty Cloud. |
+| `[client]` | Settings for the app. `MISTY_URL` is the server it uses. Without it, the app uses the server you choose in it, which is Misty Cloud unless you pick another. |
 | `[server]` | What Misty decides about a server ([Server settings](/docs/self-hosting/server-settings)). |
 
 `misty.conf` refuses anything that looks like a secret, such as a name ending in `_KEY`, `_TOKEN`, `_SECRET` or

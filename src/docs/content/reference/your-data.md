@@ -1,7 +1,7 @@
 ---
 title: Your data
 order: 3
-updated: 2026-12-25
+updated: 2026-12-29
 description: What Misty keeps on your computer and on the server, and how to get a copy or delete your account.
 ---
 
@@ -15,7 +15,6 @@ This page explains what Misty stores, where, and how to remove it. The
 - **Engine sign-ins and keys.** Each engine keeps its own. Keys you give Misty are in your system keychain.
 - **This computer's sign-in key**, in your system keychain. It proves each request comes from this computer. See
   [Account security](/docs/using-misty/account-security).
-- **Your agent conversations.** They stay on the computer they run on.
 - **Your files.** Workspace folders, uncommitted changes, terminals, and the earlier versions of files an agent changed.
 - **The browser's data:** history, bookmarks, cookies, sign-ins and extensions, for each profile.
 
@@ -26,10 +25,11 @@ Misty keeps its own data in a `.misty` folder in your home folder.
 On Misty Cloud, or on the server you chose:
 
 - **Your account and profile.**
-- **Your Spaces:** members, channels, direct messages, groups, projects, tasks, artifacts and their versions, and memory
+- **Your Spaces:** members, channels, direct messages, groups, teams, projects, tasks, artifacts and their versions, and memory
   shared with the Space.
-- **Your own records:** your Bots, a list of your workspaces and agent chats (title, engine, status and computer, not what
-  was said), and private memory. Only your account can open them.
+- **Your own records:** your Bots, a list of your workspaces, your agent conversations and private memory. Only your account
+  can open them. Before a conversation is uploaded, your computer removes known kinds of secrets from it and shortens long
+  command output.
 - **Your sessions:** one for each device you sign in on, with its name, its system, Misty's version and when it was last
   used.
 - **Your second factor**, if you turned one on.
@@ -52,8 +52,6 @@ runs the server can read it too. On Misty Cloud, that's Misty. Nothing is end-to
 - Your workspace files, unless you or your agent attaches or posts one.
 
 Nothing of a call is kept. Misty has no ads, trackers or analytics.
-
-When you follow an agent conversation from another device, it passes through the server and isn't stored.
 
 ## Get a copy of your data
 

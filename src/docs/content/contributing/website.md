@@ -32,7 +32,7 @@ npm run build
 
 ## The docs
 
-The docs are part of the website, at `/docs`. Their pages are in `src/docs/content/`, and their code in `src/docs/`. See [The docs site](/docs/contributing/docs-site). docs.mistysys.com is an old address: the Worker moves every request there to the same page under mistysys.com/docs.
+The docs are part of the website, at `/docs`. Their pages are in `src/docs/content/`, and their code in `src/docs/`. See [The docs site](/docs/contributing/docs-site). The Worker moves every request for docs.mistysys.com to the same page under mistysys.com/docs.
 
 ## Setup links and checkout
 

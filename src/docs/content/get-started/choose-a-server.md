@@ -1,7 +1,7 @@
 ---
 title: Choose a server
 order: 4
-updated: 2026-12-21
+updated: 2026-12-29
 description: Use Misty Cloud, or point Misty at your own server.
 ---
 
@@ -40,28 +40,24 @@ addresses or IP addresses.
 
 **On a computer:**
 
-1. Open `~/.misty/misty.conf` in a text editor. Misty makes this file the first time it runs.
-2. Add your server under `[client]`:
+1. On **Welcome to Misty**, select **Use my own server**.
+2. Choose **A server that already runs** and enter its address.
+3. Sign in or create an account.
 
-   ```ini
-   [client]
-   MISTY_URL = misty.example.com
-   ```
+To go back to Misty Cloud, choose **Misty's server** there.
 
-3. Quit Misty, open it again, and sign in or create an account.
+A `MISTY_URL` under `[client]` in `~/.misty/misty.conf` always wins over the server you choose in the app. See
+[Environment](/docs/contributing/environment).
 
-To go back to Misty Cloud, remove the line and restart Misty.
-
-**On a phone:** on the sign-in screen, open **Server**, choose **Custom server** and enter the address.
+**On a phone:** on the welcome screen, select **Use another server**, choose **Your own server** and enter the address.
 
 ### Who can sign up
 
 Anyone who can reach a self-hosted server's address can make an account on it. Share the address only with the people
 who should have one.
 
-The server's owner is whoever signs in with Google using the email set as `MISTY_OWNER_EMAIL` in the server's
-settings. Signing up with a password at that address doesn't make you the owner. See
-[Server settings](/docs/self-hosting/server-settings).
+Signing up first doesn't make you the server's owner. The owner proves it with a one-time code from the server. See
+[Server settings](/docs/self-hosting/server-settings#who-may-sign-in).
 
 ## Use a sign-in link
 
@@ -70,11 +66,11 @@ seven days, so keep it private, like a password.
 
 ## More accounts and computers
 
-- **Another account:** open your profile card and choose **Add another account**. Misty keeps the accounts you've
+- **Another account:** open your profile card and choose **Switch accounts › Add another account**. Misty keeps the accounts you've
   signed in to on this computer, and you pick one under **Choose an account** when you sign in.
 - **Another computer:** install Misty and sign in with the same account. Your Spaces show up on every computer.
   Engine sign-ins stay on each computer, so set up your engines again there.
 
-**Settings › General › Connection** shows the server you're on.
+**Hub › Server** shows the server you're on.
 
 See [Troubleshooting](/docs/reference/troubleshooting) if you can't connect.

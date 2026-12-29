@@ -1,7 +1,7 @@
 ---
 title: Overview
 order: 1
-updated: 2026-12-21
+updated: 2026-12-29
 ---
 
 # Overview
@@ -11,8 +11,8 @@ the server does and what you need before you set one up.
 
 ## What a server does
 
-A Misty server keeps accounts and devices, Spaces (channels, direct messages, groups, projects, tasks, artifacts and
-shared memory), and each person's own records: workspaces, agent conversations, Bots and private memory. It also carries
+A Misty server keeps accounts and devices, Spaces (channels, direct messages, groups, teams, projects, tasks, artifacts
+and shared memory), and each person's own records: workspaces, agent conversations, Bots and private memory. It also carries
 voice and video calls.
 
 No AI runs on the server. Agents, engines and model calls run on each person's own computers, so the server holds no
@@ -24,7 +24,7 @@ model keys.
 - Git, to get the code.
 - A domain on Cloudflare. The API is published through a Cloudflare Tunnel, so the app reaches it at a public `https://` address.
 - A firewall at your provider that you can open a few ports in, for calls, which reach the server directly.
-- A Google Cloud account, for signing in with Google.
+- A Google Cloud account, only if you want people to sign in with Google.
 - A Mailjet account, only if you want the server to send email.
 
 The Misty app connects only to a public domain. A private address, such as a home network's, won't work.
@@ -66,7 +66,7 @@ People sign in with sessions bound to their device, and can add a second factor.
 ## Set it up
 
 <Cards>
-<Card title="Set up a server" href="/docs/self-hosting/set-up-a-server" points={["Settings folder", "Install steps", "Connect the app"]}>Install the stack and create the first account.</Card>
+<Card title="Set up a server" href="/docs/self-hosting/set-up-a-server" points={["Settings folder", "Install steps", "Connect the app"]}>Install the stack and become its owner.</Card>
 <Card title="Write the server settings" href="/docs/self-hosting/server-settings" points={["Hostname and owner", "Who may sign up", "Email"]}>The server's own settings, in misty.conf.</Card>
 <Card title="Write cloudflare.env" href="/docs/self-hosting/cloudflare-env" points={["API token", "What setup creates"]}>Publish the server and store its files.</Card>
 <Card title="Write oauth.env" href="/docs/self-hosting/oauth-env" points={["OAuth client", "Redirect URI"]}>Let people sign in with Google.</Card>

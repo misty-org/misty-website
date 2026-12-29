@@ -1,27 +1,24 @@
 ---
 title: Browser
 order: 8
-updated: 2026-12-25
-description: Browse the web beside a conversation, together with your agents.
+updated: 2026-12-29
+description: Browse the web on its own page or beside a conversation, together with your agents.
 ---
 
 # Browser
 
 Misty has its own web browser, built on Chromium.
 
-The browser is a pane in the [toolkit](/docs/using-misty/chats#the-toolkit), beside an agent's conversation. Open it with
-**Browser** (⇧⌘B). Each page you open is its own tab in the toolkit, next to the pages that conversation's agents open.
-
-> [!NOTE]
-> The browser is on Mac only for now. On Windows, Misty opens links in your usual browser, and agents can't browse in
-> Misty.
+Open **Browser** in the rail for its own page. It's also a pane in the [toolkit](/docs/using-misty/chats#the-toolkit),
+beside an agent's conversation: open it there with **Browser** (⇧⌘B). In the toolkit, each page you open is its own tab,
+next to the pages that conversation's agents open.
 
 ## Your own browsing
 
 The browser has tabs, private tabs, tab groups, favorites, bookmarks, history, downloads and developer tools.
 
-- **Tabs** open with **+**, then **Browser**. Right-click one to group it, rename it, mute it or add it to your favorites.
-  **Hide browser tabs** puts them all away without closing them. Your tabs are the same beside every conversation.
+- **Tabs** open in the toolkit with **+**, then **Browser**. Right-click one to group it, rename it, mute it or add it to your favorites.
+  **Hide browser tabs** puts them all away without closing them. Your tabs are the same on the Browser page and beside every conversation.
 - **Profiles** keep separate sign-ins apart, such as one for work and one for testing. Make one from the browser menu
   with **New profile…**.
 - **Extensions** come from the Chrome Web Store. Open **Extensions** in the browser menu.

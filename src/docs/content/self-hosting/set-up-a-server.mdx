@@ -1,7 +1,7 @@
 ---
 title: Set up a server
 order: 2
-updated: 2026-12-21
+updated: 2026-12-29
 ---
 
 # Set up a server
@@ -12,7 +12,7 @@ Compose stack. A setup container does the rest on each start.
 ## Before you start
 
 - Read [Overview](/docs/self-hosting/overview) for what you need: an always-on computer with Docker and Compose 2.26 or
-  later, Git, a domain on Cloudflare and a Google Cloud account.
+  later, Git and a domain on Cloudflare.
 - Make sure the computer's disk is encrypted ([Stored data](/docs/self-hosting/overview#stored-data)).
 - Pick the server's hostname on your Cloudflare domain, such as `misty.example.com`.
 
@@ -23,7 +23,7 @@ Your settings live in `~/.misty`, outside any repository:
 - The `[server]` section of `~/.misty/misty.conf` holds what Misty itself decides. None of it is secret.
 - `.env/server/`, inside the folder that `misty.conf` names as `MISTY_ROOT`, holds one file per provider.
 
-<FileTree items={[{ name: "~/.misty", children: [{ name: "misty.conf", note: "names the root, and holds [server]" }, { name: "rel/1.0.0/.env/server", children: [{ name: "cloudflare.env", note: "the Cloudflare API token" }, { name: "oauth.env", note: "the Google sign-in client" }, { name: "database.env", note: "the database's names" }, { name: "mailjet.env", note: "only while email is on" }] }] }]} />
+<FileTree items={[{ name: "~/.misty", children: [{ name: "misty.conf", note: "names the root, and holds [server]" }, { name: "rel/1.0.0/.env/server", children: [{ name: "cloudflare.env", note: "the Cloudflare API token" }, { name: "oauth.env", note: "optional, the Google sign-in client" }, { name: "database.env", note: "the database's names" }, { name: "mailjet.env", note: "only while email is on" }] }] }]} />
 
 The stack reads this folder itself, so you don't load anything into your shell. If a value is missing or in the wrong place,
 the `settings` service stops the start and says what to fix.
@@ -55,10 +55,10 @@ mkdir -p -m 700 "$root/.env/server"
 <Step title="Write the settings">
 
 1. Add the `[server]` section to `~/.misty/misty.conf`, as [Server settings](/docs/self-hosting/server-settings) shows.
-2. In `$root/.env/server`, write [`cloudflare.env`](/docs/self-hosting/cloudflare-env),
-   [`oauth.env`](/docs/self-hosting/oauth-env) and
+2. In `$root/.env/server`, write [`cloudflare.env`](/docs/self-hosting/cloudflare-env) and
    [`database.env`](/docs/self-hosting/server-settings#the-provider-files).
-3. If you want the server to send email, write `mailjet.env` too.
+3. If you want people to sign in with Google, write [`oauth.env`](/docs/self-hosting/oauth-env) too, and `mailjet.env` if
+   you want the server to send email.
 
 </Step>
 <Step title="Open the ports">
@@ -96,7 +96,15 @@ The first start makes the server's root secret. Copy it off the server now, as [
 </Step>
 <Step title="Connect the app">
 
-Point the Misty app at your server's address, then create the first account. [Use your own server](/docs/get-started/choose-a-server#use-your-own-server) shows how on a computer and on a phone.
+Get a one-time code that makes you the server's owner:
+
+```bash
+docker compose exec -T api /bin/sh -ec 'set -a; . /run/misty/secrets/server.env; . /run/misty/settings/env; set +a; exec /usr/local/bin/misty-server owner-code'
+```
+
+Point the Misty app on your computer at your server's address. While nobody owns the server, the app asks for that code
+and makes you its owner. [Use your own server](/docs/get-started/choose-a-server#use-your-own-server) shows how others
+connect, on a computer and on a phone.
 
 </Step>
 </Steps>
@@ -112,6 +120,6 @@ Your data is removed only if you run `docker compose down --volumes` and delete 
 
 ## Next
 
-- Let the server send email, and decide who may sign up: [Server settings](/docs/self-hosting/server-settings).
+- Let the server send email, and see who may sign up: [Server settings](/docs/self-hosting/server-settings).
 - Learn how calls reach the server: [Calls](/docs/self-hosting/calls).
 - Learn how backups work: [Updates and backups](/docs/self-hosting/updates-and-backups).

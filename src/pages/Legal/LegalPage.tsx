@@ -13,11 +13,13 @@ export type LegalSectionDef = {
 
 export default function LegalPage({
   title,
+  lastUpdated = legalInfo.lastUpdated,
   highlights,
   intro,
   sections,
 }: {
   title: string;
+  lastUpdated?: string;
   highlights?: ReactNode[];
   intro?: ReactNode;
   sections: LegalSectionDef[];
@@ -28,7 +30,7 @@ export default function LegalPage({
 
       <div className="max-w-3xl">
         <p className="text-page text-muted-foreground">
-          Last updated {legalInfo.lastUpdated}
+          Last updated {lastUpdated}
         </p>
 
         {intro ? <div className="mt-8 grid gap-4">{intro}</div> : null}

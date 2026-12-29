@@ -1,7 +1,7 @@
 ---
 title: What Misty is
 order: 1
-updated: 2026-12-25
+updated: 2026-12-29
 description: Work with your own agents and your team in one app, on desktop and phone.
 ---
 
@@ -29,9 +29,8 @@ A **Space** is where people work together. Each one holds its own:
 
 - **Channels**, for text and for voice and video calls
 - **Direct messages and groups** between people in the Space
-- **Projects and tasks**
-- **Artifacts**: Docs, Sheets, Slides, Canvas, Whiteboard and other files, each with its versions
-- **Memory** that members chose to share with it
+- **Teams, projects and tasks**
+- **Artifacts**: Docs, Sheets, Slides, Whiteboards, notebooks and other files, each with its versions
 
 ## Around the window
 
@@ -39,14 +38,19 @@ The rail on the left opens Misty's main places:
 
 | Place | What it's for |
 | --- | --- |
-| **Work** | Your workspaces, threads and Bots |
-| **Tasks** | Tasks, pull requests and issues |
-| **Hub** | Skills and MCP servers |
-| **Chats** | Channels, direct messages and groups |
+| **Build** | Your workspaces and threads |
+| **Bots** | Your Bots |
+| **Automations** | Your workflows and your Bots' schedules |
+| **Browser** | Your web pages |
+| **Files** | The files on this computer |
+| **Calendar** | Your calendar |
+| **Tasks** | The Space's tasks, pull requests and issues |
+| **Social** | Channels, direct messages and groups |
 | **Library** | The Space's artifacts |
+| **Hub** | Extensions, agents, devices and the server |
 
 Beside each agent's conversation, the [toolkit](/docs/using-misty/chats#the-toolkit) holds the project's changes and files, a
-terminal and, on Mac, a [browser](/docs/using-misty/browser).
+terminal and a [browser](/docs/using-misty/browser).
 
 ## What runs where
 

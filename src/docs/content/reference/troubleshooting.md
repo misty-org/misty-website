@@ -1,7 +1,7 @@
 ---
 title: Troubleshooting
 order: 1
-updated: 2026-12-21
+updated: 2026-12-29
 description: Fixes for the problems people run into most with engines, sign-in, limits and the app itself.
 ---
 
@@ -14,7 +14,7 @@ Find the message or problem you see, then follow the fix. If nothing here helps,
 
 ### An engine isn't ready
 
-1. Open **Settings › Engines** and go to **Installed**.
+1. Open **Hub › Agents** and go to **Installed**.
 2. If the engine isn't installed, install it.
 3. Sign in on its maker's page.
 
@@ -25,11 +25,11 @@ Engine sign-ins belong to each computer, so a new computer needs its own.
 The default engine has to take images, use Misty's tools and search the web. Agents can still run on an engine that
 doesn't. Choose another, such as Claude Code or Codex, as the default.
 
-### A phone says "Remote control off"
+### A phone says remote control is off
 
-On the computer, open **Settings › Access** and turn on **Allow control from my other devices**.
+On the computer, open **Hub › Devices** and turn on **Allow control from my other devices** under **This computer**.
 
-### A phone says "Computer offline"
+### A phone says a computer is offline
 
 Check that the computer is on, awake and online, and that Misty is running on it.
 
@@ -42,8 +42,8 @@ get a sign-in link. On your own server, ask whoever runs it for a sign-in link.
 
 ### The app opens on the wrong server
 
-A computer uses the server under `[client]` in `~/.misty/misty.conf`, or Misty Cloud if there is none. Check the address,
-then restart Misty. It must be an `https://` domain, such as `misty.example.com`. See
+A computer uses the server under `[client]` in `~/.misty/misty.conf` if there is one, then the server you chose in the
+app, then Misty Cloud. Check the address in the file, then restart Misty. It must be an `https://` domain, such as `misty.example.com`. See
 [Use your own server](/docs/get-started/choose-a-server#use-your-own-server).
 
 ### "This server needs a newer version of Misty"

@@ -1,7 +1,7 @@
 ---
 title: Your files
 order: 7
-updated: 2026-12-25
+updated: 2026-12-29
 description: Attach files, give an agent another folder, and bring back a file it changed.
 ---
 
@@ -17,15 +17,14 @@ Space chat goes to the Space's server for the people in that chat.
 
 ## Give an agent another folder
 
-1. Open the conversation's **Activity** (⇧⌘A) and select **Add folder**.
+1. Open the conversation's **Overview** (⇧⌘A) and select **Add** under **Environment**.
 2. Pick the folder.
 
 The agent can read and change that folder until you take it back. Its menu has **Read-only**, which stops it from changing
 anything. **Settings › Agents › Folder grants** lists every folder you gave an agent, with **Revoke** beside each.
 
 Agents can't write the files that tell agents how to work, such as `AGENTS.md` and `CLAUDE.md`, in a folder you gave them.
-What they delete goes to the trash unless you turn on **Let agents delete files** in **Settings › Agents ›
-Permissions**.
+What they delete goes to the trash.
 
 > [!WARNING]
 > An agent that can read a folder and browse the web could be tricked by a page into sending files out. Give it only what

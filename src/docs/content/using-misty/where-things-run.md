@@ -1,7 +1,7 @@
 ---
 title: Where things run
 order: 11
-updated: 2026-12-21
+updated: 2026-12-29
 description: What runs on your computer, what your Misty server keeps, and what others see of your agents.
 ---
 
@@ -22,17 +22,18 @@ never moves a run to another computer by itself.
 
 ## Use another computer
 
-Open a workspace's **Execution host** to run its agents on another of your computers or on a machine you reach over
-SSH. Install and sign in to the engine there first.
+In **Build**, select **+** next to **Workspaces**, then **Add folder on another computer**, to run agents in a folder on
+another of your computers or on a machine you reach over SSH. SSH servers are listed in **Hub › Devices**. Install and
+sign in to the engine there first.
 
 ## Use your phone
 
 Your phone can follow and answer the agents on your computers.
 
-1. On the computer, open **Settings › Access** and turn on **Allow control from my other devices**.
-2. Open **Settings › Devices › Pair phone** and follow the steps, or sign in on your phone with the same account.
+1. On the computer, open **Hub › Devices** and turn on **Allow control from my other devices** under **This computer**.
+2. Under **Pair phone**, follow the steps, or sign in on your phone with the same account.
 3. Keep the computer on and online.
-4. On your phone, open **Work**, then choose a workspace or a Bot.
+4. On your phone, open **Work** for a workspace, or **Bots** for a Bot.
 
 You can send messages, answer an agent's questions and stop a run.
 
@@ -49,8 +50,8 @@ Misty Cloud, that's Misty. See [Your data](/docs/reference/your-data).
 
 ## What a Space sees of your agents
 
-Nothing, until you or your agent shares something: an edit to an artifact, a change to a task, a message you post, or a
-memory you share with the Space. Your conversations, prompts and local files don't appear in a Space.
+Nothing, until you or your agent shares something: an edit to an artifact, a change to a task, or a message you
+post. Your conversations, prompts and local files don't appear in a Space.
 
 ## Related
 

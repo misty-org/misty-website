@@ -1,7 +1,7 @@
 ---
 title: Build Misty
 order: 0
-updated: 2026-12-22
+updated: 2026-12-29
 ---
 
 # Build Misty
@@ -34,7 +34,8 @@ git clone https://github.com/misty-org/misty-ui.git
 - Git, Node.js 24.12 or newer and npm 11 or newer.
 - Rust through rustup. The repository's `rust-toolchain.toml` pins the version.
 - On macOS, the Xcode Command Line Tools. An Apple Development signing certificate is optional: it keeps Keychain access across rebuilds. Set `MISTY_DEV_SIGNING_IDENTITY` if you have more than one.
-- On Windows, Visual Studio Build Tools with the C++ workload, and WebView2.
+- Zig 0.16, which builds the terminal engine. On a Mac, `brew install zig@0.16`.
+- On Windows, Visual Studio Build Tools with the C++ workload.
 - The GitHub command line, `gh`, if you want to use pull requests and issues in the app.
 
 ## Run it
@@ -59,7 +60,7 @@ This starts Vite and the app together and rebuilds the native side when Rust cha
 </Step>
 <Step title="Point it at a server">
 
-A development build uses Misty's development server. To use another, set `MISTY_URL` in your shell or under `[client]` in `~/.misty/misty.conf`. To run your own, see [Set up a server](/docs/self-hosting/set-up-a-server).
+A development build uses Misty's development server. To use another, pick one in the app, or set `MISTY_URL` in your shell or under `[client]` in `~/.misty/misty.conf`. To run your own, see [Set up a server](/docs/self-hosting/set-up-a-server).
 
 </Step>
 </Steps>
@@ -73,11 +74,11 @@ A development build keeps its data in `~/.misty/dev/default`, apart from the rel
 
 | Path | What lives there |
 | --- | --- |
-| `desktop/src/` | The React and TypeScript app. `features/` has one folder per feature, `desktop/` and `mobile/` the two shells. |
+| `desktop/src/` | The React and TypeScript app. `features/` has one folder per feature, and `desktop/` the window around them. |
 | `desktop/src-tauri/src/` | The Rust side: the app's native commands. |
 | `desktop/src-tauri/crates/` | Rust libraries the app is built from, such as the browser, the agent host and storage. |
 | `mobile/` | The phone app in React Native, which has its own packages and README. |
-| `packages/` | The document editors for Docs, Sheets, Slides and Canvas, and other shared packages. |
+| `packages/` | The document engines for Docs, Sheets and Slides, the workflows engine and other shared packages. |
 | `harness/` | The harness agents use to read and act on web pages. |
 | `tasks/` | The scripts behind `npm run tauri`, and their tests. |
 

@@ -1,7 +1,7 @@
 ---
 title: Spaces and calls
 order: 4
-updated: 2026-12-21
+updated: 2026-12-29
 description: Work with other people in channels, direct messages, groups and calls.
 ---
 
@@ -11,39 +11,39 @@ A Space is where you work with other people. Its channels, direct messages, grou
 and [artifacts](/docs/using-misty/artifacts) belong to that Space and stay inside it.
 
 A new account has no Space. During setup you name your first one or join one with an invite. A Space can have just you in
-it. To switch, select the Space's name and pick another.
+it. To switch, select the Space's picture at the bottom of the rail and pick another.
 
 Your workspaces, agents and [Bots](/docs/using-misty/bots) belong to you, not to a Space. Nobody in a Space sees them.
 
 ## Make a Space
 
-1. Select the Space's name in the sidebar and choose **New Space**.
+1. Select the Space's picture at the bottom of the rail and choose **New Space**.
 2. Enter a **Name**, such as "Design team" (up to 64 characters).
-3. Optionally, add people under **Add by email**.
-4. Select **Create Space**.
+3. Optionally, add people under **Invite people**.
+4. Select **Create**.
 
 ## Invite people
 
-1. Open the Space's name and choose **Invite people**.
+1. Open the Space's menu and choose **Invite people**.
 2. Enter the person's username, or an email address.
 3. For an email invitation, the notice offers **Copy link** so you can send the link yourself.
 
-An invitation lasts seven days. To see who hasn't joined yet, open **Preferences** › **People** and look under **Invitations**, where you can **Copy a new link** or **Cancel invitation**.
+An invitation lasts seven days. To see who hasn't joined yet, open **Preferences** › **Invitations**, where you can **Copy a new link** or **Cancel invitation**.
 
-Invitations you receive show in the sidebar under **Invitations**, with **Accept** and **Decline**. If someone sends you a link instead, use **Join with an invite**.
+Invitations you receive show in the Space menu under **Invitations**, with **Accept** and **Decline**. If someone sends you a link instead, use **Join with an invite**.
 
 ## Channels
 
 Use a text channel to write to a group or a voice channel for a call.
 
-- **New channel** — Select **Create channel** beside the channel list. Choose text or voice, give it a name and select a category if needed.
-- **Private channel**: turn it on to pick which roles can see the channel.
-- **Channel menu**: right-click a channel for **Invite people**, **Mute channel**, **Edit channel**, **Move up**, **Move down** and **Delete channel**.
+- **New channel**: select **Create channel** beside the channel list. Choose text or voice, give it a name and select a category if needed.
+- **Channel access**: pick which roles can see the channel.
+- **Channel actions**: right-click a channel for **Invite people**, **Mute channel**, **Edit channel**, **Channel access** and **Delete channel**. Drag a channel to move it.
 - **Categories**: group channels with **Create category** from the channel list's menu.
 
 ## Direct messages and groups
 
-Open **Chats** and switch to **Direct Messages** to write to one person or a small group. Both people have to be in the
+Open **Social** and switch to **Direct Messages** to write to one person or a small group. Both people have to be in the
 Space, and the conversation stays in that Space. If you share two Spaces with someone, you can have a conversation in
 each.
 
@@ -77,10 +77,10 @@ A call holds up to 8 people. One left with a single person in it ends after 5 mi
 
 ## The Space menu
 
-Select the Space's name in the sidebar to open its menu. Your other Spaces and **New Space** are listed after the Space's own items:
+Select the Space's picture at the bottom of the rail to open its menu. Your other Spaces and **New Space** are listed after the Space's own items:
 
 - **Invite people**
-- **Preferences**: **Overview** (the Space's **Picture**, **Name** and **Delete Space**), **People** (members, invitations, **Make owner**, **Remove from Space**) and **Roles** (what each role may do, its color, and whether it's listed apart in the member list). You see the pages your role allows.
+- **Preferences**: **General** (the Space's **Picture**, **Name**, **Security** and **Delete Space**), **People** (members, **Make owner**, **Remove from Space**), **Invitations**, **Roles** (what each role may do, its color, and whether it's listed apart in the member list) and **Channels**. You see the pages your role allows.
 - **Mute notifications**
 - **Leave Space**
 

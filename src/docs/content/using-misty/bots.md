@@ -1,7 +1,7 @@
 ---
 title: Bots
 order: 3
-updated: 2026-12-21
+updated: 2026-12-29
 description: Make a Bot that keeps one conversation, runs on a computer you choose, and works on a schedule.
 ---
 
@@ -12,33 +12,33 @@ your phone, and it runs on a computer you choose.
 
 ## Make a Bot
 
-1. Open **Work** and find **Bots**.
-2. Select **New Bot**.
-3. Fill in the form and save it.
+1. Open **Bots** and select **New Bot**.
+2. Answer its questions: what it should do for you, what to call it and how it should talk to you.
+3. If you have more than one computer it can run on, choose where it lives. Pick one that stays on if you want it to work
+   while your laptop is closed.
 
-| Field | What it's for |
+The computer needs Claude Code or Codex, installed and signed in. You can change the Bot later by asking it, or in its
+settings:
+
+| Setting | What it's for |
 | --- | --- |
-| **Name** and **Look** | How the Bot appears in Misty. |
-| **Dedicated computer** | The computer it runs on. Pick one that stays on if you want it to work while your laptop is closed. |
-| **Provider CLI** | The engine that runs it. It must be installed and signed in on that computer. |
+| **Face** and **Name** | How the Bot appears in Misty. |
+| **Job** | What it focuses on and how it should work. |
+| **Way of talking** | How it writes to you. |
+| **Computer** | The computer it runs on. |
+| **Agent** | The engine that runs it: Claude Code or Codex. |
 | **Model** | Optional. The engine's own default applies without one. |
-| **Location override** | Optional. The folder it works in. |
-| **Instructions** | Optional. What it focuses on and how it should work. |
+| **Before it acts** | Whether it asks you first. |
 
 ## Work on a schedule
 
-Open the Bot's details and add a schedule under **Schedules**: a name, a cron time such as `0 9 * * *` for 9:00
-every day, and what to do. The Bot's computer has to be on and online when the time comes.
-
-## Hand work to a workspace
-
-Under **Delegations**, choose a workspace and write the task. A separate workspace agent does the work and the
-Bot's conversation links to it.
+Ask the Bot to do something at a set time, or open **Automations › Bot schedules** and select **New automation**: give it
+a name, a time and what to do. The Bot's computer has to be on and online when the time comes.
 
 ## Mention a Bot in a Space
 
 You can mention your own Bot in a Space chat. It writes a draft reply that only you see. Read it, change it if you
-like, and choose **Publish reply** to post it, or **Dismiss** it. Nobody else can mention your Bot.
+like, and choose **Post** to post it, or **Drop** it. Nobody else can mention your Bot.
 
 ## What a Bot remembers
 
@@ -47,7 +47,7 @@ A Bot reads your private memory and the memory shared with its Space. See
 
 ## Privacy
 
-Only you can open your Bot's conversation. It stays on the Bot's computer. Your Misty server keeps the Bot's name,
-picture and status so it shows on your other devices, and passes the conversation on, without storing it, when you open
-it from one. Engine sign-ins stay on the Bot's computer. See
+Only you can open your Bot's conversation in Misty. Your Misty server keeps it, with the Bot's name, picture and status,
+so you can open it on your other devices. Whoever runs the server can read what it stores. Engine sign-ins stay on the
+Bot's computer. See
 [Your data](/docs/reference/your-data).

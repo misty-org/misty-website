@@ -1,14 +1,14 @@
 ---
 title: oauth.env
 order: 5
-updated: 2026-12-21
+updated: 2026-12-29
 ---
 
 # oauth.env
 
-Let people sign in to your server with their Google account, by giving it an OAuth client from your own Google Cloud project.
+Let people sign in to your server with their Google account, by giving it an OAuth client from your own Google Cloud project. This file is optional: without it, people sign in with an email and password.
 
-Google only confirms who someone is. The server keeps an ordinary Misty account for them and stores none of their Google tokens. An account made with a password is never joined to a Google sign-in because the email matches: that person keeps signing in with their password. The server's owner always signs in with Google ([Server settings](/docs/self-hosting/server-settings)).
+Google only confirms who someone is. The server keeps an ordinary Misty account for them and stores none of their Google tokens. An account made with a password is never joined to a Google sign-in because the email matches: that person keeps signing in with their password.
 
 ## The account you need
 
@@ -18,8 +18,10 @@ A Google Cloud project with an OAuth client. It's free.
 
 | Variable | What it is |
 | --- | --- |
-| `GOOGLE_CLIENT_ID` | Your OAuth client's ID. Required. |
-| `GOOGLE_CLIENT_SECRET` | Your OAuth client's secret. It stays on the server. Required. |
+| `GOOGLE_CLIENT_ID` | Your OAuth client's ID. |
+| `GOOGLE_CLIENT_SECRET` | Your OAuth client's secret. It stays on the server. |
+
+Set both or neither.
 
 ## The redirect URI
 

@@ -1,7 +1,7 @@
 ---
 title: Advanced options
 order: 8
-updated: 2026-12-21
+updated: 2026-12-29
 ---
 
 # Advanced options
@@ -35,7 +35,7 @@ docker compose run --rm setup retire MISTY_AUTH_SIGNING_KEY
 | --- | --- |
 | `MISTY_AUTH_SIGNING_KEY`, `MISTY_OPERATOR_TOKEN` | The old value stays valid until you retire it. |
 | `DB_MIGRATION_PASSWORD` | The next start moves the database onto the new password. Retire the old one after that. |
-| `DB_PASSWORD`, `MISTY_METRICS_TOKEN`, `LIVEKIT_API_SECRET` | Nothing more: the next start uses the new value everywhere. |
+| `DB_PASSWORD`, `MISTY_METRICS_TOKEN`, `LIVEKIT_API_SECRET`, `MISTY_PUSH_VAPID_KEY` | Nothing more: the next start uses the new value everywhere. |
 
 The two keys that protect stored data can't be rotated: `SPACE_LINK_ENCRYPTION_KEY`, which encrypts people's second factors and push addresses, and the backup key (`MISTY_BACKUP_AGE_IDENTITY`).
 
@@ -52,8 +52,8 @@ Each moved key keeps its old value valid until you retire it. The two keys that 
 
 ## Accounts
 
-- Anyone who can reach your server's address can sign up. The first account isn't the owner: the owner signs in with Google as `MISTY_OWNER_EMAIL` ([Server settings](/docs/self-hosting/server-settings)).
-- People sign in with an email and password kept on your server, or with Google through your `oauth.env`.
+- Anyone who can reach your server's address can sign up. The first account isn't the owner by itself ([Server settings](/docs/self-hosting/server-settings#who-may-sign-in)).
+- People sign in with an email and password kept on your server, or with Google if you wrote `oauth.env`.
 
 Accounts start with no limits. To limit one, set its limits with the operator API, as a JSON object such as `{"storage_bytes":5000000000,"devices":null}` (`null` for unlimited).
 

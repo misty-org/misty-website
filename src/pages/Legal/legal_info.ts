@@ -7,6 +7,7 @@ export const legalInfo = {
   supportEmail: SUPPORT_EMAIL,
   siteUrl: "https://mistysys.com",
   lastUpdated: "December 22, 2026",
+  privacyUpdated: "December 29, 2026",
   minimumAge: 13,
   minimumAgeEeaUk: 16,
 } as const;
