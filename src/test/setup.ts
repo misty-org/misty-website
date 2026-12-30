@@ -35,6 +35,17 @@ Object.defineProperty(window, "localStorage", {
   value: new MemoryStorage(),
 });
 
+// jsdom lays nothing out, so there are no sizes to tell.
+window.ResizeObserver ??= class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+};
+
+// It has no media queries either: a wide screen with nothing special asked for.
+window.matchMedia ??= (query: string) =>
+  Object.assign(new EventTarget(), { matches: false, media: query }) as MediaQueryList;
+
 afterEach(() => {
   cleanup();
   window.localStorage.clear();

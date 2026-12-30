@@ -1,6 +1,5 @@
 export {
   DesktopSettingsFrame,
-  
+  type DesktopSettingsNavEntry,
+  type DesktopSettingsNavGroup,
 } from "./DesktopSettingsFrame";
-export { DesktopSettingsRow } from "./DesktopSettingsRow";
-export { DesktopSettingsSection } from "./DesktopSettingsSection";

@@ -1,13 +1,12 @@
 import { useState } from "react";
 
-import { Button, ConfirmDeleteDialog, Field, FieldError, Input, Text } from "@misty/ui";
+import { Button, ConfirmDeleteDialog, Field, FieldError, Input, RowItem, Text } from "@misty/ui";
 
 import {
   AccountDeletionBlockedError,
   beginAccountDeletion,
   type AccountDeletionResponse,
 } from "../../api";
-import { customRowClass } from "../../components/SettingsRows";
 
 const CONFIRMATION = "DELETE";
 
@@ -51,7 +50,7 @@ export function DangerZone({ onDeleted }: { onDeleted: () => void }) {
 
   if (result) {
     return (
-      <div className={`${customRowClass} flex flex-col gap-2`}>
+      <RowItem multiline className="flex-col items-start gap-2 py-2">
         <Text wrap size="control" role="status">
           Deletion requested.
         </Text>
@@ -59,12 +58,12 @@ export function DangerZone({ onDeleted }: { onDeleted: () => void }) {
           Your account is scheduled for deletion. It stays recoverable for 30
           days if you sign in again and cancel.
         </Text>
-      </div>
+      </RowItem>
     );
   }
 
   return (
-    <div className={`${customRowClass} flex flex-col gap-3`}>
+    <RowItem multiline className="flex-col items-stretch gap-3 py-2">
       <Text wrap size="control" tone="muted">
         Deleting your account removes your profile, your files in Spaces, and space
         memberships after a 30-day recovery window. This cannot be undone once
@@ -121,6 +120,6 @@ export function DangerZone({ onDeleted }: { onDeleted: () => void }) {
         confirmLabel="Delete account"
         onConfirm={confirmDelete}
       />
-    </div>
+    </RowItem>
   );
 }

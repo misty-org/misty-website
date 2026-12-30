@@ -11,11 +11,11 @@ import {
   FieldError,
   notify,
   PaneLoading,
+  SettingsRow,
   Text,
   useNow,
 } from "@misty/ui";
 
-import { DesktopSettingsRow } from "@/components/settings";
 import type { AccountSession } from "../../security_api";
 import { activeWords, sessionName, where } from "../../session_words";
 import { useSessionsStore } from "../../sessions_store";
@@ -159,7 +159,7 @@ export function Sessions() {
   return (
     <>
       {sessions.map((session) => (
-        <DesktopSettingsRow
+        <SettingsRow
           key={session.id}
           label={sessionName(session)}
           description={describe(session, now)}
@@ -176,17 +176,17 @@ export function Sessions() {
               Sign out
             </Button>
           )}
-        </DesktopSettingsRow>
+        </SettingsRow>
       ))}
       {others.length > 1 ? (
-        <DesktopSettingsRow label="Sign out of other sessions">
+        <SettingsRow label="Sign out of other sessions">
           <Button
             variant="secondary"
             onClick={() => ask({ kind: "others", count: others.length })}
           >
             Sign out all…
           </Button>
-        </DesktopSettingsRow>
+        </SettingsRow>
       ) : null}
       <SignOutDialog
         asking={asking}

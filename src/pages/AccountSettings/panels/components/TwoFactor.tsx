@@ -16,12 +16,12 @@ import {
   notify,
   PaneLoading,
   QrCode,
+  SettingsRow,
   Surface,
   Text,
   WordGrid,
 } from "@misty/ui";
 
-import { DesktopSettingsRow } from "@/components/settings";
 import { useUserStore } from "@/store/user_store";
 import {
   confirmSecondFactor,
@@ -344,7 +344,7 @@ export function TwoFactor({ on }: { on: boolean }) {
 
   return (
     <>
-      <DesktopSettingsRow
+      <SettingsRow
         label="Two-factor authentication"
         description={
           on ? "Signing in asks for a code from your authenticator app" : "Signing in asks only for your password"
@@ -353,16 +353,16 @@ export function TwoFactor({ on }: { on: boolean }) {
         <Button variant="secondary" onClick={() => setOpen(on ? "off" : "on")}>
           {on ? "Turn off…" : "Turn on…"}
         </Button>
-      </DesktopSettingsRow>
+      </SettingsRow>
       {on ? (
-        <DesktopSettingsRow
+        <SettingsRow
           label="Backup codes"
           description="Each signs you in once without your authenticator app"
         >
           <Button variant="secondary" onClick={() => setOpen("codes")}>
             Make new codes…
           </Button>
-        </DesktopSettingsRow>
+        </SettingsRow>
       ) : null}
       {open === "on" ? (
         <TurnOnDialog onClose={close} onTurnedOn={() => patchMe({ second_factor: true })} />

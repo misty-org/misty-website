@@ -40,14 +40,14 @@ const sections: LegalSectionDef[] = [
         <LegalList
           items={[
             <>
-              <strong className="font-medium text-foreground">Account details:</strong>{" "}
+              <strong className="font-medium text-cream-bright">Account details:</strong>{" "}
               your name, email address, password (stored only as a secure
               hash), and profile picture if you add one. If you sign in with
               Google, we receive your name, email address, and profile picture
               from Google.
             </>,
             <>
-              <strong className="font-medium text-foreground">Your spaces:</strong>{" "}
+              <strong className="font-medium text-cream-bright">Your spaces:</strong>{" "}
               the messages, direct messages, projects and tasks, artifacts (with
               every version kept until someone deletes it), shared workspaces
               and their agent chats, memory shared with
@@ -64,31 +64,50 @@ const sections: LegalSectionDef[] = [
               when you start sharing it.
             </>,
             <>
-              <strong className="font-medium text-foreground">Your agents:</strong>{" "}
-              Bots and Workspace agents belong to you, not to a space, and only
-              your account can open them. They run on your computer. So you can
-              read and continue your chats on your other devices, the server
-              keeps each Bot's name and picture, the names of your workspaces
-              and their Git branches and folder paths, and your agent chats:
-              the title, engine, status and computer of each, what you and the
-              agent wrote, and the steps it took, which can include command
-              output and parts of files. Before a chat is uploaded, your
-              computer removes passwords and keys it recognizes and shortens
-              long output. It can't recognize every secret, so keep them out of
-              your chats. The chats of a workspace you share in a space can be
-              read by everyone in that workspace. When someone asks one of your Bots something in a
-              space, the server keeps its draft reply for you, and the reply you
-              post is kept in that channel like any message.
+              <strong className="font-medium text-cream-bright">Your agents:</strong>{" "}
+              Your Bots and personal agents belong to you, not to a space, and
+              their chats are private to your account by default. They run on
+              your computer. So you can read and continue your chats on your
+              other devices, the server keeps each Bot's name and picture, the
+              names of your workspaces and their Git branches and folder paths,
+              and your agent chats: the title, engine, status and computer of
+              each, what you and the agent wrote, and the steps it took, which
+              can include command output and parts of files. Before a chat is
+              uploaded, your computer removes passwords and keys it recognizes,
+              strips paths outside the chat's folder, and shortens long output.
+              It can't recognize every secret, so keep them out of your chats.
+              You can explicitly share a Build chat view-only with chosen people
+              in one space (off by default, and you can end it at any time; Bot,
+              helper, and page chats can't be shared). Sharing a Build chat
+              strips local paths, outside file names, and recognized secrets
+              from older and new turns; viewers can read it and copy it into
+              their own agent, never write in it or control your agent, and it
+              never enters the space's memory or search. Any copy a viewer makes
+              stays in their own account. If a Build chat runs in its own VM,
+              you can also let chosen people of that space work in it (off by
+              default). What they write, steer, stop, or approve there is stored
+              with their name and the time and shown to everyone the chat is
+              shared with, along with who is looking at it and typing. Their
+              messages use your agent account, and a preview of the app they
+              build passes through our server to them without being stored. In
+              a shared workspace, everyone in it
+              can read its chats and queue messages to run on their own
+              computer; only the sender answers what their agent asks unless the
+              sender turns on teammate answers to plain questions for that
+              workspace (permission requests, secrets, and plans always stay
+              with the sender). When someone asks one of your Bots something in
+              a space, the server keeps its draft reply for you, and the reply
+              you post is kept in that channel like any message.
             </>,
             <>
-              <strong className="font-medium text-foreground">Memory:</strong>{" "}
+              <strong className="font-medium text-cream-bright">Memory:</strong>{" "}
               what you or your agents save to memory is stored on the server you
               use as plain text. Private memory can be opened only by your
               account. Memory you share with a space can be read by its members
               and by the Bots they use there.
             </>,
             <>
-              <strong className="font-medium text-foreground">Billing details:</strong>{" "}
+              <strong className="font-medium text-cream-bright">Billing details:</strong>{" "}
               if you subscribe to a paid plan, Stripe collects your payment
               card and billing address, and uses the address to work out sales
               tax or VAT. We receive your email address and Stripe's records of
@@ -96,7 +115,7 @@ const sections: LegalSectionDef[] = [
               refunds or disputes, never the full card number.
             </>,
             <>
-              <strong className="font-medium text-foreground">Support messages:</strong>{" "}
+              <strong className="font-medium text-cream-bright">Support messages:</strong>{" "}
               anything you send us by email.
             </>,
           ]}
@@ -105,14 +124,14 @@ const sections: LegalSectionDef[] = [
         <LegalList
           items={[
             <>
-              <strong className="font-medium text-foreground">Usage:</strong>{" "}
+              <strong className="font-medium text-cream-bright">Usage:</strong>{" "}
               the storage you use, and how many spaces you have and how
               many people are in them, which we need to apply your plan's
               limits. Web search is done by your engine on your computer, so
               search terms never reach us.
             </>,
             <>
-              <strong className="font-medium text-foreground">Sessions:</strong>{" "}
+              <strong className="font-medium text-cream-bright">Sessions:</strong>{" "}
               for each device you sign in on, its name, its system and app
               version, when it was last used, and a fingerprint of the key it
               signs in with. We use them to keep you signed in, to show you
@@ -122,7 +141,7 @@ const sections: LegalSectionDef[] = [
               hashes.
             </>,
             <>
-              <strong className="font-medium text-foreground">Technical data:</strong>{" "}
+              <strong className="font-medium text-cream-bright">Technical data:</strong>{" "}
               IP address, device and app version, and request logs that our
               servers and network provider record when Misty connects to them.
               We use these to keep Misty working and secure.
@@ -159,8 +178,8 @@ const sections: LegalSectionDef[] = [
             ],
             [
               "Your agent chats",
-              "Encrypted in transit (TLS); stored on the computer they run on and on the server you use, readable only by your account, checked on every request",
-              "Yes. Needed to show them on your other devices",
+              "Encrypted in transit (TLS); stored on the computer they run on and on the server you use. Readable only by your account by default, or by chosen people in one space when you explicitly share a Build chat, checked on every request",
+              "Yes. Needed to show them on your other devices and to anyone you share a Build chat with",
             ],
             [
               "Calls",
@@ -269,7 +288,8 @@ const sections: LegalSectionDef[] = [
         <p>
           Only the content needed for the feature you use is sent. If you don't
           want content processed by AI providers, don't use AI features on it,
-          and don't add it to spaces where other members use AI.
+          don't add it to spaces where other members use AI, and don't share a
+          Build chat containing it.
         </p>
       </>
     ),
@@ -278,7 +298,7 @@ const sections: LegalSectionDef[] = [
     id: "sharing",
     title: "Who we share information with",
     inShort:
-      "Only the service providers we need to run Misty, the people you share spaces with, and the authorities when legally required.",
+      "Only the service providers we need to run Misty, the people you share spaces or Build chats with, and the authorities when legally required.",
     body: (
       <>
         <p>
@@ -316,7 +336,7 @@ const sections: LegalSectionDef[] = [
         <p>We also share information:</p>
         <LegalList
           items={[
-            "with the members of any space you share content with, including what your agents post there;",
+            "with the members of any space you share content with, including what your agents post there and the chats of any shared workspace, and with the chosen people in a space you explicitly share a Build chat with view-only;",
             "when required by law, such as a valid subpoena or court order, or when needed to protect someone's safety or our rights. Where allowed, we will tell you first;",
             "with a successor if Misty is transferred to a company we form or to a buyer. The successor must honor this policy, and we will notify you.",
           ]}
@@ -385,7 +405,7 @@ const sections: LegalSectionDef[] = [
           items={[
             "Account details and content: while your account is open.",
             "Spaces and files you delete: kept for 30 days, then removed.",
-            "Your agent chats: while your account is open, or until you delete them.",
+            "Your agent chats: while your account is open, or until you delete them. If you shared a Build chat view-only, ending the share, leaving the space, or deleting the chat or your account ends viewers' access right away, though any copy a viewer already made stays in their own account.",
             "Your Bots, workspaces and private memory: while your account is open, or until you delete them.",
             "Memory shared with a space: it stays with the space until it's withdrawn there.",
             "After you delete your account: it's removed after 30 days. Then we delete your personal information or permanently anonymize it so it can't be linked to you.",
@@ -412,7 +432,7 @@ const sections: LegalSectionDef[] = [
           items={[
             `Get a copy: in the Misty app, open Settings, then Profile, and export your data, or email ${supportEmail} from your account email.`,
             "Correct: update your name, email, and profile picture in Account Settings.",
-            "Your agents: delete a Bot, a chat, or anything saved to memory in Misty at any time. What an agent already posted in a space stays with the space.",
+            "Your agents: stop sharing a Build chat or letting someone work in it, or delete a Bot, a chat, or anything saved to memory in Misty at any time. Ending a share or deleting a shared Build chat removes viewers' access right away, though any copy they already made stays in their own account; what an agent already posted in a space stays with the space.",
             "Delete: delete your account in Account Settings → Profile. You will first need to hand off or delete spaces you own that have other members.",
             "Opt out: turn off product update emails in Account Settings, or use the unsubscribe link in any email.",
           ]}
@@ -536,7 +556,7 @@ export default function Privacy() {
       title="Privacy policy"
       lastUpdated={legalInfo.privacyUpdated}
       intro={
-        <p className="text-page leading-7 text-muted-foreground">
+        <p className="text-body text-cream-muted">
           This policy explains what information Misty collects, why, who we
           share it with, and the choices you have. It applies to the Misty app,
           this website, and Misty Cloud. A self-hosted Misty server is run by
@@ -546,7 +566,7 @@ export default function Privacy() {
       highlights={[
         "We don't sell your data, show ads, or use advertising trackers.",
         "Neither our website nor the app has analytics or crash reporting.",
-        "Agents run on your own computers, and their model calls go straight to your engine's provider. The server you use stores your chats, so you can open them on your other devices, along with your Bots and your memory.",
+        "Agents run on your own computers, and their model calls go straight to your engine's provider. The server you use stores your chats, Bots, and memory so you can open them on your other devices; personal chats stay private unless you explicitly share a Build chat view-only in a space.",
         "Spaces, agent chats and memory are stored on the server you use, and calls pass through it. None of it is end-to-end encrypted. Your sign-ins are bound to your devices.",
         "Misty hosts no model and never sees your engines' keys.",
         "If you subscribe to a paid plan, Stripe handles your card. We never see the full number.",

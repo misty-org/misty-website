@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { Button, Mark, Text } from "@misty/ui";
+import { Button, ButtonStack, Mark, Separator, Text } from "@misty/ui";
 
 import { beginGoogleSignIn } from "./api";
 
@@ -27,22 +27,23 @@ export default function GoogleSignInButton({
   }
 
   return (
-    <div className="flex flex-col gap-5">
-      <Text bare size="control" tone="muted" as="div" className="flex items-center gap-3" aria-hidden="true">
-        <span className="h-px flex-1 bg-border" />
+    <div className="flex flex-col gap-4">
+      <Text bare size="meta" tone="muted" as="div" className="flex items-center gap-3" aria-hidden="true">
+        <Separator className="flex-1" />
         or
-        <span className="h-px flex-1 bg-border" />
+        <Separator className="flex-1" />
       </Text>
-      <Button
-        size="lg"
-        disabled={disabled || starting}
-        aria-busy={starting}
-        className="w-full"
-        icon={<Mark of="google-logo" size={16} aria-hidden />}
-        onClick={() => void start()}
-      >
-        Continue with Google
-      </Button>
+      <ButtonStack>
+        <Button
+          padding="roomy"
+          disabled={disabled || starting}
+          aria-busy={starting}
+          icon={<Mark of="google-logo" aria-hidden />}
+          onClick={() => void start()}
+        >
+          Continue with Google
+        </Button>
+      </ButtonStack>
     </div>
   );
 }

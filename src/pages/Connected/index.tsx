@@ -1,11 +1,12 @@
+import { Text } from "@misty/ui";
 import AuthShell from "../Auth/AuthShell";
 
 export default function Connected() {
   return (
     <AuthShell title="You're connected">
-      <p className="text-center text-muted-foreground">
+      <Text wrap size="body" tone="muted" className="text-center">
         Go back to Misty to use it. You can close this tab.
-      </p>
+      </Text>
     </AuthShell>
   );
 }

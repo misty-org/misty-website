@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { cn } from "@misty/ui";
+import { cn, Text } from "@misty/ui";
 
 export function PageHeader({
   title,
@@ -18,7 +18,9 @@ export function PageHeader({
         className,
       )}
     >
-      <h1 className="max-w-3xl marketing-heading text-foreground">{title}</h1>
+      <Text as="h1" bare tone="bright" className="max-w-3xl marketing-heading">
+        {title}
+      </Text>
       {action ? <div>{action}</div> : null}
     </header>
   );

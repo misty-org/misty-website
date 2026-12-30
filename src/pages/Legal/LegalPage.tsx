@@ -1,5 +1,16 @@
 import type { ReactNode } from "react";
 import { NavLink } from "react-router";
+import {
+  InlineLink,
+  Surface,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  Text,
+} from "@misty/ui";
 
 import { PageHeader, PublicPage } from "@/components/marketing";
 import { legalInfo } from "./legal_info";
@@ -29,47 +40,50 @@ export default function LegalPage({
       <PageHeader title={title} />
 
       <div className="max-w-3xl">
-        <p className="text-page text-muted-foreground">
+        <Text wrap size="body" tone="muted">
           Last updated {lastUpdated}
-        </p>
+        </Text>
 
         {intro ? <div className="mt-8 grid gap-4">{intro}</div> : null}
 
         {highlights?.length ? (
-          <section
+          <Surface
+            as="section"
+            tone="card"
+            radius="xl"
             aria-labelledby="legal-short-version"
-            className="mt-10 rounded-xl border border-border bg-card p-5 sm:p-6"
+            className="mt-10 border border-charcoal-border p-(--ui-page-inset) sm:p-6"
           >
-            <h2
+            <Text
+              as="h2"
+              bare
               id="legal-short-version"
-              className="text-page font-medium text-foreground"
+              size="page"
+              weight="medium"
+              tone="bright"
             >
               The short version
-            </h2>
-            <ul className="mt-3 grid list-disc gap-2 pl-5 text-page leading-7 text-muted-foreground marker:text-muted-foreground/60">
+            </Text>
+            <ul className="mt-3 grid list-disc gap-2 pl-5 text-body text-cream-muted marker:text-cream-muted/60">
               {highlights.map((highlight, index) => (
                 <li key={index}>{highlight}</li>
               ))}
             </ul>
-          </section>
+          </Surface>
         ) : null}
 
         <nav aria-labelledby="legal-contents" className="mt-10">
-          <h2
-            id="legal-contents"
-            className="text-page font-medium text-foreground"
-          >
+          <Text as="h2" bare id="legal-contents" size="page" weight="medium" tone="bright">
             Contents
-          </h2>
-          <ol className="mt-3 grid gap-1.5 text-page text-muted-foreground sm:grid-cols-2 sm:gap-x-8">
+          </Text>
+          <ol className="mt-3 grid gap-1.5 text-body text-cream-muted sm:grid-cols-2 sm:gap-x-8">
             {sections.map((section, index) => (
               <li key={section.id}>
-                <a
-                  href={`#${section.id}`}
-                  className="hover:text-foreground hover:underline hover:underline-offset-4"
-                >
-                  {index + 1}. {section.title}
-                </a>
+                <InlineLink asChild className="no-underline hover:underline">
+                  <a href={`#${section.id}`}>
+                    {index + 1}. {section.title}
+                  </a>
+                </InlineLink>
               </li>
             ))}
           </ol>
@@ -83,19 +97,25 @@ export default function LegalPage({
               aria-labelledby={`${section.id}-heading`}
               className="scroll-mt-24"
             >
-              <h2
+              <Text
+                as="h2"
+                wrap
                 id={`${section.id}-heading`}
-                className="text-xl font-medium tracking-[-0.02em] text-foreground"
+                size="title"
+                weight="semibold"
+                tone="bright"
               >
                 {index + 1}. {section.title}
-              </h2>
+              </Text>
               {section.inShort ? (
-                <p className="mt-3 text-page leading-7 text-foreground/80">
-                  <span className="font-medium text-foreground">In short:</span>{" "}
+                <Text wrap size="body" tone="default" className="mt-3">
+                  <Text bare weight="medium" tone="bright">
+                    In short:
+                  </Text>{" "}
                   {section.inShort}
-                </p>
+                </Text>
               ) : null}
-              <div className="mt-4 grid gap-4 text-page leading-7 text-muted-foreground">
+              <div className="mt-4 grid gap-4 text-body text-cream-muted">
                 {section.body}
               </div>
             </section>
@@ -108,7 +128,7 @@ export default function LegalPage({
 
 export function LegalList({ items }: { items: ReactNode[] }) {
   return (
-    <ul className="grid list-disc gap-2 pl-5 marker:text-muted-foreground/60">
+    <ul className="grid list-disc gap-2 pl-5 marker:text-cream-muted/60">
       {items.map((item, index) => (
         <li key={index}>{item}</li>
       ))}
@@ -118,7 +138,9 @@ export function LegalList({ items }: { items: ReactNode[] }) {
 
 export function LegalSubheading({ children }: { children: ReactNode }) {
   return (
-    <h3 className="pt-2 text-page font-medium text-foreground">{children}</h3>
+    <Text as="h3" wrap size="page" weight="medium" tone="bright" className="pt-2">
+      {children}
+    </Text>
   );
 }
 
@@ -129,24 +151,23 @@ export function LegalLink({
   to: string;
   children: ReactNode;
 }) {
-  const className =
-    "text-foreground underline underline-offset-4 hover:text-foreground/80";
   if (to.startsWith("/")) {
     return (
-      <NavLink to={to} className={className}>
-        {children}
-      </NavLink>
+      <InlineLink asChild className="text-cream-bright">
+        <NavLink to={to}>{children}</NavLink>
+      </InlineLink>
     );
   }
   const external = /^https?:\/\//i.test(to);
   return (
-    <a
-      href={to}
-      className={className}
-      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-    >
-      {children}
-    </a>
+    <InlineLink asChild className="text-cream-bright">
+      <a
+        href={to}
+        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      >
+        {children}
+      </a>
+    </InlineLink>
   );
 }
 
@@ -162,33 +183,34 @@ export function LegalTable({
   rows: ReactNode[][];
 }) {
   return (
-    <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0" role="region" aria-label={columns.join(", ")} tabIndex={0}>
-      <table className="w-full min-w-[32rem] border-collapse text-left text-control leading-6">
-        <thead>
-          <tr className="border-b border-border">
+    <div
+      className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0"
+      role="region"
+      aria-label={columns.join(", ")}
+      tabIndex={0}
+    >
+      <Table unwrapped className="min-w-[32rem]">
+        <TableHeader>
+          <TableRow>
             {columns.map((column) => (
-              <th
-                key={column}
-                scope="col"
-                className="py-2 pr-4 font-medium text-foreground"
-              >
+              <TableHead key={column} scope="col">
                 {column}
-              </th>
+              </TableHead>
             ))}
-          </tr>
-        </thead>
-        <tbody>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
           {rows.map((row, rowIndex) => (
-            <tr key={rowIndex} className="border-b border-border/60 align-top">
+            <TableRow key={rowIndex} className="align-top">
               {row.map((cell, cellIndex) => (
-                <td key={cellIndex} className="py-2 pr-4">
+                <TableCell key={cellIndex} className="h-auto py-2">
                   {cell}
-                </td>
+                </TableCell>
               ))}
-            </tr>
+            </TableRow>
           ))}
-        </tbody>
-      </table>
+        </TableBody>
+      </Table>
     </div>
   );
 }

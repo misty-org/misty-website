@@ -8,7 +8,7 @@ description: Fixes for the problems people run into most with engines, sign-in, 
 # Troubleshooting
 
 Find the message or problem you see, then follow the fix. If nothing here helps, ask on
-[Discord](https://discord.gg/B5WgSw6uX) or email support@mistysys.com.
+[Discord](https://discord.gg/cZBgADznvp) or email support@mistysys.com.
 
 ## Engines and agents
 

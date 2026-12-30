@@ -2,7 +2,18 @@ import { Check } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
 import { PublicPage } from "@/components/marketing";
-import { Button, Disclosure, InlineLink, PaneLoading, Text } from "@misty/ui";
+import {
+  Badge,
+  Button,
+  Disclosure,
+  FieldError,
+  InlineLink,
+  PaneLoading,
+  RowGroup,
+  Separator,
+  Surface,
+  Text,
+} from "@misty/ui";
 import { marketingCopy } from "@/content/marketing_copy";
 import { DISCORD_URL, SUBSCRIPTION_SETTINGS_PATH, SUPPORT_EMAIL } from "@/lib/site";
 import { usePlanCheckout } from "./use_plan_checkout";
@@ -39,39 +50,45 @@ function PlanCard({
 }) {
   const id = `plan-${name.toLowerCase().replace(/\s+/g, "-")}`;
   return (
-    <section
+    <Surface
+      as="section"
       aria-labelledby={id}
-      className="flex flex-col rounded-xl border border-border bg-card p-6 lg:row-span-4 lg:grid lg:grid-rows-subgrid lg:gap-y-0"
+      tone="card"
+      radius="xl"
+      className="flex flex-col border border-charcoal-border p-(--ui-page-inset) sm:p-6 lg:row-span-4 lg:grid lg:grid-rows-subgrid lg:gap-y-0"
     >
       <div>
-        <div className="flex items-center gap-2">
-          <h2 id={id} className="text-xl font-medium text-foreground">
+        <div className="flex items-center gap-(--ui-row-gap)">
+          <Text as="h2" bare id={id} size="title" weight="medium" tone="bright">
             {name}
-          </h2>
-          {recommended ? (
-            <span className="rounded-md border border-border px-2 py-0.5 text-caption text-muted-foreground">
-              Recommended
-            </span>
-          ) : null}
+          </Text>
+          {recommended ? <Badge variant="outline">Recommended</Badge> : null}
         </div>
-        <p className="mt-1 text-control text-muted-foreground">{tagline}</p>
+        <Text wrap size="control" tone="muted" className="mt-1">
+          {tagline}
+        </Text>
       </div>
       <p className="mt-5 flex items-baseline gap-2">
-        <span className="text-4xl font-medium tracking-[-0.03em] text-foreground">
+        <Text bare size="display" weight="semibold" tone="bright" className="text-4xl tracking-[-0.03em]">
           {price}
-        </span>
-        <span className="text-control text-muted-foreground">{period}</span>
+        </Text>
+        <Text bare size="control" tone="muted">
+          {period}
+        </Text>
       </p>
       <div className="mt-5 flex">{action}</div>
-      <ul className="mt-6 grid content-start gap-2 border-t border-border pt-5 text-control leading-6 text-foreground/85">
-        {items.map((item, index) => (
-          <li key={index} className="grid grid-cols-[1rem_1fr] gap-2.5">
-            <Check aria-hidden="true" className="mt-1 size-4 text-foreground" />
-            <span>{item}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
+      <div className="mt-6 grid content-start gap-4">
+        <Separator />
+        <ul className="m-0 grid list-none content-start gap-2 p-0 text-control text-cream">
+          {items.map((item, index) => (
+            <li key={index} className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-(--ui-row-gap)">
+              <Check aria-hidden="true" className="mt-0.5 text-cream-bright" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Surface>
   );
 }
 
@@ -82,9 +99,7 @@ function Question({
   question: string;
   children: ReactNode;
 }) {
-  return (
-    <Disclosure title={question}>{children}</Disclosure>
-  );
+  return <Disclosure title={question}>{children}</Disclosure>;
 }
 
 function PricingQuestions() {
@@ -99,26 +114,27 @@ function PricingQuestions() {
           wrap
           size="display"
           weight="medium"
+          tone="bright"
           id="pricing-questions"
-          className="tracking-[-0.02em] text-foreground"
+          className="tracking-[-0.02em]"
         >
           Questions
         </Text>
-        <Text wrap size="page" tone="muted">
+        <Text wrap size="body" tone="muted">
           Something else? Ask on{" "}
-          <InlineLink asChild className="text-foreground">
+          <InlineLink asChild>
             <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer">
               Discord
             </a>
           </InlineLink>{" "}
           or email{" "}
-          <InlineLink asChild className="text-foreground">
+          <InlineLink asChild>
             <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
           </InlineLink>
           .
         </Text>
       </div>
-      <div className="flex flex-col gap-0.5 rounded-xl border-t border-border bg-row-hover p-1">
+      <RowGroup>
         {pricingQuestions.map(({ question, answer }) => (
           <Question key={question} question={question}>
             {answer}
@@ -135,7 +151,7 @@ function PricingQuestions() {
           </InlineLink>
           .
         </Question>
-      </div>
+      </RowGroup>
     </section>
   );
 }
@@ -154,7 +170,7 @@ function PaidAction({
   }
   if (isPaidPlan(checkout.plan)) {
     return (
-      <Button size="lg" asChild>
+      <Button size="lg" padding="roomy" asChild>
         <SiteLink to={SUBSCRIPTION_SETTINGS_PATH}>
           {checkout.plan === plan ? "Manage subscription" : `Switch to ${plans[plan].name}`}
         </SiteLink>
@@ -164,16 +180,17 @@ function PaidAction({
   const chosen = checkoutPlan(plan, yearly);
   return (
     <div className="flex flex-col items-start gap-2">
-      <Button variant={plan === "pro" ? "primary" : "secondary"} size="lg"
+      <Button
+        variant={plan === "pro" ? "primary" : "secondary"}
+        size="lg"
+        padding="roomy"
         disabled={checkout.starting !== null}
         onClick={() => void checkout.start(chosen)}
       >
         Get {plans[plan].name}
       </Button>
       {checkout.error && checkout.failed === chosen ? (
-        <p role="alert" className="text-page text-muted-foreground">
-          {checkout.error}
-        </p>
+        <FieldError message={<span role="alert">{checkout.error}</span>} />
       ) : null}
     </div>
   );
@@ -188,9 +205,9 @@ export default function Pricing() {
   return (
     <PublicPage>
       <div>
-        <h1 className="pb-6 text-center marketing-heading text-foreground">
+        <Text as="h1" bare tone="bright" className="block pb-6 text-center marketing-heading">
           {marketingCopy.pricing.title}
-        </h1>
+        </Text>
 
         <div className="mb-10 flex justify-center">
           <BillingToggle
@@ -210,11 +227,15 @@ export default function Pricing() {
             items={[
               ...includes.free,
               <>
-                Or <SiteLink to="/docs/self-hosting">host your own</SiteLink>, with no limits
+                Or{" "}
+                <InlineLink asChild>
+                  <SiteLink to="/docs/self-hosting">host your own</SiteLink>
+                </InlineLink>
+                , with no limits
               </>,
             ]}
             action={
-              <Button size="lg" asChild>
+              <Button size="lg" padding="roomy" asChild>
                 <SiteLink to="/download">Download Misty</SiteLink>
               </Button>
             }

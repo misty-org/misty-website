@@ -72,7 +72,7 @@ describe("the navbar", () => {
     const pricing = within(nav).getAllByRole("link", { name: "Pricing" });
     expect(pricing[0]).toHaveAttribute("data-active", "true");
     expect(within(nav).getAllByRole("link", { name: "Download" })[0]).toHaveAttribute("data-active", "false");
-    expect(within(nav).getByRole("link", { name: "Misty on GitHub" })).toHaveAttribute("href", "https://github.com/misty-org/misty");
+    expect(within(nav).getByRole("link", { name: "Misty on GitHub" })).toHaveAttribute("href", "https://github.com/misty-org");
   });
 
   it("signs in from the page the visitor is on", async () => {
@@ -126,6 +126,8 @@ describe("the navbar", () => {
     fireEvent.click(await screen.findByRole("menuitem", { name: "Settings" }));
     expect(onOpenSettings).toHaveBeenCalled();
 
+    // The closed menu hands the focus back a moment later; one opened before that closes again.
+    await act(() => new Promise<void>((resolve) => setTimeout(resolve, 0)));
     fireEvent.keyDown(trigger, { key: "Enter" });
     fireEvent.click(await screen.findByRole("menuitem", { name: "Sign out" }));
     expect(auth.logout).toHaveBeenCalledWith();
@@ -199,7 +201,11 @@ describe("the footer", () => {
       "href",
       "/privacy#cookies",
     );
-    expect(screen.getByRole("link", { name: "X.com link placeholder" })).not.toHaveAttribute("target");
+    expect(screen.getByRole("link", { name: "X.com" })).toHaveAttribute("href", "https://x.com/mistysys");
+    expect(screen.getByRole("link", { name: "X.com" })).toHaveAttribute("target", "_blank");
+    expect(screen.getByRole("link", { name: "Discord" })).toHaveAttribute("href", "https://discord.gg/cZBgADznvp");
     expect(screen.getByRole("link", { name: "Discord" })).toHaveAttribute("target", "_blank");
+    expect(screen.queryByRole("link", { name: /YouTube/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /Instagram/i })).not.toBeInTheDocument();
   });
 });

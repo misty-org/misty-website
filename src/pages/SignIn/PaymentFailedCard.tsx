@@ -1,4 +1,4 @@
-import { Button, InlineLink, Text } from "@misty/ui";
+import { Button, ButtonStack, InlineLink, Text } from "@misty/ui";
 
 import { postProofForm } from "@/lib/account_proof";
 import { ACCOUNT_PORTAL_URL } from "@/lib/site";
@@ -21,19 +21,20 @@ export default function PaymentFailedCard({
           </InlineLink>
         }
       >
-        <div className="grid gap-6">
-          <Text wrap size="page" role="status" className="text-pretty">
+        <div className="grid gap-5">
+          <Text wrap size="body" role="status" className="text-pretty">
             A payment for your plan failed, so your account is suspended. Your data is safe,
             and the account comes back once the payment goes through.
           </Text>
-          <Button
-            variant="primary"
-            size="lg"
-            className="w-full"
-            onClick={() => postProofForm(ACCOUNT_PORTAL_URL, proof)}
-          >
-            Update card
-          </Button>
+          <ButtonStack>
+            <Button
+              variant="primary"
+              padding="roomy"
+              onClick={() => postProofForm(ACCOUNT_PORTAL_URL, proof)}
+            >
+              Update card
+            </Button>
+          </ButtonStack>
         </div>
       </AuthCard>
     </AuthShell>

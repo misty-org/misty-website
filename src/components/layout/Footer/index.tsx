@@ -1,13 +1,7 @@
-import { useLocation } from "react-router";
-
 import { BrandLogo } from "@/components/brand/BrandLogo";
-import { cn } from "@misty/ui";
+import { Button, cn, InlineLink, Surface, Text } from "@misty/ui";
 import { columns, legalLinks, socialLinks } from "./footer_links";
 import { SiteLink } from "@/components/SiteLink";
-import { isHomePath } from "@/pages/Home/use_section_route";
-
-const linkClass =
-  "w-fit text-control leading-6 text-foreground transition-opacity hover:opacity-75 focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 function FooterColumns() {
   return (
@@ -16,28 +10,29 @@ function FooterColumns() {
         <nav
           key={column.label}
           aria-label={`${column.label} footer links`}
-          className="flex flex-col gap-1.5"
+          className="flex flex-col items-start gap-0.5"
         >
-          <h2 className="mb-1 text-control font-medium text-muted-foreground">
+          <Text
+            as="h2"
+            bare
+            size="control"
+            weight="medium"
+            tone="muted"
+            className="mb-1 px-(--ui-control-inset)"
+          >
             {column.label}
-          </h2>
-          {column.links.map((link) =>
-            link.external ? (
-              <a
-                key={link.text}
-                href={link.to}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={linkClass}
-              >
-                {link.text}
-              </a>
-            ) : (
-              <SiteLink key={link.text} to={link.to} className={linkClass}>
-                {link.text}
-              </SiteLink>
-            ),
-          )}
+          </Text>
+          {column.links.map((link) => (
+            <Button key={link.text} asChild variant="quiet" justify="start">
+              {link.external ? (
+                <a href={link.to} target="_blank" rel="noopener noreferrer">
+                  {link.text}
+                </a>
+              ) : (
+                <SiteLink to={link.to}>{link.text}</SiteLink>
+              )}
+            </Button>
+          ))}
         </nav>
       ))}
     </>
@@ -46,76 +41,89 @@ function FooterColumns() {
 
 function FooterSocials() {
   return (
-    <div className="mt-5 grid max-w-xs auto-rows-6 grid-cols-2 gap-x-5 gap-y-1">
-      {socialLinks.map(({ label, href, icon: Icon, placeholder }) => (
-        <a
-          key={label}
-          href={href}
-          target={placeholder ? undefined : "_blank"}
-          rel={placeholder ? undefined : "noopener noreferrer"}
-          aria-label={placeholder ? `${label} link placeholder` : label}
-          className="group grid h-6 w-fit grid-cols-[1.25rem_auto] items-center gap-2 text-control leading-none text-foreground transition-opacity hover:opacity-75 focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          <Icon aria-hidden="true" className="size-4 justify-self-center" />
-          <span className="leading-none">{label}</span>
-        </a>
+    <div className="mt-4 flex flex-col items-start gap-0.5">
+      {socialLinks.map(({ label, href, icon: Icon }) => (
+        <Button key={label} asChild variant="quiet" justify="start" icon={Icon}>
+          <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label}>
+            {label}
+          </a>
+        </Button>
       ))}
     </div>
   );
 }
 
-export default function Footer({ className }: { className?: string } = {}) {
-  const location = useLocation();
-
+function FooterBackdrop() {
   return (
-    <footer
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 flex select-none items-center justify-center overflow-hidden"
+      style={{
+        WebkitMaskImage:
+          "linear-gradient(to bottom, rgb(0 0 0 / 0.4), rgb(0 0 0 / 1) 70%, rgb(0 0 0 / 0.85))",
+        maskImage:
+          "linear-gradient(to bottom, rgb(0 0 0 / 0.4), rgb(0 0 0 / 1) 70%, rgb(0 0 0 / 0.85))",
+      }}
+    >
+      <span
+        className="whitespace-nowrap font-bold uppercase leading-none tracking-[0.06em]"
+        style={{
+          fontSize: "clamp(5.5rem, 26vw, 21.5rem)",
+          color: "color-mix(in oklch, var(--misty-theme-text-bright) 7.5%, transparent)",
+        }}
+      >
+        MISTY
+      </span>
+    </div>
+  );
+}
+
+export default function Footer({ className }: { className?: string } = {}) {
+  return (
+    <Surface
+      as="footer"
+      tone="page"
       className={cn(
-        "relative z-10 border-t border-border",
-        isHomePath(location.pathname) && "home-content-rail",
+        "relative z-10 overflow-hidden border-t border-charcoal-border",
         className,
       )}
     >
-      <div className="site-container py-6">
-        <div className="px-1.5">
-          <div className="grid gap-y-8 md:grid-cols-[minmax(0,1fr)_auto] md:gap-x-12 lg:gap-x-20">
-            <div>
-              <SiteLink
-                to="/"
-                aria-label="Misty footer"
-                className="flex w-fit items-center gap-2 text-title font-semibold tracking-[-0.035em] text-foreground focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <BrandLogo />
-                <span>Misty</span>
-              </SiteLink>
-              <FooterSocials />
-            </div>
-
-            <div className="grid grid-cols-2 gap-x-12 sm:gap-x-20 lg:gap-x-24">
-              <FooterColumns />
-            </div>
+      <FooterBackdrop />
+      <div className="site-container relative z-10 py-6">
+        <div className="grid gap-y-8 md:grid-cols-[minmax(0,1fr)_auto] md:gap-x-12 lg:gap-x-20">
+          <div>
+            <SiteLink
+              to="/"
+              aria-label="Misty footer"
+              className="inline-flex w-fit items-center gap-(--ui-row-gap) px-(--ui-control-inset) text-title font-semibold tracking-[-0.035em] text-cream-bright"
+            >
+              <BrandLogo />
+              <span>Misty</span>
+            </SiteLink>
+            <FooterSocials />
           </div>
 
-          <div className="mt-6 flex flex-col items-center gap-2 pt-3 text-center text-control text-muted-foreground sm:flex-row sm:justify-center sm:gap-x-8">
-            <span>
-              &copy; {new Date().getFullYear()} Misty. All rights reserved.
-            </span>
-            <nav
-              aria-label="Legal"
-              className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1"
-            >
-              {legalLinks.map((link) => (
-                <SiteLink
-                  key={link.to}
-                  to={link.to}
-                  className="text-foreground transition-opacity hover:opacity-75 focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  {link.text}
-                </SiteLink>
-              ))}
-            </nav>
+          <div className="grid grid-cols-2 gap-x-12 sm:gap-x-20 lg:gap-x-24">
+            <FooterColumns />
           </div>
         </div>
+
+        <div className="mt-6 flex flex-col items-center gap-2 pt-3 text-center sm:flex-row sm:justify-center sm:gap-x-8">
+          <Text bare size="meta" tone="muted">
+            &copy; {new Date().getFullYear()} Misty. All rights reserved.
+          </Text>
+          <nav
+            aria-label="Legal"
+            className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1"
+          >
+            {legalLinks.map((link) => (
+              <InlineLink key={link.to} asChild className="text-meta text-cream no-underline hover:underline">
+                <SiteLink to={link.to}>{link.text}</SiteLink>
+              </InlineLink>
+            ))}
+          </nav>
+        </div>
       </div>
-    </footer>
+    </Surface>
   );
 }

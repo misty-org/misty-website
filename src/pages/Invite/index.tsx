@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 
 import { SiteLink } from "@/components/SiteLink";
-import { Button, PaneLoading } from "@misty/ui";
+import { Button, PaneLoading, Text } from "@misty/ui";
 import { apiBase } from "@/lib/api_base";
 import AuthCard from "../Auth/AuthCard";
 import AuthShell from "../Auth/AuthShell";
@@ -12,7 +12,7 @@ const STEPS: AuthStep[] = [
   {
     text: "Create your free Misty account.",
     action: (
-      <Button variant="primary" asChild>
+      <Button variant="primary" padding="roomy" asChild>
         <SiteLink to="/register">Create account</SiteLink>
       </Button>
     ),
@@ -20,7 +20,7 @@ const STEPS: AuthStep[] = [
   {
     text: "Download Misty and install it on your computer.",
     action: (
-      <Button asChild>
+      <Button padding="roomy" asChild>
         <SiteLink to="/download">Download</SiteLink>
       </Button>
     ),
@@ -64,10 +64,10 @@ export default function Invite() {
     <AuthShell title={title} wide>
       <AuthCard
         footer={
-          <p className="text-center text-page leading-7 text-pretty text-muted-foreground">
-            Misty is one shared workspace where people and agents collaborate. It's free and open
+          <Text wrap size="meta" tone="muted" className="text-center text-pretty">
+            Misty is one shared workspace where people and agents collaborate. It&apos;s free and open
             source.
-          </p>
+          </Text>
         }
       >
         <AuthSteps steps={STEPS} />

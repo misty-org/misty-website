@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { NavLink, useLocation, useNavigate, useSearchParams } from "react-router";
 
 import { useAuth } from "@/AuthContext";
-import { InlineLink, Input } from "@misty/ui";
+import { InlineLink, Input, Text } from "@misty/ui";
 import { passwordProblem } from "@/lib/account_password";
 import { AuthRequestError, resetPassword } from "../Auth/api";
 import AuthCard from "../Auth/AuthCard";
@@ -85,9 +85,9 @@ export default function ResetPassword() {
         }
       >
         {result ? (
-          <p role="status" className="text-center text-page leading-7 text-foreground">
+          <Text wrap size="body" tone="default" role="status" className="text-center">
             {result}
-          </p>
+          </Text>
         ) : link ? (
           <form
             ref={form}
@@ -97,9 +97,9 @@ export default function ResetPassword() {
             className="flex flex-col gap-5"
           >
             {!link.ownServer && (
-              <p className="text-center text-control leading-6 text-muted-foreground">
+              <Text wrap size="control" tone="muted" className="text-center">
                 This changes your password on {link.server}.
-              </p>
+              </Text>
             )}
             <Input type="hidden" name="token" value={link.token} />
             <AuthField
@@ -117,9 +117,9 @@ export default function ResetPassword() {
             <AuthSubmitButton idleLabel="Change password" loading={loading} disabled={!password} />
           </form>
         ) : (
-          <p className="text-center text-page leading-7 text-foreground">
-            This link isn't complete. Open the link in your email again.
-          </p>
+          <Text wrap size="body" tone="default" className="text-center">
+            This link isn&apos;t complete. Open the link in your email again.
+          </Text>
         )}
       </AuthCard>
     </AuthShell>

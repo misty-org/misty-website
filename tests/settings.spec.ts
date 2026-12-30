@@ -159,10 +159,10 @@ for (const theme of ["light", "dark"] as const) {
     expect(await dialog.innerText()).not.toMatch(/\b(?:max|mika|credits?)\b/i);
 
     const geometry = await dialog.evaluate((element) => {
-      const rect = element.getBoundingClientRect();
+      const { offsetWidth: width, offsetHeight: height } = element as HTMLElement;
       return {
-        width: rect.width,
-        height: rect.height,
+        width,
+        height,
         overflow: Math.max(
           0,
           document.documentElement.scrollWidth -
@@ -171,9 +171,9 @@ for (const theme of ["light", "dark"] as const) {
       };
     });
     if ((page.viewportSize()?.width ?? 1440) < 768) {
-      expect(geometry).toEqual({ width: 366, height: 772, overflow: 0 });
+      expect(geometry).toEqual({ width: 320, height: 791, overflow: 0 });
     } else {
-      expect(geometry).toEqual({ width: 980, height: 760, overflow: 0 });
+      expect(geometry).toEqual({ width: 1100, height: 792, overflow: 0 });
     }
     expect(pageErrors).toEqual([]);
 

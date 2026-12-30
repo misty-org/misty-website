@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 
-import { FieldError, PaneLoading, Switch } from "@misty/ui";
+import { FieldError, PaneLoading, SettingsRow, Switch } from "@misty/ui";
 
-import { DesktopSettingsRow } from "@/components/settings";
 import {
   fetchAccountSettings,
   updateAccountSettings,
@@ -85,15 +84,55 @@ export function DataSharing() {
   }
 
   if (!settings) {
-    return (
-      <PaneLoading label="Preferences" inline />
-    );
+    return <PaneLoading label="Preferences" inline />;
+  }
+
+  const privacyMode = !settings.analytics_enabled && !settings.error_reporting_enabled;
+
+  async function togglePrivacyMode(enabled: boolean) {
+    if (!settings) return;
+    const previous = settings;
+    const next = {
+      ...settings,
+      analytics_enabled: !enabled,
+      error_reporting_enabled: !enabled,
+    };
+    setSettings(next);
+    setSaving(true);
+    setSaveError("");
+    try {
+      await updateAccountSettings(next);
+    } catch (error) {
+      setSettings(previous);
+      setSaveError(
+        error instanceof Error
+          ? error.message
+          : "Could not save your preferences.",
+      );
+    } finally {
+      setSaving(false);
+    }
   }
 
   return (
     <>
+      <SettingsRow
+        label="Privacy mode"
+        description={
+          privacyMode
+            ? "On — anonymous usage analytics and crash reports are turned off."
+            : "Turn off anonymous usage analytics and crash reports with one switch."
+        }
+      >
+        <Switch
+          checked={privacyMode}
+          disabled={saving}
+          aria-label="Privacy mode"
+          onCheckedChange={(value) => void togglePrivacyMode(value)}
+        />
+      </SettingsRow>
       {PREFERENCES.map((preference) => (
-        <DesktopSettingsRow
+        <SettingsRow
           key={preference.key}
           label={preference.label}
           description={preference.description}
@@ -104,10 +143,10 @@ export function DataSharing() {
             aria-label={preference.label}
             onCheckedChange={(value) => void toggle(preference.key, value)}
           />
-        </DesktopSettingsRow>
+        </SettingsRow>
       ))}
       {saveError ? (
-        <FieldError message={<span role="status">{saveError}</span>} className="px-5 pb-3" />
+        <FieldError message={<span role="status">{saveError}</span>} className="px-(--ui-row-inset) pb-1" />
       ) : null}
     </>
   );

@@ -1,15 +1,24 @@
-import { type ReactNode } from "react";
+import { useSyncExternalStore, type ReactNode } from "react";
 import { X, type LucideIcon } from "lucide-react";
 
-import { cn, IconButton, NavGroupHeading, NavList, NavRow, OverflowFadeText, Text } from "@misty/ui";
+import {
+  FramedBar,
+  FramedPage,
+  IconButton,
+  NavGroupHeading,
+  NavList,
+  NavRow,
+  OverflowFadeText,
+  Text,
+} from "@misty/ui";
 
-interface DesktopSettingsNavEntry<Id extends string = string> {
+export interface DesktopSettingsNavEntry<Id extends string = string> {
   id: Id;
   label: string;
   icon: LucideIcon;
 }
 
-interface DesktopSettingsNavGroup<Id extends string = string> {
+export interface DesktopSettingsNavGroup<Id extends string = string> {
   label: string;
   items: readonly DesktopSettingsNavEntry<Id>[];
 }
@@ -25,6 +34,14 @@ interface DesktopSettingsFrameProps<Id extends string> {
   title: ReactNode;
 }
 
+const NARROW = "(max-width: 704px)";
+
+function watchNarrow(changed: () => void) {
+  const media = window.matchMedia(NARROW);
+  media.addEventListener("change", changed);
+  return () => media.removeEventListener("change", changed);
+}
+
 export function DesktopSettingsFrame<Id extends string>({
   activeId,
   ariaLabel,
@@ -35,67 +52,105 @@ export function DesktopSettingsFrame<Id extends string>({
   onSelect,
   title,
 }: DesktopSettingsFrameProps<Id>) {
+  // Beside the sections a phone has no room left for the settings, so they go in a row on top.
+  const narrow = useSyncExternalStore(
+    watchNarrow,
+    () => window.matchMedia(NARROW).matches,
+    () => false,
+  );
+  const row = (
+    <nav aria-label={navigationLabel} className="misty-scrollbar overflow-x-auto px-3 py-1.5">
+      <NavList className="flex w-max flex-row gap-1">
+        {groups
+          .flatMap((group) => group.items)
+          .map((item) => {
+            const Icon = item.icon;
+            return (
+              <NavRow
+                key={item.id}
+                tone="page"
+                current={item.id === activeId}
+                onClick={() => onSelect(item.id)}
+                className="w-auto shrink-0"
+              >
+                <Icon aria-hidden="true" />
+                <span>{item.label}</span>
+              </NavRow>
+            );
+          })}
+      </NavList>
+    </nav>
+  );
+  const rail = (
+    <Text bare as="div" tone="muted" className="flex min-h-0 flex-1 flex-col pt-2.5 pb-4">
+      <nav
+        aria-label={navigationLabel}
+        className="misty-scrollbar min-h-0 flex-1 space-y-4 overflow-y-auto px-3"
+      >
+        {groups.map((group) => (
+          <div key={group.label} role="group" aria-label={group.label} className="space-y-1">
+            <NavGroupHeading name={group.label} tone="page" className="opacity-100" />
+            <NavList className="gap-1">
+              {group.items.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <NavRow
+                    key={item.id}
+                    tone="page"
+                    current={item.id === activeId}
+                    onClick={() => onSelect(item.id)}
+                  >
+                    <Icon aria-hidden="true" />
+                    <OverflowFadeText>{item.label}</OverflowFadeText>
+                  </NavRow>
+                );
+              })}
+            </NavList>
+          </div>
+        ))}
+      </nav>
+    </Text>
+  );
+
   return (
-    <div
-      aria-label={ariaLabel}
-      className={cn(
-        "account-settings grid h-full min-h-0 min-w-0 overflow-hidden bg-background",
-        "grid-cols-[15.5rem_1px_minmax(0,1fr)]",
-        "max-[990px]:grid-cols-[13rem_1px_minmax(0,1fr)]",
-        "max-[748px]:grid-cols-[10.5rem_1px_minmax(0,1fr)]",
-        "max-[704px]:grid-cols-1 max-[704px]:grid-rows-[auto_minmax(0,1fr)]",
-      )}
-    >
-      <aside className="min-h-0 overflow-y-auto overscroll-contain bg-sidebar px-3 py-3 text-sidebar-foreground max-[748px]:px-2 max-[704px]:overflow-x-auto max-[704px]:overflow-y-hidden max-[704px]:border-b max-[704px]:border-border max-[704px]:py-1.5">
-        <nav
-          aria-label={navigationLabel}
-          className="max-[704px]:flex max-[704px]:w-max max-[704px]:gap-1"
-        >
-          {groups.map((group) => (
-            <div
-              key={group.label}
-              role="group"
-              aria-label={group.label}
-              className="pb-3 max-[704px]:contents"
-            >
-              <NavGroupHeading name={group.label} tone="page" className="max-[704px]:hidden" />
-              <NavList className="max-[704px]:contents">
-                {group.items.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <NavRow
-                      key={item.id}
-                      tone="page"
-                      current={item.id === activeId}
-                      onClick={() => onSelect(item.id)}
-                      className="max-[704px]:w-auto max-[704px]:shrink-0"
-                    >
-                      <Icon aria-hidden="true" />
-                      <OverflowFadeText>{item.label}</OverflowFadeText>
-                    </NavRow>
-                  );
-                })}
-              </NavList>
+    <FramedPage
+      autoSaveId="account-settings"
+      workMinWidth={240}
+      toolbar={narrow ? row : undefined}
+      header={
+        <FramedBar
+          start={
+            <div className="flex min-w-0 items-center gap-1">
+              <Text as="h1" size="title" weight="semibold" tone="bright" className="min-w-0 pl-3.5">
+                {title}
+              </Text>
             </div>
-          ))}
-        </nav>
-      </aside>
-
-      <div aria-hidden="true" className="bg-border max-[704px]:hidden" />
-
-      <main className="flex min-h-0 min-w-0 flex-col bg-background">
-        <header className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-border pl-10 pr-4 max-[792px]:pl-6">
-          <Text as="h1" size="body" weight="semibold" tone="bright" className="min-w-0">
-            {title}
-          </Text>
+          }
+        >
           <IconButton label={`Close ${ariaLabel.toLowerCase()}`} onClick={onClose}>
             <X aria-hidden="true" />
           </IconButton>
-        </header>
-        <div className="mb-3 min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain">
-          <div className="w-full px-10 pb-12 pt-6 max-[792px]:px-6">{children}</div>
+        </FramedBar>
+      }
+      start={
+        narrow
+          ? null
+          : {
+              id: "sections",
+              content: rail,
+              label: `Resize ${navigationLabel.toLowerCase()}`,
+              width: 248,
+              minWidth: 180,
+              maxWidth: 320,
+              keep: true,
+            }
+      }
+    >
+      <main className="relative flex min-h-0 min-w-0 flex-1 flex-col">
+        <div className="misty-scrollbar misty-scrollbar-floating mb-3 min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain">
+          <div className="w-full px-(--ui-page-inset) pt-4 pb-12">{children}</div>
         </div>
       </main>
-    </div>
+    </FramedPage>
   );
 }

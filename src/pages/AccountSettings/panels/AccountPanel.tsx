@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { Button, Field, InlineLink, Input, Text } from "@misty/ui";
+import { Button, Field, InlineLink, Input, RowGroupStack, RowItem, Text } from "@misty/ui";
 
 import { updateUsername, type MeResponse } from "../api";
 import { AvatarUpload } from "./components/AvatarUpload";
@@ -9,11 +9,7 @@ import { InviteLink } from "./components/InviteLink";
 import { Sessions } from "./components/Sessions";
 import { TwoFactor } from "./components/TwoFactor";
 import { SaveFeedback } from "../components/SaveFeedback";
-import {
-  customRowClass,
-  Row,
-  Section,
-} from "../components/SettingsRows";
+import { Row, Section } from "../components/SettingsRows";
 import { useSave } from "../use_save";
 
 export function AccountPanel({
@@ -40,12 +36,12 @@ export function AccountPanel({
   });
 
   return (
-    <div>
+    <RowGroupStack>
       <Section title="Details">
-        <div className={`${customRowClass} flex flex-col gap-4 py-5`}>
+        <RowItem multiline className="flex-col items-stretch gap-4 py-3">
           <AvatarUpload me={me} onUploaded={onAvatarUploaded} />
 
-          <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+          <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
             <Field label="Username">
               <Input
                 id="account-username"
@@ -55,7 +51,7 @@ export function AccountPanel({
                 onChange={(event) => setUsername(event.target.value)}
               />
             </Field>
-            <div className="flex items-center gap-3 max-[572px]:flex-col max-[572px]:items-stretch">
+            <div className="flex items-center gap-3">
               <Button
                 variant="primary"
                 onClick={save}
@@ -70,21 +66,15 @@ export function AccountPanel({
             </div>
           </div>
 
-          <div className="grid gap-1">
-            <Field label="Email">
-              <Input
-                id="account-email"
-                type="email"
-                value={me.email}
-                disabled
-                aria-describedby="account-email-description"
-              />
-            </Field>
-            <Text wrap size="meta" tone="muted" id="account-email-description">
-              Email cannot be changed.
-            </Text>
-          </div>
-        </div>
+          <Field label="Email" hint="Email cannot be changed.">
+            <Input
+              id="account-email"
+              type="email"
+              value={me.email}
+              disabled
+            />
+          </Field>
+        </RowItem>
 
         <Row label="Member since">{joined}</Row>
         <Row label="User id">
@@ -116,6 +106,6 @@ export function AccountPanel({
       <Section title="Danger">
         <DangerZone onDeleted={onDeleted} />
       </Section>
-    </div>
+    </RowGroupStack>
   );
 }

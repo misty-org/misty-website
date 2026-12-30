@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router";
 
 import { useAuth } from "@/AuthContext";
-import { Button, PaneLoading } from "@misty/ui";
+import { Button, ButtonStack, PaneLoading, Text } from "@misty/ui";
 import { redeemWebHandoff, SecondFactorRequired } from "../Auth/api";
 import AuthCard from "../Auth/AuthCard";
 import AuthShell from "../Auth/AuthShell";
@@ -71,11 +71,15 @@ export default function ContinueFromApp() {
     <AuthShell title="Continue from Misty">
       <AuthCard>
         {failed ? (
-          <div className="grid gap-5 text-center text-page leading-7 text-foreground">
-            <p role="status">This link has expired or was already used. Open it again from Misty, or sign in here.</p>
-            <Button variant="primary" size="lg" className="w-full" onClick={() => navigate("/signin", { state: { from: next } })}>
-              Sign in
-            </Button>
+          <div className="grid gap-5 text-center">
+            <Text wrap size="body" tone="default" role="status">
+              This link has expired or was already used. Open it again from Misty, or sign in here.
+            </Text>
+            <ButtonStack>
+              <Button variant="primary" padding="roomy" onClick={() => navigate("/signin", { state: { from: next } })}>
+                Sign in
+              </Button>
+            </ButtonStack>
           </div>
         ) : (
           <PaneLoading label="Signing you in" inline />

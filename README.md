@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://mistysys.com">Website</a> ·
   <a href="https://mistysys.com/docs/contributing/website">Docs</a> ·
-  <a href="https://discord.gg/B5WgSw6uX">Discord</a> ·
+  <a href="https://discord.gg/cZBgADznvp">Discord</a> ·
   <a href="https://github.com/misty-org/misty">Misty app</a>
 </p>
 

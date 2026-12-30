@@ -1,14 +1,7 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 
 import { DesktopSettingsFrame } from "@/components/settings";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-  ErrorState,
-  PaneLoading,
-} from "@misty/ui";
+import { ErrorState, PaneLoading, WorkspaceOverlay } from "@misty/ui";
 import { AccountPanel } from "./panels/AccountPanel";
 import { PrivacyPanel } from "./panels/PrivacyPanel";
 import { SubscriptionPanel } from "./panels/SubscriptionPanel";
@@ -27,7 +20,6 @@ export function AccountSettingsDialog({
   onTabChange?: (tab: Tab) => void;
 }) {
   const [localTab, setLocalTab] = useState<Tab>("account");
-  const dialogRef = useRef<HTMLDivElement>(null);
   const tab = controlledTab ?? localTab;
 
   function setTab(next: Tab) {
@@ -46,57 +38,46 @@ export function AccountSettingsDialog({
   const activeTab = TABS.find((item) => item.id === tab) ?? TABS[0];
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent
-        ref={dialogRef}
-        size="xl"
-        hideClose
-        onOpenAutoFocus={(event) => {
-          event.preventDefault();
-          dialogRef.current?.focus({ preventScroll: true });
-        }}
-        className="h-[min(47.5rem,calc(100dvh-4rem))] w-[min(61.25rem,calc(100vw-4rem))] max-w-none gap-0 overflow-hidden p-0 max-[704px]:h-[calc(100dvh-1.5rem)] max-[704px]:w-[calc(100vw-1.5rem)]"
+    <WorkspaceOverlay
+      open={open}
+      onClose={() => onOpenChange(false)}
+      ariaLabel="Account settings"
+      size="large"
+    >
+      <DesktopSettingsFrame
+        activeId={tab}
+        ariaLabel="Account settings"
+        groups={TAB_GROUPS}
+        navigationLabel="Account settings sections"
+        onClose={() => onOpenChange(false)}
+        onSelect={setTab}
+        title={activeTab.label}
       >
-        <DialogTitle className="sr-only">Account settings</DialogTitle>
-        <DialogDescription className="sr-only">
-          Manage your Misty account and privacy settings.
-        </DialogDescription>
+        {tab === "account" ? (
+          me ? (
+            <AccountPanel
+              me={me}
+              onUpdated={renameAccount}
+              onAvatarUploaded={bumpAvatarVersion}
+              onDeleted={finishDeletion}
+            />
+          ) : loading ? (
+            <PaneLoading label="Account details" inline />
+          ) : (
+            <ErrorState
+              inline
+              title="Account details are unavailable"
+              line={loadError || "Close settings and try again in a moment."}
+            />
+          )
+        ) : null}
 
-        <DesktopSettingsFrame
-          activeId={tab}
-          ariaLabel="Account settings"
-          groups={TAB_GROUPS}
-          navigationLabel="Account settings sections"
-          onClose={() => onOpenChange(false)}
-          onSelect={setTab}
-          title={activeTab.label}
-        >
-          {tab === "account" ? (
-            me ? (
-              <AccountPanel
-                me={me}
-                onUpdated={renameAccount}
-                onAvatarUploaded={bumpAvatarVersion}
-                onDeleted={finishDeletion}
-              />
-            ) : loading ? (
-              <PaneLoading label="Account details" inline />
-            ) : (
-              <ErrorState
-                inline
-                title="Account details are unavailable"
-                line={loadError || "Close settings and try again in a moment."}
-              />
-            )
-          ) : null}
+        {tab === "subscription" ? (
+          <SubscriptionPanel onClose={() => onOpenChange(false)} />
+        ) : null}
 
-          {tab === "subscription" ? (
-            <SubscriptionPanel onClose={() => onOpenChange(false)} />
-          ) : null}
-
-          {tab === "privacy" ? <PrivacyPanel /> : null}
-        </DesktopSettingsFrame>
-      </DialogContent>
-    </Dialog>
+        {tab === "privacy" ? <PrivacyPanel /> : null}
+      </DesktopSettingsFrame>
+    </WorkspaceOverlay>
   );
 }

@@ -1,5 +1,12 @@
-
-import { Button, CollapsibleContent, Text } from "@misty/ui";
+import {
+  Button,
+  ButtonStack,
+  CollapsibleContent,
+  NavGroupHeading,
+  NavList,
+  Separator,
+  Surface,
+} from "@misty/ui";
 
 import { navItems, resourceLinks, type NavLinkEntry } from "./nav_links";
 import { SiteLink } from "@/components/SiteLink";
@@ -18,6 +25,7 @@ function MobileNavLink({
       asChild
       variant="quiet"
       justify="start"
+      fill
       data-active={!link.external && currentPath.startsWith(link.to)}
     >
       {link.external ? (
@@ -47,12 +55,10 @@ export default function MobileNav({
   onSignOut: () => void;
 }) {
   return (
-    <CollapsibleContent
-      id="mobile-navigation"
-      className="md:hidden"
-    >
-      <div className="bg-background px-6 py-5 sm:px-10">
-        <div className="flex flex-col gap-1">
+    <CollapsibleContent id="mobile-navigation" className="md:hidden">
+      <Separator />
+      <Surface tone="page" className="px-(--ui-page-inset) py-(--ui-page-inset)">
+        <NavList className="gap-1">
           {navItems.map((link) => (
             <MobileNavLink
               key={link.to}
@@ -62,9 +68,7 @@ export default function MobileNav({
             />
           ))}
 
-          <Text size="control" className="px-3 pt-5">
-            Resources
-          </Text>
+          <NavGroupHeading name="Resources" tone="page" className="mt-3" />
           {resourceLinks.map((link) => (
             <MobileNavLink
               key={link.to}
@@ -76,20 +80,22 @@ export default function MobileNav({
 
           {signedIn ? (
             <>
+              <Separator className="my-2" />
               <Button
                 variant="quiet"
                 justify="start"
+                fill
                 onClick={() => {
                   onClose();
                   onOpenSettings();
                 }}
-                className="mt-4"
               >
                 Settings
               </Button>
               <Button
                 variant="quiet"
                 justify="start"
+                fill
                 onClick={() => {
                   onClose();
                   onSignOut();
@@ -99,17 +105,16 @@ export default function MobileNav({
               </Button>
             </>
           ) : (
-            <div className="mt-5">
-              <Button asChild variant="primary" className="w-full">
+            <ButtonStack className="mt-3 [--ui-button-max:100%]">
+              <Button asChild variant="primary" padding="roomy">
                 <SiteLink to="/signin" state={{ from: currentPath }} onClick={onClose}>
                   Sign in
                 </SiteLink>
               </Button>
-            </div>
+            </ButtonStack>
           )}
-
-        </div>
-      </div>
+        </NavList>
+      </Surface>
     </CollapsibleContent>
   );
 }

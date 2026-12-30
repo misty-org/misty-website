@@ -155,10 +155,10 @@ function Home() {
         lead="Set up your agents, work with people in Spaces, and run your own server."
         actions={
           <>
-            <Button variant="primary" size="lg" onClick={() => go("get-started/what-misty-is")}>
+            <Button variant="primary" size="lg" padding="roomy" onClick={() => go("get-started/what-misty-is")}>
               Get started
             </Button>
-            <Button size="lg" onClick={() => go("self-hosting/set-up-a-server")}>
+            <Button size="lg" padding="roomy" onClick={() => go("self-hosting/set-up-a-server")}>
               Run your own server
             </Button>
           </>
@@ -354,7 +354,7 @@ export function DocsSite({
               <Mark of="github" label="GitHub" />
             </a>
           </IconButton>
-          <Button size="sm" variant="primary" asChild>
+          <Button variant="primary" padding="roomy" asChild>
             <a href={`${website}/download`}>Download</a>
           </Button>
         </DocsHeader>

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Badge, RowGroup, RowItem, Text } from "@misty/ui";
 
 export interface AuthStep {
   text: string;
@@ -7,21 +8,25 @@ export interface AuthStep {
 
 export default function AuthSteps({ steps }: { steps: AuthStep[] }) {
   return (
-    <ol className="divide-y divide-border">
-      {steps.map((step, index) => (
-        <li
-          key={step.text}
-          className="grid grid-cols-[1.75rem_1fr] gap-x-4 py-5 first:pt-0 last:pb-0 sm:grid-cols-[1.75rem_1fr_auto]"
-        >
-          <span className="flex size-7 items-center justify-center rounded-full border border-border text-control tabular-nums text-foreground">
-            {index + 1}
-          </span>
-          <p className="text-page leading-7 text-pretty text-foreground">{step.text}</p>
-          {step.action ? (
-            <div className="col-start-2 mt-3 sm:col-start-3 sm:-mt-1">{step.action}</div>
-          ) : null}
-        </li>
-      ))}
-    </ol>
+    <RowGroup as="div">
+      <ol className="m-0 grid list-none gap-0.5 p-0">
+        {steps.map((step, index) => (
+          <RowItem
+            as="li"
+            key={step.text}
+            multiline
+            className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-2 py-2.5 sm:grid-cols-[auto_minmax(0,1fr)_auto]"
+          >
+            <Badge variant="count">{index + 1}</Badge>
+            <Text wrap size="body" tone="default" className="text-pretty">
+              {step.text}
+            </Text>
+            {step.action ? (
+              <div className="col-start-2 sm:col-start-3">{step.action}</div>
+            ) : null}
+          </RowItem>
+        ))}
+      </ol>
+    </RowGroup>
   );
 }

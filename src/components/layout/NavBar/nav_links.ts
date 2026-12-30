@@ -1,4 +1,4 @@
-import { REPO_URL } from "@/lib/site";
+import { GITHUB_URL } from "@/lib/site";
 
 export interface NavLinkEntry {
   to: string;
@@ -9,7 +9,7 @@ export interface NavLinkEntry {
 export const navItems: NavLinkEntry[] = [
   { to: "/download", label: "Download" },
   { to: "/pricing", label: "Pricing" },
-  { to: REPO_URL, label: "GitHub", external: true },
+  { to: GITHUB_URL, label: "GitHub", external: true },
 ];
 
 export const resourceLinks: NavLinkEntry[] = [

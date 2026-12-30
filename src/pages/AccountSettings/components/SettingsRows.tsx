@@ -1,13 +1,6 @@
 import type { ReactNode } from "react";
 
-import {
-  DesktopSettingsRow,
-  DesktopSettingsSection,
-} from "@/components/settings";
-import { ErrorState, Text } from "@misty/ui";
-
-export const customRowClass =
-  "border-b border-border px-5 py-4 last:border-b-0";
+import { ErrorState, RowItem, SettingsRow, SettingsSection, Text } from "@misty/ui";
 
 export function Section({
   title,
@@ -16,7 +9,7 @@ export function Section({
   title: string;
   children: ReactNode;
 }) {
-  return <DesktopSettingsSection title={title}>{children}</DesktopSettingsSection>;
+  return <SettingsSection title={title}>{children}</SettingsSection>;
 }
 
 export function Row({
@@ -29,11 +22,11 @@ export function Row({
   children: ReactNode;
 }) {
   return (
-    <DesktopSettingsRow label={label} description={description}>
-      <Text bare size="control" tone="default" className="text-right max-[836px]:text-left">
+    <SettingsRow label={label} description={description}>
+      <Text bare size="control" tone="default" className="text-right">
         {children}
       </Text>
-    </DesktopSettingsRow>
+    </SettingsRow>
   );
 }
 
@@ -47,13 +40,13 @@ export function ErrorRow({
   onRetry?: () => void;
 }) {
   return (
-    <div className={customRowClass}>
+    <RowItem multiline className="py-2">
       <ErrorState
         inline
         title={title}
         line={message}
         action={onRetry ? { label: "Try again", onClick: onRetry, variant: "secondary" } : undefined}
       />
-    </div>
+    </RowItem>
   );
 }

@@ -7,6 +7,7 @@ import {
   ScrollRestoration,
   useNavigate,
 } from "react-router";
+import { Button } from "@misty/ui";
 import { AuthProvider } from "./AuthContext";
 import Navbar from "./components/layout/NavBar";
 import Footer from "./components/layout/Footer";
@@ -182,14 +183,16 @@ export default function App() {
     <AuthProvider>
       <ScrollRestoration getKey={scrollKey} storageKey={SCROLL_STORAGE_KEY} />
 
-      <div className="relative flex min-h-screen flex-col overflow-x-clip bg-background text-foreground">
-        <a
-          href="#main-content"
-          className="sr-only fixed left-4 top-4 z-[100] rounded-md bg-background px-4 py-2 text-control font-medium text-foreground focus:not-sr-only focus:outline-none focus:ring-2 focus:ring-ring"
-          onClick={() => mainRef.current?.focus()}
+      <div className="relative flex min-h-screen flex-col overflow-x-clip bg-charcoal-bg text-cream">
+        <Button
+          asChild
+          variant="secondary"
+          className="sr-only fixed left-4 top-4 z-(--stack-pane-top) focus:not-sr-only"
         >
-          Skip to content
-        </a>
+          <a href="#main-content" onClick={() => mainRef.current?.focus()}>
+            Skip to content
+          </a>
+        </Button>
         <Navbar onOpenSettings={() => setSettingsOpen(true)} />
 
         <main

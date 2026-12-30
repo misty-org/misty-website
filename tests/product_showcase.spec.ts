@@ -23,7 +23,7 @@ test("the homepage tells its story, then answers questions", async ({ page }) =>
   const order = await page.locator(".mist-home [id]").evaluateAll((nodes) => nodes.map((node) => node.id));
   expect(order.indexOf("features")).toBeLessThan(order.indexOf("faq"));
   await expect(page.locator("#faq + #download")).toHaveCount(1);
-  await expect(page.locator(".mist-faq-item summary")).toHaveCount(8);
+  await expect(page.locator(".mist-faq-list").getByRole("button", { expanded: false })).toHaveCount(8);
 });
 
 test("the homepage stays dark and accessible for either system appearance", async ({ page }) => {

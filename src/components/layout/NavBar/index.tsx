@@ -7,7 +7,16 @@ import { useAuth } from "@/AuthContext";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import NavbarSocials from "./NavbarSocials";
 import ThemeToggle from "./ThemeToggle";
-import { Collapsible, CollapsibleTrigger, DocsCrumb, IconButton } from "@misty/ui";
+import {
+  Collapsible,
+  CollapsibleTrigger,
+  DocsCrumb,
+  FramedBar,
+  IconButton,
+  Separator,
+  Surface,
+  Text,
+} from "@misty/ui";
 import { toInitials } from "@/lib/format";
 import { useUserStore } from "@/store/user_store";
 import DesktopNav from "./DesktopNav";
@@ -44,52 +53,55 @@ export default function Navbar({
       <nav
         aria-label="Primary navigation"
         data-floating={!isDocsPath(location.pathname)}
-        className="site-pinned-navbar pointer-events-none fixed inset-x-0 z-50 flex justify-center px-[var(--site-gutter)]"
+        className="site-pinned-navbar pointer-events-none fixed inset-x-0 z-(--stack-pane-top) flex justify-center px-[var(--site-gutter)]"
       >
         {sessionReady ? (
           <div
             className="pointer-events-auto w-full"
             style={{ maxWidth: "var(--site-content-max)" }}
           >
-            <div
-              className="site-navbar-bar rounded-xl border border-[var(--marketing-border)]"
+            <Surface
+              tone="card"
+              radius="xl"
+              className="site-navbar-bar overflow-hidden border border-charcoal-border"
             >
-              <div
-                className="flex h-12 items-center justify-between px-5"
+              <FramedBar
+                start={
+                  <div className="flex min-w-0 items-center gap-(--ui-row-gap)">
+                    <div className="flex min-w-0 items-center gap-(--ui-row-gap)">
+                      <DocsCrumb asChild flush>
+                        <SiteLink
+                          to="/"
+                          trail
+                          onClick={() => setMobileOpen(false)}
+                          aria-label="Misty home"
+                        >
+                          <BrandLogo className="size-5" />
+                          <span>Misty</span>
+                        </SiteLink>
+                      </DocsCrumb>
+                      {isDocsPath(location.pathname) ? (
+                        <>
+                          <Text bare size="page" tone="muted" aria-hidden="true">
+                            /
+                          </Text>
+                          <DocsCrumb asChild>
+                            <SiteLink to="/docs" trail onClick={() => setMobileOpen(false)}>
+                              Docs
+                            </SiteLink>
+                          </DocsCrumb>
+                          <Text bare size="page" tone="muted" aria-hidden="true">
+                            /
+                          </Text>
+                          <DocsNavbarControls />
+                        </>
+                      ) : null}
+                    </div>
+                    <Separator orientation="vertical" className="mx-1 hidden h-4 md:block" />
+                    <NavbarSocials />
+                  </div>
+                }
               >
-                <div className="flex items-center gap-2.5">
-                  <div className="flex min-w-0 items-center gap-2.5">
-                    <DocsCrumb asChild flush>
-                      <SiteLink to="/" trail onClick={() => setMobileOpen(false)} aria-label="Misty home">
-                        <BrandLogo className="size-5" />
-                        <span>Misty</span>
-                      </SiteLink>
-                    </DocsCrumb>
-                    {isDocsPath(location.pathname) ? (
-                      <>
-                        <span aria-hidden="true" className="text-page text-muted-foreground">
-                          /
-                        </span>
-                        <DocsCrumb asChild>
-                          <SiteLink to="/docs" trail onClick={() => setMobileOpen(false)}>
-                            Docs
-                          </SiteLink>
-                        </DocsCrumb>
-                        <span aria-hidden="true" className="text-page text-muted-foreground">
-                          /
-                        </span>
-                        <DocsNavbarControls />
-                      </>
-                    ) : null}
-                  </div>
-                  <span aria-hidden="true" className="ml-1 hidden h-5 w-px bg-border md:block" />
-                  <NavbarSocials />
-                  <div className="hidden items-center gap-2.5 md:flex">
-                    <span aria-hidden="true" className="h-5 w-px bg-border" />
-                    <ThemeToggle />
-                  </div>
-                </div>
-
                 <DesktopNav
                   currentPath={location.pathname}
                   initials={initials}
@@ -101,7 +113,7 @@ export default function Navbar({
                   onSignOut={() => logout()}
                 />
 
-                <div className="flex items-center gap-1 md:hidden">
+                <div className="flex items-center gap-(--ui-control-gap) md:hidden">
                   <ThemeToggle />
                   <CollapsibleTrigger asChild>
                     <IconButton
@@ -120,7 +132,7 @@ export default function Navbar({
                     </IconButton>
                   </CollapsibleTrigger>
                 </div>
-              </div>
+              </FramedBar>
 
               <MobileNav
                 currentPath={location.pathname}
@@ -129,7 +141,7 @@ export default function Navbar({
                 onOpenSettings={onOpenSettings}
                 onSignOut={() => logout()}
               />
-            </div>
+            </Surface>
           </div>
         ) : null}
       </nav>
@@ -138,7 +150,10 @@ export default function Navbar({
 
   return (
     <>
-      <div aria-hidden="true" className="h-[calc(var(--site-nav-height)+env(safe-area-inset-top,0px))] shrink-0" />
+      <div
+        aria-hidden="true"
+        className="h-[calc(var(--site-nav-height)+env(safe-area-inset-top,0px))] shrink-0"
+      />
       {createPortal(navigation, document.body)}
     </>
   );

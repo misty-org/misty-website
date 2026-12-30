@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react";
 
-import { PaneLoading, Text } from "@misty/ui";
+import { PaneLoading, RowItem, Text } from "@misty/ui";
 
 import { CopyField } from "../../../Setup/CopyField";
 import { fetchInviteCode } from "../../api";
-import { customRowClass } from "../../components/SettingsRows";
 
 export function InviteLink() {
   const [code, setCode] = useState("");
@@ -25,7 +24,7 @@ export function InviteLink() {
   }, []);
 
   return (
-    <div className={customRowClass}>
+    <RowItem multiline className="block py-2">
       {failed ? (
         <Text wrap size="control" tone="muted">
           Your invite link isn't available right now.
@@ -35,6 +34,6 @@ export function InviteLink() {
       ) : (
         <PaneLoading label="Your invite link" inline />
       )}
-    </div>
+    </RowItem>
   );
 }

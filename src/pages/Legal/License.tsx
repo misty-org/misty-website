@@ -22,14 +22,9 @@ const sections: LegalSectionDef[] = [
         <p>
           The software is provided "as is", without warranty of any kind. The
           full license text is in the{" "}
-          <a
-            className="underline underline-offset-4"
-            href={`${REPO_URL}/blob/main/LICENSE`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <LegalLink to={`${REPO_URL}/blob/main/LICENSE`}>
             LICENSE file on GitHub
-          </a>
+          </LegalLink>
           .
         </p>
       </>
@@ -42,14 +37,9 @@ const sections: LegalSectionDef[] = [
       <p>
         Misty includes other open-source software, each licensed under its own
         terms and credited in its{" "}
-        <a
-          className="underline underline-offset-4"
-          href={`${REPO_URL}/blob/main/NOTICE`}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <LegalLink to={`${REPO_URL}/blob/main/NOTICE`}>
           NOTICE file
-        </a>
+        </LegalLink>
         .
       </p>
     ),
@@ -67,14 +57,9 @@ const sections: LegalSectionDef[] = [
         </p>
         <p>
           Misty's{" "}
-          <a
-            className="underline underline-offset-4"
-            href={`${REPO_URL}/blob/main/NOTICE`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <LegalLink to={`${REPO_URL}/blob/main/NOTICE`}>
             NOTICE file
-          </a>{" "}
+          </LegalLink>{" "}
           adds one term under section 7(b) of the AGPL: every copy, changed or
           not, keeps the author attribution in its About screen or legal
           notices.

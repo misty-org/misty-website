@@ -1,13 +1,11 @@
 import {
   DiscordMark,
   GithubMark,
-  InstagramMark,
   XMark,
-  YoutubeMark,
   type MarkIcon,
 } from "@/components/brand/SocialMarks";
 
-import { DISCORD_URL, RELEASES_URL, REPO_URL, SUPPORT_EMAIL } from "@/lib/site";
+import { DISCORD_URL, GITHUB_URL, RELEASES_URL, SUPPORT_EMAIL, X_URL } from "@/lib/site";
 
 interface FooterColumn {
   label: string;
@@ -31,7 +29,7 @@ export const columns: FooterColumn[] = [
       { to: "/blog", text: "Blog" },
       { to: "/roadmap", text: "Roadmap" },
       { to: "/changelog", text: "Changelog" },
-      { to: REPO_URL, text: "GitHub", external: true },
+      { to: GITHUB_URL, text: "GitHub", external: true },
       { to: RELEASES_URL, text: "Releases", external: true },
       { to: `mailto:${SUPPORT_EMAIL}`, text: "Support", external: true },
     ],
@@ -49,15 +47,8 @@ export const socialLinks: {
   label: string;
   href: string;
   icon: MarkIcon;
-  placeholder?: boolean;
 }[] = [
-  {
-    label: "GitHub",
-    href: REPO_URL,
-    icon: GithubMark,
-  },
-  { label: "X.com", href: "#", icon: XMark, placeholder: true },
+  { label: "GitHub", href: GITHUB_URL, icon: GithubMark },
+  { label: "X.com", href: X_URL, icon: XMark },
   { label: "Discord", href: DISCORD_URL, icon: DiscordMark },
-  { label: "YouTube", href: "#", icon: YoutubeMark, placeholder: true },
-  { label: "Instagram", href: "#", icon: InstagramMark, placeholder: true },
 ];

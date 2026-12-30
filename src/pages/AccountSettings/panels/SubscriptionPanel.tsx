@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
 
-import { DesktopSettingsRow } from "@/components/settings";
 import { SiteLink } from "@/components/SiteLink";
 import {
   AlertDialog,
@@ -15,6 +14,8 @@ import {
   FieldError,
   OptionSelect,
   PaneLoading,
+  RowGroupStack,
+  SettingsRow,
 } from "@misty/ui";
 import { fetchAccountProof, postProofForm } from "@/lib/account_proof";
 import { ACCOUNT_PORTAL_URL } from "@/lib/site";
@@ -119,45 +120,51 @@ export function SubscriptionPanel({ onClose }: { onClose: () => void }) {
 
   if (loadFailed) {
     return (
-      <Section title="Plan">
-        <ErrorRow
-          title="Your subscription is unavailable"
-          message="Try again in a few minutes."
-          onRetry={() => {
-            setLoadFailed(false);
-            void load();
-          }}
-        />
-      </Section>
+      <RowGroupStack>
+        <Section title="Plan">
+          <ErrorRow
+            title="Your subscription is unavailable"
+            message="Try again in a few minutes."
+            onRetry={() => {
+              setLoadFailed(false);
+              void load();
+            }}
+          />
+        </Section>
+      </RowGroupStack>
     );
   }
 
   if (!state) {
     return (
-      <Section title="Plan">
-        <PaneLoading label="Your plan" inline />
-      </Section>
+      <RowGroupStack>
+        <Section title="Plan">
+          <PaneLoading label="Your plan" inline />
+        </Section>
+      </RowGroupStack>
     );
   }
 
   if (!state.subscribed || !isPaidPlan(state.plan)) {
     return (
-      <Section title="Plan">
-        <Row label="Plan">{plans.free.name}</Row>
-        <Row label="Includes">{includesLine("free")}</Row>
-        {state.usage ? (
-          <Row label="Calls this month">
-            {`${callHours(state.usage.call_seconds)} of ${freeCalls.hours} hours`}
-          </Row>
-        ) : null}
-        <DesktopSettingsRow label="More storage, unlimited HD calls and more shared Spaces with Plus or Pro">
-          <Button asChild>
-            <SiteLink to="/pricing" onClick={onClose}>
-              See plans
-            </SiteLink>
-          </Button>
-        </DesktopSettingsRow>
-      </Section>
+      <RowGroupStack>
+        <Section title="Plan">
+          <Row label="Plan">{plans.free.name}</Row>
+          <Row label="Includes">{includesLine("free")}</Row>
+          {state.usage ? (
+            <Row label="Calls this month">
+              {`${callHours(state.usage.call_seconds)} of ${freeCalls.hours} hours`}
+            </Row>
+          ) : null}
+          <SettingsRow label="More storage, unlimited HD calls and more shared Spaces with Plus or Pro">
+            <Button asChild>
+              <SiteLink to="/pricing" onClick={onClose}>
+                See plans
+              </SiteLink>
+            </Button>
+          </SettingsRow>
+        </Section>
+      </RowGroupStack>
     );
   }
 
@@ -169,16 +176,15 @@ export function SubscriptionPanel({ onClose }: { onClose: () => void }) {
   const pastDue = state.status === "past_due" || state.status === "unpaid";
 
   return (
-    <div className="grid gap-4">
+    <RowGroupStack>
       <Section title="Plan">
         <Row label="Plan">{`${name}, ${yearly ? "yearly" : "monthly"}`}</Row>
         <Row label="Includes">{includesLine(plan)}</Row>
         <Row label="Billing">{priceLine(plan, yearly)}</Row>
         <Row label={state.cancel_at_period_end ? "Ends on" : "Renews on"}>{ends}</Row>
-        <DesktopSettingsRow label="Change plan">
+        <SettingsRow label="Change plan">
           <OptionSelect
             aria-label="Change plan"
-            className="w-56"
             value={current}
             options={planOptions}
             disabled={busy !== null || pastDue}
@@ -188,8 +194,8 @@ export function SubscriptionPanel({ onClose }: { onClose: () => void }) {
               setSwitchOpen(true);
             }}
           />
-        </DesktopSettingsRow>
-        <DesktopSettingsRow label={pastDue ? "Your last payment failed" : "Card and invoices"}>
+        </SettingsRow>
+        <SettingsRow label={pastDue ? "Your last payment failed" : "Card and invoices"}>
           <Button
             disabled={busy !== null}
             aria-busy={busy === "portal"}
@@ -197,9 +203,9 @@ export function SubscriptionPanel({ onClose }: { onClose: () => void }) {
           >
             {pastDue ? "Update card" : "Manage"}
           </Button>
-        </DesktopSettingsRow>
+        </SettingsRow>
         {state.cancel_at_period_end ? (
-          <DesktopSettingsRow label={`Keep ${name} after this period`}>
+          <SettingsRow label={`Keep ${name} after this period`}>
             <Button
               disabled={busy !== null}
               aria-busy={busy === "resume"}
@@ -207,9 +213,9 @@ export function SubscriptionPanel({ onClose }: { onClose: () => void }) {
             >
               Keep subscription
             </Button>
-          </DesktopSettingsRow>
+          </SettingsRow>
         ) : (
-          <DesktopSettingsRow label="Cancel subscription">
+          <SettingsRow label="Cancel subscription">
             <Button
               disabled={busy !== null}
               aria-busy={busy === "cancel"}
@@ -217,12 +223,12 @@ export function SubscriptionPanel({ onClose }: { onClose: () => void }) {
             >
               Cancel
             </Button>
-          </DesktopSettingsRow>
+          </SettingsRow>
         )}
       </Section>
 
       {error ? (
-        <FieldError message={<span role="alert">{error}</span>} className="px-1" />
+        <FieldError message={<span role="alert">{error}</span>} className="px-(--ui-row-inset)" />
       ) : null}
 
       <AlertDialog open={switchOpen} onOpenChange={setSwitchOpen}>
@@ -256,9 +262,9 @@ export function SubscriptionPanel({ onClose }: { onClose: () => void }) {
               You keep {name} until {ends}. Then your account moves to Free, with{" "}
               {plans.free.storage} of storage, calls at {freeCalls.quality} up to{" "}
               {freeCalls.hours} hours a month, and {plans.free.sharedSpaces} shared Space (up to{" "}
-              {plans.free.spaceMembers} members). Nothing is deleted: if you're over Free's limits,
-              you can still open, download and delete everything, but you can't add more until
-              you're under.
+              {plans.free.spaceMembers} members). Nothing is deleted: if you&apos;re over Free&apos;s limits,
+              you can still open, download and delete everything, but you can&apos;t add more until
+              you&apos;re under.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -269,6 +275,6 @@ export function SubscriptionPanel({ onClose }: { onClose: () => void }) {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </div>
+    </RowGroupStack>
   );
 }

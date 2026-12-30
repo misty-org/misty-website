@@ -2,7 +2,7 @@
 title: Install Misty
 order: 2
 updated: 2026-12-29
-description: Download Misty for macOS or Windows, go through first-run setup, and keep it up to date.
+description: Download Misty for macOS, Windows, Linux, WSL, or headless servers via installers or package managers.
 ---
 
 # Install Misty
@@ -13,13 +13,16 @@ minutes.
 ## Download and install
 
 Every release is on [Misty's releases page](https://github.com/misty-org/misty/releases). Open the latest
-release and download the file for your system.
+release and download the file for your system, or use a package manager below.
 
-<Tabs items={["macOS", "Windows"]} group="system">
+<Tabs items={["macOS", "Windows", "Linux", "WSL"]} group="system">
 <Tab value="macOS">
 
-1. Download the `.dmg` for your Mac. There is one for Apple silicon and one for Intel.
-2. Open it and drag **Misty** into your Applications folder.
+1. Download the `.dmg` for your Mac (Apple silicon or Intel), or install with Homebrew:
+   ```bash
+   brew install --cask misty-org/tap/misty
+   ```
+2. Open the `.dmg` and drag **Misty** into your Applications folder.
 3. Open Misty from Applications.
 
 Misty needs macOS 14 or later.
@@ -27,22 +30,65 @@ Misty needs macOS 14 or later.
 </Tab>
 <Tab value="Windows">
 
-1. Download the installer that ends in `-setup.exe`. Releases are built for x64 and for Arm computers.
-2. Run it. Misty installs for your Windows account, so it doesn't ask for administrator rights.
+1. Download either the `-setup.exe` (NSIS, per-user, no admin required) or `.msi` installer for x64 or Arm64, or install with Scoop:
+   ```powershell
+   scoop bucket add misty https://github.com/misty-org/scoop-bucket
+   scoop install misty
+   ```
+2. Run the installer.
 3. Open Misty from the Start menu.
+
+</Tab>
+<Tab value="Linux">
+
+1. Download the `.AppImage`, `.deb`, or `.rpm` package for x86_64 or Arm64 from Releases.
+   - Debian / Ubuntu: `sudo apt install ./Misty_*.deb`
+   - Fedora / RHEL: `sudo dnf install ./Misty_*.rpm`
+   - AppImage: `chmod +x Misty_*.AppImage && ./Misty_*.AppImage`
+2. Ensure Chromium's sandbox can run (user namespaces enabled, or `chrome-sandbox` owned by root with mode `4755`).
+
+</Tab>
+<Tab value="WSL">
+
+Run Misty inside **Windows Subsystem for Linux (WSL 2)** as its own separate host alongside Windows:
+
+1. For the GUI via **WSLg**, install the Linux `.deb`, `.rpm`, or `.AppImage` inside your WSL distribution.
+2. For the headless WSL host daemon, run:
+   ```bash
+   npm install -g @misty-org/cli
+   misty host login --server https://misty.app
+   misty host ensure
+   ```
+3. Your WSL distro registers automatically as `<hostname> (WSL: <distro>)` so Windows and WSL appear as distinct hosts.
 
 </Tab>
 </Tabs>
 
-Misty isn't offered for Linux yet. Linux is on hold for the beta.
+## Package managers & headless Linux server
+
+- **Homebrew (macOS & Linux host CLI):** `brew install misty-org/tap/misty-host`
+- **npm CLI:** `npm install -g @misty-org/cli`
+- **Scoop (Windows):** `scoop bucket add misty https://github.com/misty-org/scoop-bucket && scoop install misty`
+
+### Headless Linux server (no screen)
+
+Install the host daemon, sign in with a device code, and enable systemd linger so Misty keeps running after you disconnect:
+
+```bash
+npm install -g @misty-org/cli
+# or: curl -fsSL https://raw.githubusercontent.com/misty-org/misty/main/packaging/scripts/install-linux-host.sh | sh
+misty host login --server https://misty.app
+misty host ensure
+```
+
+`misty host ensure` installs the systemd user service, starts it, and automatically runs `loginctl enable-linger $USER`.
 
 ## First-run setup
 
 Misty opens on **Welcome to Misty**.
 
 1. Select **Get started** to make an account, or **Sign in** if you already have one.
-2. Use an email and password, or select **Continue with Google**. If the server sends you an email, open its link to
-   finish.
+2. Use email and password, an emailed sign-in code, Google, GitHub, or Apple.
 
 The app uses Misty Cloud unless you select **Use my own server** first. See
 [Choose a server](/docs/get-started/choose-a-server).
@@ -53,7 +99,7 @@ Then Misty goes through three steps:
 | --- | --- |
 | **Create your Space** | Name a new Space, or select **Join with an invite**. |
 | **Set up your agents** | Install and sign in to at least one engine, such as Claude Code or Codex. |
-| **Use Misty on your phone** | Sign in on your phone with the same account. You can do this later. |
+| **Use Misty on your phone** | Sign in on your phone with the same account or run `misty link-phone`. |
 
 Select **Done** to finish.
 
@@ -68,8 +114,7 @@ Select **Update**, and Misty downloads it, installs it and restarts.
 
 ## Good to know
 
-- Closing Misty's last window leaves it running in the menu bar on macOS or the system tray on Windows, so your
-  agents keep working. Choose **Quit Misty** to end it.
+- Choose what quitting does in **Settings › General** (keep in background, quit together, ask, stop if idle, or keep running).
 - Install Misty on each computer you use and sign in with the same account. Engine sign-ins stay on each
   computer, so set up your engines on each one.
 

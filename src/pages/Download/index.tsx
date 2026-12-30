@@ -9,7 +9,13 @@ import {
   Disclosure,
   DisclosureButton,
   InlineLink,
+  ListCard,
+  ListRow,
   PaneLoading,
+  Prose,
+  RowGroup,
+  RowItem,
+  Surface,
   Text,
 } from "@misty/ui";
 
@@ -23,7 +29,11 @@ const PLATFORMS: { name: PlatformName; icon: MarkIcon; supported: boolean }[] = 
   { name: "Windows", icon: WindowsMark, supported: false },
 ];
 
-const releaseDate = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric" });
+const releaseDate = new Intl.DateTimeFormat("en-US", {
+  month: "long",
+  day: "numeric",
+  year: "numeric",
+});
 
 function PlatformCard({
   platform,
@@ -35,46 +45,61 @@ function PlatformCard({
   const { name, icon: Icon, supported } = platform;
   const builds = release?.builds.filter((build) => build.platform === name) ?? [];
   return (
-    <section className="rounded-xl border border-border bg-card p-4">
-      <Text bare as="h3" size="page" weight="medium" className="flex items-center gap-2 px-2">
+    <Surface
+      as="section"
+      tone="card"
+      radius="xl"
+      className="grid content-start gap-2 border border-charcoal-border p-(--ui-card-inset)"
+    >
+      <Text
+        bare
+        as="h3"
+        size="control"
+        weight="medium"
+        tone="bright"
+        className="flex items-center gap-(--ui-row-gap) px-(--ui-row-inset) pt-1"
+      >
         <Icon aria-hidden="true" />
         {name}
       </Text>
       {builds.length > 0 ? (
-        <ul className="mt-3 grid">
+        <ListCard>
           {builds.map((build) => (
-            <li key={build.href} className="not-last:border-b not-last:border-border">
-              <a
+            <li key={build.href}>
+              <ListRow
+                label={build.architecture || name}
                 href={build.href}
                 aria-label={`Download Misty ${release!.version} for ${name}${build.architecture ? `, ${build.architecture}` : ""} (${build.packageType})`}
-                className="flex items-center gap-3 rounded-md px-2 py-3 text-control text-foreground outline-none transition-colors hover:bg-control-hover focus-visible:bg-control-hover"
-              >
-                <span className="min-w-0 flex-1 truncate">{build.architecture || name}</span>
-                <span className="text-muted-foreground">
-                  {build.size} {build.packageType}
-                </span>
-                <DownloadIcon aria-hidden="true" className="shrink-0 text-muted-foreground" />
-              </a>
+                trailing={
+                  <span className="flex items-center gap-(--ui-row-gap)">
+                    <Text bare size="meta" tone="muted">
+                      {build.size} {build.packageType}
+                    </Text>
+                    <DownloadIcon aria-hidden="true" className="text-cream-muted" />
+                  </span>
+                }
+              />
             </li>
           ))}
-        </ul>
+        </ListCard>
       ) : (
-        <Text wrap size="control" tone="muted" className="mt-3 px-2 py-3">
-          {supported && release ? "Not in this release" : "Coming soon"}
-        </Text>
+        <RowGroup>
+          <RowItem>
+            <Text size="control" tone="muted">
+              {supported && release ? "Not in this release" : "Coming soon"}
+            </Text>
+          </RowItem>
+        </RowGroup>
       )}
-    </section>
+    </Surface>
   );
 }
-
-const notesClass =
-  "text-page leading-7 text-muted-foreground [&>:first-child]:mt-0 [&_p]:mt-3 [&_h1]:mt-6 [&_h1]:text-title [&_h1]:font-medium [&_h1]:text-foreground [&_h2]:mt-6 [&_h2]:text-title [&_h2]:font-medium [&_h2]:text-foreground [&_h3]:mt-5 [&_h3]:font-medium [&_h3]:text-foreground [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:mt-3 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:mt-1 [&_a]:text-foreground [&_a]:underline [&_a]:underline-offset-4 [&_code]:rounded [&_code]:bg-muted [&_code]:px-1 [&_code]:text-control [&_img]:rounded-lg [&_img]:border [&_img]:border-border";
 
 function ReleaseNotes({ release }: { release: Release }) {
   const [open, setOpen] = useState(false);
   if (!release.notesHtml) {
     return (
-      <InlineLink asChild className="mt-5 inline-flex text-control text-foreground">
+      <InlineLink asChild className="mt-4 inline-flex text-control">
         <a href={release.notesUrl} target="_blank" rel="noopener noreferrer">
           View on GitHub
         </a>
@@ -82,12 +107,14 @@ function ReleaseNotes({ release }: { release: Release }) {
     );
   }
   return (
-    <Collapsible open={open} onOpenChange={setOpen} className="mt-5">
+    <Collapsible open={open} onOpenChange={setOpen} className="mt-4">
       <CollapsibleTrigger asChild>
         <DisclosureButton open={open}>Release notes</DisclosureButton>
       </CollapsibleTrigger>
       <CollapsibleContent>
-        <div className={`mt-4 max-w-3xl ${notesClass}`} dangerouslySetInnerHTML={{ __html: release.notesHtml }} />
+        <Prose size="body" className="mt-3 max-w-3xl">
+          <div dangerouslySetInnerHTML={{ __html: release.notesHtml }} />
+        </Prose>
       </CollapsibleContent>
     </Collapsible>
   );
@@ -98,12 +125,14 @@ export default function Download() {
 
   return (
     <PublicPage>
-      <h1 className="pb-10 text-center marketing-heading text-foreground">Download</h1>
+      <Text as="h1" bare tone="bright" className="block pb-10 text-center marketing-heading">
+        Download
+      </Text>
 
       {releases.status === "loading" ? (
         <PaneLoading label="Loading releases" inline />
       ) : releases.status === "none" ? (
-        <div className="flex flex-col gap-0.5 rounded-xl bg-row-hover p-1">
+        <RowGroup>
           <Disclosure title="No releases yet" defaultOpen>
             <div className="grid gap-4 md:grid-cols-2">
               {PLATFORMS.map((platform) => (
@@ -111,18 +140,17 @@ export default function Download() {
               ))}
             </div>
           </Disclosure>
-        </div>
+        </RowGroup>
       ) : releases.status === "failed" ? (
         <div className="flex justify-center pt-5">
-          <Button size="lg" asChild>
+          <Button asChild padding="roomy" icon={GithubMark}>
             <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer">
-              <GithubMark aria-hidden="true" />
               Releases on GitHub
             </a>
           </Button>
         </div>
       ) : (
-        <div className="flex flex-col gap-0.5 rounded-xl bg-row-hover p-1">
+        <RowGroup>
           {releases.releases.map((release) => (
             <Disclosure
               key={release.version}
@@ -150,7 +178,7 @@ export default function Download() {
               <ReleaseNotes release={release} />
             </Disclosure>
           ))}
-        </div>
+        </RowGroup>
       )}
     </PublicPage>
   );

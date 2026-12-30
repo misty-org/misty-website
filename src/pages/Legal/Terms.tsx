@@ -221,7 +221,7 @@ const sections: LegalSectionDef[] = [
           details.
         </p>
         <p>
-          <strong className="font-medium text-foreground">
+          <strong className="font-medium text-cream-bright">
             Misty is not a backup service.
           </strong>{" "}
           Data can be lost through bugs, outages, lost or broken computers,
@@ -374,7 +374,7 @@ const sections: LegalSectionDef[] = [
           foresees, and some risks can't be removed.
         </p>
         <p>
-          <strong className="font-medium text-foreground">
+          <strong className="font-medium text-cream-bright">
             You use Misty at your own risk.
           </strong>{" "}
           Those risks include:
@@ -423,7 +423,7 @@ const sections: LegalSectionDef[] = [
     body: (
       <>
         <p>
-          <strong className="font-medium text-foreground">
+          <strong className="font-medium text-cream-bright">
             Please read this section carefully. It limits what you can recover
             from the Misty parties and your right to bring claims against them.
           </strong>
@@ -499,7 +499,7 @@ const sections: LegalSectionDef[] = [
     body: (
       <>
         <p>
-          <strong className="font-medium text-foreground">
+          <strong className="font-medium text-cream-bright">
             Please read this section carefully. It affects your legal rights.
           </strong>{" "}
           It applies if you live in the United States or anywhere else not
@@ -631,7 +631,7 @@ export default function Terms() {
     <LegalPage
       title="Terms of service"
       intro={
-        <p className="text-page leading-7 text-muted-foreground">
+        <p className="text-body text-cream-muted">
           These Terms of Service ("Terms") are a contract between you and{" "}
           {operatorDescription}. By creating an account, subscribing to Plus
           or Pro, installing the app, or using Misty, you agree to them. If you

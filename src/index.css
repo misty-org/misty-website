@@ -1,74 +1,17 @@
 @import "tailwindcss";
 @import "@misty/ui/styles.css";
+@import "@misty/ui/desktop.css";
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
   color-scheme: dark;
   /* The one page width: the navbar, every section and the footer share these edges. */
-  --site-content-max: min(61.625rem + 15vw, 86rem);
-  --site-gutter: clamp(0.85rem, 4.25vw, 5.1rem);
-  --site-nav-height: calc(4.5rem + 0.125rem);
+  --site-content-max: 68rem;
+  --site-gutter: clamp(1.25rem, 6vw, 6.5rem);
+  --site-nav-height: calc(var(--ui-header) + 1.5rem + 0.125rem);
   --site-container-max: calc(var(--site-content-max) + 2 * var(--site-gutter));
-  --background: var(--misty-theme-bg);
-  --foreground: var(--misty-theme-text);
-  --card: var(--misty-theme-card);
-  --card-foreground: var(--misty-theme-text);
-  --popover: var(--misty-theme-card);
-  --popover-foreground: var(--misty-theme-text);
-  --primary: var(--misty-theme-text-bright);
-  --primary-foreground: var(--misty-theme-bg);
-  --secondary: var(--misty-theme-hover);
-  --secondary-foreground: var(--misty-theme-text-bright);
-  --muted: var(--misty-theme-hover);
-  --muted-foreground: var(--misty-theme-text-muted);
-  --accent: var(--misty-theme-hover);
-  --accent-foreground: var(--misty-theme-text-bright);
-  --destructive: var(--misty-theme-danger);
-  --border: var(--misty-theme-border);
-  --input: var(--misty-theme-border-strong);
-  --ring: var(--misty-theme-border-strong);
-  --success: var(--color-tone-green);
-  --success-foreground: var(--misty-theme-bg);
-  --showcase-surface: var(--misty-theme-workspace);
-  --showcase-foreground: var(--misty-theme-text-bright);
-  --marketing-surface: var(--misty-theme-card);
-  --marketing-border: var(--misty-theme-border);
-  --marketing-border-strong: var(--misty-theme-border-strong);
-  --marketing-foreground: var(--misty-theme-text-bright);
-  --marketing-muted: var(--misty-theme-text-muted);
   --misty-folder-accent: var(--color-tone-amber);
-  --sidebar-foreground: var(--misty-theme-text);
-  --sidebar-accent: var(--misty-theme-hover);
-  --sidebar-accent-foreground: var(--misty-theme-text-bright);
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-success: var(--success);
-  --color-success-foreground: var(--success-foreground);
-  --color-showcase: var(--showcase-surface);
-  --color-showcase-foreground: var(--showcase-foreground);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-foreground: var(--sidebar-foreground);
 }
 
 html {
@@ -77,21 +20,13 @@ html {
   scrollbar-gutter: stable;
 }
 
-button,
-a,
-input,
-textarea,
-select {
-  text-transform: none;
-}
-
 body {
   min-height: 100vh;
   min-width: 0;
   overflow-x: clip;
   font-family: var(--font-sans);
-  background-color: var(--background);
-  color: var(--foreground);
+  background-color: var(--misty-theme-bg);
+  color: var(--misty-theme-text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -103,14 +38,6 @@ body {
   padding-inline: var(--site-gutter);
 }
 
-.home-content-rail > section + section {
-  margin-top: clamp(3rem, 7svh, 6rem);
-}
-
-.home-content-rail > #foundation {
-  margin-top: 2rem;
-}
-
 .marketing-heading {
   font-size: clamp(1.75rem, 3vw, 2.5rem);
   font-weight: 500;
@@ -119,45 +46,21 @@ body {
   text-wrap: balance;
 }
 
-#ecosystem .marketing-heading {
-  font-size: clamp(1rem, 2vw, 1.75rem);
-}
-@media (max-width: 1125.3px) and (min-height: 528px) and (prefers-reduced-motion: no-preference), (min-width: 1126.4px) and (min-height: 770px) and (prefers-reduced-motion: no-preference) {
-  .home-content-rail > section:has(~ #foundation) {
-    translate: var(--foundation-previous-shift, 0px) 0;
-  }
-}
-
 @layer base {
   * {
-    border-color: var(--border);
-    @apply border-border outline-ring/50;
-  }
-  :is(button, input, textarea, select, [data-slot="button"], [role="button"], [role="switch"], [role="tab"]):is(:focus, :focus-visible) {
-    outline: none !important;
-    --tw-ring-offset-shadow: 0 0 #0000 !important;
-    --tw-ring-shadow: 0 0 #0000 !important;
+    border-color: var(--misty-theme-border);
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-charcoal-bg text-cream;
   }
   html {
     @apply font-sans;
   }
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6,
-  [role="heading"] {
-    font-family: var(--font-heading);
-  }
 }
 
 ::selection {
-  background-color: color-mix(in oklch, var(--foreground) 16%, transparent);
-  color: var(--foreground);
+  background-color: color-mix(in oklch, var(--misty-theme-text) 16%, transparent);
+  color: var(--misty-theme-text);
 }
 
 button {
@@ -168,21 +71,6 @@ button:disabled {
   cursor: not-allowed;
 }
 
-::-webkit-scrollbar {
-  width: 0.375rem;
-  height: 0.375rem;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: var(--border);
-  border-radius: 0.1875rem;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--muted-foreground);
-}
-
 .page-transition {
   position: relative;
 }
@@ -191,7 +79,7 @@ button:disabled {
   position: absolute;
   z-index: 100;
   inset: 0;
-  background: var(--background);
+  background: var(--misty-theme-bg);
   content: "";
   opacity: 0;
   pointer-events: none;
@@ -213,22 +101,6 @@ button:disabled {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-@media (max-width: 843.7px) {
-  .home-content-rail > section + section { margin-top: 2.5rem; }
-  aside[aria-label="Page section navigation"] { top: auto; bottom: 1.5rem; translate: var(--tw-translate-x) 0; --tw-translate-y: 0; }
-  aside[aria-label="Page section navigation"] > button { width: 2.75rem; height: 3rem; top: auto; bottom: 0; translate: none; --tw-translate-y: 0; }
-  [aria-label="Primary navigation"] button[aria-label] { min-width: 2.75rem; min-height: 2.75rem; }
-}
-
 .site-pinned-navbar {
   --navbar-edge-gap: 0.75rem;
   position: fixed;
@@ -237,13 +109,12 @@ button:disabled {
   padding-top: 0;
   padding-bottom: 0;
 }
-.site-navbar-bar {
-  background: var(--marketing-surface);
-}
+
 .site-pinned-navbar[data-floating="true"] .site-navbar-bar {
-  background: color-mix(in srgb, var(--marketing-surface) 82%, transparent);
+  background: color-mix(in srgb, var(--misty-theme-card) 82%, transparent);
   backdrop-filter: blur(1.125rem) saturate(1.4);
 }
+
 .site-pinned-navbar:not([data-floating="true"])::before {
   content: "";
   position: absolute;
@@ -251,9 +122,10 @@ button:disabled {
   top: calc(-1 * (var(--navbar-edge-gap) + env(safe-area-inset-top, 0px)));
   bottom: calc(-1 * var(--navbar-edge-gap));
   z-index: -1;
-  background: var(--background);
+  background: var(--misty-theme-bg);
   pointer-events: none;
 }
+
 @media (max-width: 843.7px) {
   .site-pinned-navbar > div {
     max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 2 * var(--navbar-edge-gap));

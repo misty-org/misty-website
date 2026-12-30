@@ -101,6 +101,7 @@ export default defineConfig(({ command, mode }) => {
       alias: [
         { find: "@", replacement: fileURLToPath(new URL("./src", import.meta.url)) },
         { find: /^@misty\/ui\/styles\.css$/, replacement: `${docsSources.ui}/styles/index.css` },
+        { find: /^@misty\/ui\/desktop\.css$/, replacement: `${docsSources.ui}/styles/desktop.css` },
         { find: /^@misty\/ui$/, replacement: `${docsSources.ui}/src/index.ts` },
         { find: "@docs-ui", replacement: docsSources.ui },
       ],

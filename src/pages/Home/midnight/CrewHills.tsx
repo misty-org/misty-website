@@ -16,19 +16,19 @@ interface Hill {
 
 /** Far to near. */
 const HILLS: readonly Hill[] = [
-  { speed: -1, size: 24, base: 0.26, waves: [[0.075, 1.3, 0.4], [0.025, 3.1, 1.2]], crew: [
+  { speed: -0.45, size: 24, base: 0.18, waves: [[0.045, 1.3, 0.4], [0.016, 3.1, 1.2]], crew: [
     ["bot:amber-cloud", "The weekly report is ready", "Nothing broke overnight"],
     ["engine:opencode", "Cleaning up old code", "Done. 14 files are simpler now"],
     ["bot:violet-squircle", "Sorted 18 new issues", "Two of these look urgent"],
     ["engine:grok", "Still reading the docs", "Found what’s slowing us down"],
   ] },
-  { speed: 0.4, size: 38, base: 0.47, waves: [[0.07, 1.1, 3.4], [0.02, 2.7, 0.3]], crew: [
+  { speed: 0.15, size: 38, base: 0.47, waves: [[0.045, 1.1, 3.4], [0.015, 2.7, 0.3]], crew: [
     ["engine:codex", "Search is twice as fast now", "Running the tests again"],
     ["bot:pink-gumdrop", "2 prices went up today", "Checking prices again at 7:00"],
     ["engine:copilot", "Fixed the menu on phones", "On to the next one"],
     ["bot:orange-orb", "Your meeting notes are ready", "Tomorrow’s plan is ready"],
   ] },
-  { speed: 1.8, size: 60, base: 0.72, waves: [[0.055, 0.9, 1.1], [0.018, 2.3, 2.2]], crew: [
+  { speed: 0.85, size: 60, base: 0.76, waves: [[0.04, 0.9, 1.1], [0.014, 2.3, 2.2]], crew: [
     ["bot:teal-squircle", "6 replies are ready for you to check", "No new emails. I’ll look again soon"],
     ["engine:claude", "Go get lunch. I’ve got this", "Checkout is fixed and the tests pass"],
     ["bot:blue-pillow", "Checkout still works. I just tried it", "Tested it 24 times today"],

@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router";
 
 import { useAuth } from "@/AuthContext";
-import { Input } from "@misty/ui";
+import { Input, Text } from "@misty/ui";
 import { AuthRequestError, confirmEmailSignIn } from "../Auth/api";
 import AuthCard from "../Auth/AuthCard";
 import AuthField from "../Auth/AuthField";
@@ -72,9 +72,9 @@ export default function ConfirmEmail() {
     <AuthShell title="Confirm your email">
       <AuthCard>
         {result ? (
-          <p role="status" className="text-center text-page leading-7 text-foreground">
+          <Text wrap size="body" tone="default" role="status" className="text-center">
             {result}
-          </p>
+          </Text>
         ) : link ? (
           <form
             ref={form}
@@ -99,9 +99,9 @@ export default function ConfirmEmail() {
             <AuthSubmitButton idleLabel="Confirm email" loading={loading} disabled={!password} />
           </form>
         ) : (
-          <p className="text-center text-page leading-7 text-foreground">
-            This link isn't complete. Open the link in your email again.
-          </p>
+          <Text wrap size="body" tone="default" className="text-center">
+            This link isn&apos;t complete. Open the link in your email again.
+          </Text>
         )}
       </AuthCard>
     </AuthShell>

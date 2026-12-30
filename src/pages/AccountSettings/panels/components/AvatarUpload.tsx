@@ -108,7 +108,6 @@ export function AvatarUpload({
             onChange={(event) => void handleFile(event.target.files?.[0])}
           />
           <Button
-            size="sm"
             disabled={working}
             aria-busy={working}
             onClick={() => inputRef.current?.click()}

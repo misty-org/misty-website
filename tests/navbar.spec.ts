@@ -44,23 +44,22 @@ test("the navbar theme toggle persists across navigation and reload", async ({ p
   await expect(page.locator("body")).toHaveCSS("background-color", "rgb(15, 15, 17)");
 });
 
-test("the desktop theme toggle sits after the social links and a divider", async ({
+test("the desktop theme toggle sits immediately to the left of the auth button", async ({
   page,
 }, testInfo) => {
   test.skip(testInfo.project.name === "mobile-chromium", "Desktop navigation is only rendered at the desktop breakpoint.");
   const navigation = page.getByRole("navigation", { name: "Primary navigation" });
-  const lastSocial = navigation.getByRole("link", { name: /Instagram/ });
+  const resources = navigation.getByRole("button", { name: "Resources" });
   const toggle = navigation.getByRole("button", { name: "Switch to light theme" });
-  await expect(navigation.getByRole("link", { name: "Sign in" })).toBeVisible();
-  const [socialBox, toggleBox] = await Promise.all([lastSocial.boundingBox(), toggle.boundingBox()]);
-  expect(toggleBox!.x).toBeGreaterThan(socialBox!.x + socialBox!.width);
-  const divider = await toggle.evaluate(el => {
-    const line = el.previousElementSibling as HTMLElement | null;
-    return line ? { width: line.getBoundingClientRect().width, height: line.getBoundingClientRect().height } : null;
-  });
-  expect(divider!.width).toBe(1);
-  expect(divider!.height).toBeGreaterThan(16);
-  expect(divider!.height).toBeLessThan(26);
+  const signIn = navigation.getByRole("link", { name: "Sign in" });
+  await expect(signIn).toBeVisible();
+  const [resourcesBox, toggleBox, signInBox] = await Promise.all([
+    resources.boundingBox(),
+    toggle.boundingBox(),
+    signIn.boundingBox(),
+  ]);
+  expect(toggleBox!.x).toBeGreaterThan(resourcesBox!.x + resourcesBox!.width);
+  expect(signInBox!.x).toBeGreaterThan(toggleBox!.x + toggleBox!.width);
 });
 
 test("the primary links are Download and Pricing, with GitHub beside them and Docs under Resources", async ({
@@ -91,7 +90,7 @@ test("the primary links are Download and Pricing, with GitHub beside them and Do
   }
   await expect(
     linkContainer.getByRole("link", { name: mobile ? "GitHub" : "Misty on GitHub", exact: true }),
-  ).toHaveAttribute("href", "https://github.com/misty-org/misty");
+  ).toHaveAttribute("href", "https://github.com/misty-org");
   await expect(
     linkContainer.getByRole("link", { name: "Features", exact: true }),
   ).toHaveCount(0);

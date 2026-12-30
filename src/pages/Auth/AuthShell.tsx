@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { cn, Text } from "@misty/ui";
 
 interface AuthShellProps {
   title: ReactNode;
@@ -10,15 +11,27 @@ export default function AuthShell({ title, children, wide }: AuthShellProps) {
   return (
     <section
       aria-labelledby="auth-page-title"
-      className="site-container min-h-[calc(100vh-4rem)] pb-24 pt-8 text-foreground sm:pt-12"
+      className="site-container min-h-[calc(100vh-4rem)] pt-8 pb-24 text-cream sm:pt-12"
     >
-      <div className={`mx-auto flex w-full flex-col gap-8 ${wide ? "max-w-xl" : "max-w-md"}`}>
-        <h1
+      <div
+        className={cn(
+          "mx-auto flex w-full flex-col gap-6",
+          wide
+            ? "max-w-xl"
+            : "max-w-[calc(var(--ui-form-max)+var(--spacing)*14)] [--ui-button-max:100%] [--ui-field-max:100%]",
+        )}
+      >
+        <Text
+          as="h1"
+          wrap
           id="auth-page-title"
-          className="text-balance text-center text-display font-medium tracking-[-0.04em] text-foreground outline-none"
+          size="display"
+          weight="semibold"
+          tone="bright"
+          className="text-balance text-center outline-none"
         >
           {title}
-        </h1>
+        </Text>
 
         <div className="flex w-full flex-col">{children}</div>
       </div>

@@ -1,22 +1,19 @@
-import { CopyButton, Surface, Text } from "@misty/ui";
+import { CopyButton, RowGroup, RowItem, Text } from "@misty/ui";
 
 export function CopyField({ label, value }: { label: string; value: string }) {
   return (
     <div className="grid gap-1.5">
-      <Text size="control" tone="muted">
+      <Text size="meta" tone="muted">
         {label}
       </Text>
-      <Surface
-        tone="card"
-        edge="hairline"
-        radius="lg"
-        className="flex min-w-0 items-center gap-2 py-1 pl-4 pr-1"
-      >
-        <Text wrap size="meta" className="min-w-0 flex-1 [overflow-wrap:anywhere]">
-          {value}
-        </Text>
-        <CopyButton value={value} label={`Copy ${label.toLowerCase()}`} />
-      </Surface>
+      <RowGroup>
+        <RowItem multiline className="justify-between">
+          <Text wrap size="meta" tone="default" className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+            {value}
+          </Text>
+          <CopyButton value={value} label={`Copy ${label.toLowerCase()}`} />
+        </RowItem>
+      </RowGroup>
     </div>
   );
 }

@@ -19,15 +19,15 @@ export function DownloadCtaButton() {
   const Mark = named ? MARKS[named] : null;
 
   return (
-    <Button variant="primary" size="lg" asChild data-cta="download">
+    <Button variant="primary" size="lg" padding="roomy" asChild data-cta="download">
       {build ? (
         <a href={build.href} aria-label={`Download Misty for ${build.platform}`}>
-          {Mark ? <Mark className="-translate-y-px" aria-hidden="true" /> : null}
+          {Mark ? <Mark aria-hidden="true" /> : null}
           <span>Download for {build.platform}</span>
         </a>
       ) : (
         <SiteLink to="/download">
-          {Mark ? <Mark className="-translate-y-px" aria-hidden="true" /> : null}
+          {Mark ? <Mark aria-hidden="true" /> : null}
           <span>{named ? `Download for ${named}` : "Download Misty"}</span>
         </SiteLink>
       )}

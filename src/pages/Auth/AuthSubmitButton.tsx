@@ -1,4 +1,4 @@
-import { Button } from "@misty/ui";
+import { Button, ButtonStack } from "@misty/ui";
 
 interface AuthSubmitButtonProps {
   idleLabel: string;
@@ -12,15 +12,16 @@ export default function AuthSubmitButton({
   disabled,
 }: AuthSubmitButtonProps) {
   return (
-    <Button
-      type="submit"
-      variant="primary"
-      size="lg"
-      disabled={disabled || loading}
-      aria-busy={loading}
-      className="w-full"
-    >
-      {idleLabel}
-    </Button>
+    <ButtonStack>
+      <Button
+        type="submit"
+        variant="primary"
+        padding="roomy"
+        disabled={disabled || loading}
+        aria-busy={loading}
+      >
+        {idleLabel}
+      </Button>
+    </ButtonStack>
   );
 }

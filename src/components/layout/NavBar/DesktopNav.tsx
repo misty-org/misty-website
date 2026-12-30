@@ -1,8 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
-import { Button, DropdownMenu, DropdownMenuContent, MenuItem, MenuTrigger } from "@misty/ui";
+import {
+  Button,
+  DropdownMenu,
+  DropdownMenuContent,
+  MenuItem,
+  MenuTrigger,
+  Separator,
+} from "@misty/ui";
 
 import AccountMenu from "./AccountMenu";
+import ThemeToggle from "./ThemeToggle";
 import { navItems, resourceLinks, type NavLinkEntry } from "./nav_links";
 import { SiteLink } from "@/components/SiteLink";
 
@@ -64,10 +72,12 @@ export default function DesktopNav({
   );
 
   return (
-    <div className="hidden items-center gap-1 md:flex">
-      {navItems.filter(({ external }) => !external).map((item) => (
-        <DesktopNavLink key={item.to} {...item} currentPath={currentPath} />
-      ))}
+    <div className="hidden items-center gap-(--ui-control-gap) md:flex">
+      {navItems
+        .filter(({ external }) => !external)
+        .map((item) => (
+          <DesktopNavLink key={item.to} {...item} currentPath={currentPath} />
+        ))}
 
       <DropdownMenu open={resourcesOpen} modal={false}>
         <MenuTrigger
@@ -103,7 +113,10 @@ export default function DesktopNav({
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <div className="ml-3 flex items-center gap-2 border-l border-border pl-4">
+      <Separator orientation="vertical" className="mx-1 h-4" />
+
+      <div className="flex items-center gap-(--ui-control-gap)">
+        <ThemeToggle />
         {signedIn ? (
           <AccountMenu
             initials={initials}
@@ -113,8 +126,10 @@ export default function DesktopNav({
             onSignOut={onSignOut}
           />
         ) : (
-          <Button asChild variant="primary">
-            <SiteLink to="/signin" state={{ from: currentPath }}>Sign in</SiteLink>
+          <Button asChild variant="primary" padding="roomy">
+            <SiteLink to="/signin" state={{ from: currentPath }}>
+              Sign in
+            </SiteLink>
           </Button>
         )}
       </div>

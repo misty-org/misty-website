@@ -1,8 +1,10 @@
 export const SITE_URL = "https://mistysys.com";
 
-export const REPO_URL = "https://github.com/misty-org/misty";
+export const GITHUB_URL = "https://github.com/misty-org";
+export const REPO_URL = `${GITHUB_URL}/misty`;
 export const RELEASES_URL = `${REPO_URL}/releases`;
-export const DISCORD_URL = "https://discord.gg/B5WgSw6uX";
+export const X_URL = "https://x.com/mistysys";
+export const DISCORD_URL = "https://discord.gg/cZBgADznvp";
 
 export const CLOUD_HOST = import.meta.env.DEV ? "dev-api.mistysys.com" : "api.mistysys.com";
 

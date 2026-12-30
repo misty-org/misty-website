@@ -6,8 +6,6 @@
   --mist-line: var(--misty-theme-border); --mist-border: var(--misty-theme-border); --mist-border-strong: var(--misty-theme-border-strong);
   --mist-card: var(--misty-theme-card); --mist-card-border: var(--misty-theme-border);
   --mist-raised: var(--misty-theme-card);
-  --marketing-foreground: var(--mist-ink);
-  --marketing-surface: var(--mist-paper);
   position: relative;
   isolation: isolate;
   color: var(--mist-ink);
@@ -42,10 +40,6 @@
 .mist-home .mist-closing h2 { max-width: none; margin-inline: auto; text-wrap: balance; font-size: clamp(1.625rem, 2.8vw, 2.25rem); line-height: 1.25; letter-spacing: -.035em; font-weight: 500; }
 .mist-closing-actions { margin-top: 1.75rem; }
 
-.mist-home {
-  --background: var(--mist-background); --card: var(--mist-paper); --border: var(--mist-border); --input: var(--mist-border);
-  --muted: var(--mist-raised); --secondary: var(--mist-raised); --accent: var(--mist-raised); --muted-foreground: var(--mist-subtle); --foreground: var(--mist-ink);
-}
 @media (max-width: 880px) {
   .mist-home { --mist-gap: 2.25rem; }
   .mist-hero-copy { padding: 4rem 0 2.5rem; }
