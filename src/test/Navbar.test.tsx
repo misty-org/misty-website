@@ -13,8 +13,8 @@ vi.mock("@/pages/Docs", () => ({ DocsNavbarControls: () => <span>Docs switcher</
 
 import Navbar from "@/components/layout/NavBar";
 import Footer from "@/components/layout/Footer";
-import { useUserStore } from "@/store/user_store";
-import { stubResizeObserver } from "./dom_stubs";
+import { useUserStore } from "@/store/userStore";
+import { stubResizeObserver } from "./domStubs";
 
 function Where() {
   const location = useLocation();

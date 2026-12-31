@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@/lib/api_base", () => ({ apiBase: "/api" }));
+vi.mock("@/lib/apiBase", () => ({ apiBase: "/api" }));
 
 const auth = vi.hoisted(() => ({
   user: null as { id: string; name: string; email: string } | null,
@@ -14,13 +14,13 @@ const auth = vi.hoisted(() => ({
 
 vi.mock("@/AuthContext", () => ({ useAuth: () => auth }));
 
-import { NoticeViewport } from "@misty/ui";
+import { NoticeViewport } from "@misty-ui/desktop";
 
 import { AccountSettingsDialog } from "@/pages/AccountSettings";
 import type { MeResponse } from "@/pages/AccountSettings/api";
-import type { AccountSession } from "@/pages/AccountSettings/security_api";
-import { activeWords, sessionName } from "@/pages/AccountSettings/session_words";
-import { useUserStore } from "@/store/user_store";
+import type { AccountSession } from "@/pages/AccountSettings/securityApi";
+import { activeWords, sessionName } from "@/pages/AccountSettings/sessionWords";
+import { useUserStore } from "@/store/userStore";
 
 const me: MeResponse = {
   id: "user-1",

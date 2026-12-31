@@ -6,7 +6,7 @@ import LegalPage, {
   type LegalSectionDef,
 } from "./LegalPage";
 import { cloudTermsSection } from "./CloudTerms";
-import { legalInfo } from "./legal_info";
+import { legalInfo } from "./legalInfo";
 
 const { supportEmail, operatorName, operatorDescription, governingState } =
   legalInfo;

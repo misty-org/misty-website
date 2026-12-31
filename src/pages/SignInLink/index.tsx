@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router";
 
-import { Button, ButtonStack, InlineLink, Text } from "@misty/ui";
+import { Button, ButtonStack, InlineLink, Text } from "@misty-ui/desktop";
 
 import { SiteLink } from "@/components/SiteLink";
 import { BILLING_URL } from "@/lib/site";

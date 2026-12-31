@@ -1,5 +1,5 @@
 import { MidnightHome } from "./midnight/MidnightHome";
-import { useSectionRoute } from "./use_section_route";
+import { useSectionRoute } from "./useSectionRoute";
 
 export default function Home() {
   useSectionRoute();

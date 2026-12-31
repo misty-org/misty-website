@@ -1,4 +1,4 @@
-import { ChoiceGroup } from "@misty/ui";
+import { ChoiceGroup } from "@misty-ui/desktop";
 
 type Billing = "monthly" | "yearly";
 

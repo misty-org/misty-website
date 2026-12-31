@@ -1,5 +1,5 @@
 import { CLOUD_HOST } from "@/lib/site";
-import { parseServerHost } from "../Setup/setup_link";
+import { parseServerHost } from "../Setup/setupLink";
 
 export interface ServerLink {
   server: string;

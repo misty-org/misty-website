@@ -1,7 +1,7 @@
 /**
  * TEMPLATE: the Work and Spaces sections are waiting for real recordings of Misty.
  *
- * Until a slot has one, the page draws that screen from `@misty/ui` with made-up work. To fill a slot, save the
+ * Until a slot has one, the page draws that screen from `@misty-ui/desktop` with made-up work. To fill a slot, save the
  * recording as `<name>.webm`, `<name>.mp4` and `<name>.webp` (its first frame) in `public/screenshots/home`, then
  * put its name and pixel size here. Every recording must:
  *   - show no device or system brand. The app prints the computer's name, so rename it first: "Laptop", not "Ana's MacBook"

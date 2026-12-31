@@ -1,6 +1,6 @@
-import { Button, ButtonStack, InlineLink, Text } from "@misty/ui";
+import { Button, ButtonStack, InlineLink, Text } from "@misty-ui/desktop";
 
-import { postProofForm } from "@/lib/account_proof";
+import { postProofForm } from "@/lib/accountProof";
 import { ACCOUNT_PORTAL_URL } from "@/lib/site";
 import AuthCard from "../Auth/AuthCard";
 import AuthShell from "../Auth/AuthShell";

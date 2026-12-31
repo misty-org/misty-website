@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { Button, ButtonStack, Mark, Separator, Text } from "@misty/ui";
+import { Button, ButtonStack, Mark, Separator, Text } from "@misty-ui/desktop";
 
 import { beginGoogleSignIn } from "./api";
 

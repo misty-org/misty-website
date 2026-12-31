@@ -1,8 +1,8 @@
 import type { CSSProperties } from "react";
-import { LibraryTypeIcon, NavRow, NavRowLabel, Text, type LibraryVisualKind } from "@misty/ui";
+import { LibraryTypeIcon, NavRow, NavRowLabel, Text, type LibraryVisualKind } from "@misty-ui/desktop";
 import { Check } from "lucide-react";
 import { Live } from "../Bento";
-import { useGlide, useTicks } from "../use_live";
+import { useGlide, useTicks } from "../useLive";
 import { Face } from "./demo";
 
 const FILES: [kind: LibraryVisualKind, name: string, type: string][] = [

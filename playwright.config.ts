@@ -27,7 +27,7 @@ export default defineConfig({
     },
     {
       name: "desktop-firefox",
-      testMatch: "scroll_motion.spec.ts",
+      testMatch: "scrollMotion.spec.ts",
       use: {
         browserName: "firefox",
         viewport: { width: 1440, height: 900 },

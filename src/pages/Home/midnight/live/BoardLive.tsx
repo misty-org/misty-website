@@ -1,6 +1,6 @@
-import { TaskBoard, TaskBoardColumn, TaskCard, type TaskPriority, type TaskStatus } from "@misty/ui";
+import { TaskBoard, TaskBoardColumn, TaskCard, type TaskPriority, type TaskStatus } from "@misty-ui/desktop";
 import { Live } from "../Bento";
-import { useGlide, useTicks } from "../use_live";
+import { useGlide, useTicks } from "../useLive";
 import { Face } from "./demo";
 
 const TASKS: [title: string, priority: TaskPriority, who: string][] = [

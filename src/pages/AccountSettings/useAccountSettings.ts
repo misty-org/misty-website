@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 
 import { useAuth } from "@/AuthContext";
-import { useUserStore } from "@/store/user_store";
-import { isSettingsPathname } from "./settings_route";
+import { useUserStore } from "@/store/userStore";
+import { isSettingsPathname } from "./settingsRoute";
 import { fetchMe } from "./api";
 
 export function useAccountSettings({

@@ -13,7 +13,7 @@
 
 The source of [mistysys.com](https://mistysys.com): the marketing pages, pricing, sign-in and account settings,
 the legal pages, and the [docs](https://mistysys.com/docs) at `/docs`. It's a Vite and React app built with
-[`@misty/ui`](https://github.com/misty-org/misty-ui), served by a Cloudflare Worker. The docs' pages are Markdown
+[`@misty-ui/desktop`](https://github.com/misty-org/misty-ui), served by a Cloudflare Worker. The docs' pages are Markdown
 and MDX in [`src/docs/content/`](src/docs/content).
 
 ## Run it

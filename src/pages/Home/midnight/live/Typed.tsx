@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useStillLive } from "../use_live";
+import { useStillLive } from "../useLive";
 
 /** Text that types itself once, a few letters at a time. When still, shows the complete text immediately. */
 export function Typed({ text, speed = 22 }: { text: string; speed?: number }) {

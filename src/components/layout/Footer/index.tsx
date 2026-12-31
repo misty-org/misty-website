@@ -1,6 +1,6 @@
 import { BrandLogo } from "@/components/brand/BrandLogo";
-import { Button, cn, InlineLink, Surface, Text } from "@misty/ui";
-import { columns, legalLinks, socialLinks } from "./footer_links";
+import { Button, cn, InlineLink, Surface, Text } from "@misty-ui/desktop";
+import { columns, legalLinks, socialLinks } from "./footerLinks";
 import { SiteLink } from "@/components/SiteLink";
 
 function FooterColumns() {

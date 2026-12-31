@@ -2,7 +2,7 @@ import { createContext, createElement, useContext, useEffect, useLayoutEffect, u
 
 const StillLiveContext = createContext(false);
 
-/** Renders any live `@misty/ui` preview inside as its calm, composed resting frame with no timers or glides. */
+/** Renders any live `@misty-ui/desktop` preview inside as its calm, composed resting frame with no timers or glides. */
 export function StillLive({ children }: { children: ReactNode }) {
   return createElement(StillLiveContext.Provider, { value: true }, children);
 }

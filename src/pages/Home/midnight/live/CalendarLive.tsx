@@ -1,6 +1,6 @@
-import { CalendarWeekGrid, type CalendarMutedEvent, type CalendarWorkSession } from "@misty/ui";
+import { CalendarWeekGrid, type CalendarMutedEvent, type CalendarWorkSession } from "@misty-ui/desktop";
 import { Live } from "../Bento";
-import { useTicks } from "../use_live";
+import { useTicks } from "../useLive";
 
 const EVENTS: CalendarMutedEvent[] = [
   { id: "1", title: "Team call", day: "2026-12-14", startMinute: 600, endMinute: 660 },

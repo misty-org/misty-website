@@ -12,7 +12,7 @@ import {
   type MeResponse,
 } from "./pages/AccountSettings/api";
 import { safeInternalPath } from "./lib/navigation";
-import { useUserStore } from "./store/user_store";
+import { useUserStore } from "./store/userStore";
 
 interface User {
   id: string;

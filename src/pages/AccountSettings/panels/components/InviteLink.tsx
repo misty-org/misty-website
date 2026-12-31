@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { PaneLoading, RowItem, Text } from "@misty/ui";
+import { PaneLoading, RowItem, Text } from "@misty-ui/desktop";
 
 import { CopyField } from "../../../Setup/CopyField";
 import { fetchInviteCode } from "../../api";

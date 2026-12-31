@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Badge, RowGroup, RowItem, Text } from "@misty/ui";
+import { Badge, RowGroup, RowItem, Text } from "@misty-ui/desktop";
 
 export interface AuthStep {
   text: string;

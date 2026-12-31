@@ -1,6 +1,6 @@
-import { ChannelMessage, ChannelMessageText, ChannelReactions, ReactionChip, Surface, Text } from "@misty/ui";
+import { ChannelMessage, ChannelMessageText, ChannelReactions, ReactionChip, Surface, Text } from "@misty-ui/desktop";
 import { ArrowUp } from "lucide-react";
-import { useGlide, useTicks } from "../use_live";
+import { useGlide, useTicks } from "../useLive";
 import { Bot, Face } from "./demo";
 import { Typed } from "./Typed";
 

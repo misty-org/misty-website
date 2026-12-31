@@ -1,7 +1,7 @@
 import { ArrowUp, HardDrive, Laptop, Server } from "lucide-react";
-import { NavRow, NavRowLabel, StateMark, Surface, Text, ToolLines, ToolList, ToolPath, ToolRow, TurnStatus, type StateMarkKind } from "@misty/ui";
+import { NavRow, NavRowLabel, StateMark, Surface, Text, ToolLines, ToolList, ToolPath, ToolRow, TurnStatus, type StateMarkKind } from "@misty-ui/desktop";
 import { Live } from "../Bento";
-import { useGlide, useTicks } from "../use_live";
+import { useGlide, useTicks } from "../useLive";
 import { Face } from "./demo";
 import { Typed } from "./Typed";
 

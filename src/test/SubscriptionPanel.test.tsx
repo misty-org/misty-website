@@ -4,8 +4,8 @@ import { afterEach, expect, it, vi } from "vitest";
 
 import { SubscriptionPanel } from "@/pages/AccountSettings/panels/SubscriptionPanel";
 
-vi.mock("@misty/ui", async (original) => {
-  const ui = await original<typeof import("@misty/ui")>();
+vi.mock("@misty-ui/desktop", async (original) => {
+  const ui = await original<typeof import("@misty-ui/desktop")>();
   return {
     ...ui,
     OptionSelect: ({

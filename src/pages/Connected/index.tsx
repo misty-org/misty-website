@@ -1,4 +1,4 @@
-import { Text } from "@misty/ui";
+import { Text } from "@misty-ui/desktop";
 import AuthShell from "../Auth/AuthShell";
 
 export default function Connected() {

@@ -1,5 +1,5 @@
-import { apiBase } from "@/lib/api_base";
-import { sessionFetch } from "@/lib/session_fetch";
+import { apiBase } from "@/lib/apiBase";
+import { sessionFetch } from "@/lib/sessionFetch";
 
 export async function fetchAccountProof(): Promise<string> {
   const response = await sessionFetch(`${apiBase}/me/account-proof`, {

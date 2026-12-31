@@ -6,7 +6,7 @@ updated: 2026-12-21
 
 # The docs site
 
-How these docs are built and where each page comes from. They are part of the website, [misty-website](https://github.com/misty-org/misty-website), served at mistysys.com/docs and drawn with `@misty/ui`.
+How these docs are built and where each page comes from. They are part of the website, [misty-website](https://github.com/misty-org/misty-website), served at mistysys.com/docs and drawn with `@misty-ui/desktop`.
 
 ## Where pages come from
 
@@ -16,7 +16,7 @@ How these docs are built and where each page comes from. They are part of the we
 | Design system | `DESIGN.md` in [misty-ui](https://github.com/misty-org/misty-ui) |
 | Components | `site/content.ts` in misty-ui: each component's live example, props and guidance |
 
-Every page is Markdown (`.md`) or MDX (`.mdx`, Markdown with the docs' components) with `title` and `order` in its front matter, and optionally `updated`. Pages link to each other by path, as `/docs/<section>/<page>`. Every element is drawn by `docsMdxComponents` from `@misty/ui`, which also gives MDX pages `Callout`, `Steps`, `Step`, `CodeTabs`, `Tabs`, `Tab`, `Cards`, `Card`, `FileTree` and `PropsTable`.
+Every page is Markdown (`.md`) or MDX (`.mdx`, Markdown with the docs' components) with `title` and `order` in its front matter, and optionally `updated`. Pages link to each other by path, as `/docs/<section>/<page>`. Every element is drawn by `docsMdxComponents` from `@misty-ui/desktop`, which also gives MDX pages `Callout`, `Steps`, `Step`, `CodeTabs`, `Tabs`, `Tab`, `Cards`, `Card`, `FileTree` and `PropsTable`.
 
 `src/docs/sources.ts` is the one place that names a source and lists the sections. `scripts/docs/sources.json` says where misty-ui comes from: a sibling checkout in development, or a clone at a pinned ref for a build (`DOCS_SOURCES=pinned`).
 

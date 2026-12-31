@@ -1,12 +1,12 @@
 import { useLayoutEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 
-import { Button, ButtonStack, InlineLink, Text } from "@misty/ui";
+import { Button, ButtonStack, InlineLink, Text } from "@misty-ui/desktop";
 import { SUPPORT_EMAIL } from "@/lib/site";
 import AuthCard from "../Auth/AuthCard";
 import AuthShell from "../Auth/AuthShell";
 import { CopyField } from "./CopyField";
-import { mistySetupUrl, parseSetupFragment, type SetupLink } from "./setup_link";
+import { mistySetupUrl, parseSetupFragment, type SetupLink } from "./setupLink";
 
 type Reading = { kind: "link"; link: SetupLink } | { kind: "empty" } | { kind: "invalid" };
 

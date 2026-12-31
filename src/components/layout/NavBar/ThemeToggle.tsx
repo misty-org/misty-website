@@ -1,5 +1,5 @@
 import { Moon, Sun } from "lucide-react";
-import { IconButton } from "@misty/ui";
+import { IconButton } from "@misty-ui/desktop";
 
 import { setTheme, useTheme } from "@/lib/theme";
 

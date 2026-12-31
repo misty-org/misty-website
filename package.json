@@ -19,7 +19,8 @@
   },
   "dependencies": {
     "@mdx-js/rollup": "^3.1.1",
-    "@misty/ui": "file:../misty-ui",
+    "@misty-ui/desktop": "file:../misty-ui/desktop",
+    "@misty-ui/shared": "file:../misty-ui/shared",
     "lucide-react": "^1.77.0",
     "react": "19.2.8",
     "react-dom": "19.2.8",

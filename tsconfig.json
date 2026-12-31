@@ -8,6 +8,8 @@
     "paths": {
       "@/*": ["./src/*"],
       "@docs-ui/*": ["../misty-ui/*"],
+      "@misty-ui/desktop": ["../misty-ui/desktop/src/index.ts"],
+      "@misty-ui/shared/*": ["../misty-ui/shared/src/*"],
       // misty-ui is linked in with node_modules of its own; its files take React,
       // its icons and its CSS types from the site's copies, so there is one of each.
       "react": ["./node_modules/@types/react"],

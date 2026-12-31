@@ -1,5 +1,5 @@
 import React from "react";
-import { DocsHeading, DocsTitle, InlineLink, Surface, Table, TableBody, TableCell, TableHead, TableHeader, TableRow, Text, CodeBlock } from "@misty/ui";
+import { DocsHeading, DocsTitle, InlineLink, Surface, Table, TableBody, TableCell, TableHead, TableHeader, TableRow, Text, CodeBlock } from "@misty-ui/desktop";
 
 import { loadGuidance, slugify, type Example, type PropDoc } from "./sources";
 

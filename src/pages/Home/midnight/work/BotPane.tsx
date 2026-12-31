@@ -2,7 +2,7 @@ import { Activity, Laptop, Pencil, Plus, ShieldCheck, Wrench } from "lucide-reac
 import {
   AgentFace, BotIcon, Button, ChannelHeader, ChannelMessage, ChannelMessageText, MessageComposer, MessageComposerSend, SectionHeading,
   Surface, Text, TurnTasks, composerDockClass,
-} from "@misty/ui";
+} from "@misty-ui/desktop";
 import { ENGINES, type DemoBot } from "./bots";
 
 /** Steps of a Bot's turn on screen: it hands out its tasks, waits for the agents, then reports. */
@@ -14,7 +14,7 @@ const HEADER = [
   { id: "tools", label: "Toolkit", icon: Wrench, priority: 3, onSelect: none },
 ];
 
-/** The app's Bot chat, laid out from the same `@misty/ui` pieces: its header, message, handed-out tasks, report and message box. */
+/** The app's Bot chat, laid out from the same `@misty-ui/desktop` pieces: its header, message, handed-out tasks, report and message box. */
 export function BotPane({ bot, step }: { bot: DemoBot; step: number }) {
   const state = step >= REPORT ? "needs_you" : "working";
   const ended = (steps: number) => step >= HAND_OUT + steps;

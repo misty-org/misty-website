@@ -6,7 +6,7 @@ import { LibraryLive } from "./live/LibraryLive";
 import { MemoryLive } from "./live/MemoryLive";
 import { SpaceLive } from "./live/SpaceLive";
 import { Recording } from "./Recording";
-import { useScrollSteps } from "./use_scroll_steps";
+import { useScrollSteps } from "./useScrollSteps";
 import { SPACE_SHOTS, type SpacePage } from "./work/recordings";
 import "./space.css";
 

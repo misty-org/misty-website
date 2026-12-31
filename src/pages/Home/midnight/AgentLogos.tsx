@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { hasMark, Mark } from "@misty/ui";
-import "./agent_logos.css";
+import { hasMark, Mark } from "@misty-ui/desktop";
+import "./agentLogos.css";
 
 interface Agent { id: string; name: string; x: number; y: number; depth: 1 | 2 | 3; speed: number; turn: number }
 

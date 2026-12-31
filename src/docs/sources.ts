@@ -1,8 +1,8 @@
 import type { ComponentType } from "react";
 
-import { docsSlug } from "@misty/ui";
+import { docsSlug } from "@misty-ui/desktop";
 
-import { loadOnce } from "./load_once";
+import { loadOnce } from "./loadOnce";
 
 /** A compiled page: MDX or Markdown, drawn with the components it is handed. */
 export type PageContent = ComponentType<{ components?: Record<string, unknown> }>;

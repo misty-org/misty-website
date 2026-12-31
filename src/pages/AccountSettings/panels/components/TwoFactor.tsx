@@ -20,16 +20,16 @@ import {
   Surface,
   Text,
   WordGrid,
-} from "@misty/ui";
+} from "@misty-ui/desktop";
 
-import { useUserStore } from "@/store/user_store";
+import { useUserStore } from "@/store/userStore";
 import {
   confirmSecondFactor,
   regenerateBackupCodes,
   removeSecondFactor,
   startSecondFactor,
-} from "../../security_api";
-import { useSessionsStore } from "../../sessions_store";
+} from "../../securityApi";
+import { useSessionsStore } from "../../sessionsStore";
 
 const message = (reason: unknown) =>
   reason instanceof Error ? reason.message : "Something went wrong. Try again.";

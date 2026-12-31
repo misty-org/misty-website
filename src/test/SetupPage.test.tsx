@@ -7,7 +7,7 @@ import {
   mistySetupUrl,
   parseServerHost,
   parseSetupFragment,
-} from "@/pages/Setup/setup_link";
+} from "@/pages/Setup/setupLink";
 
 const key = "misty_setup_ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
 

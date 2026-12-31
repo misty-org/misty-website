@@ -1,4 +1,4 @@
-import { Button, InlineLink } from "@misty/ui";
+import { Button, InlineLink } from "@misty-ui/desktop";
 import { SUBSCRIPTION_SETTINGS_PATH, SUPPORT_EMAIL } from "@/lib/site";
 import { SiteLink } from "@/components/SiteLink";
 import AuthCard from "../Auth/AuthCard";

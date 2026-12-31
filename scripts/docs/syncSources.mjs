@@ -1,5 +1,5 @@
 // Finds each docs source's directory (sources.json beside this file): a sibling checkout in development, a pinned clone in
-// .sources/ otherwise. It also points node_modules/@misty/ui at the ui source, so the components, their
+// .sources/ otherwise. It also points node_modules/@misty-ui at the ui source, so the components, their
 // styles and the docs built from them are always one checkout.
 //
 //   DOCS_SOURCES=pinned npm run build   (ignore sibling checkouts)
@@ -35,12 +35,12 @@ export function resolveSources() {
     }
     dirs[source.name] = clone;
   }
-  if (dirs.ui) linkUi(dirs.ui);
+  if (dirs.ui) for (const part of ["desktop", "shared"]) linkUi(join(dirs.ui, part), part);
   return dirs;
 }
 
-function linkUi(ui) {
-  const link = join(root, "node_modules", "@misty", "ui");
+function linkUi(ui, part) {
+  const link = join(root, "node_modules", "@misty-ui", part);
   mkdirSync(dirname(link), { recursive: true });
   try {
     const symbolic = lstatSync(link).isSymbolicLink();

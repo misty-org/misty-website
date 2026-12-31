@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { NavLink, useLocation } from "react-router";
 import { useAuth } from "../../AuthContext";
-import { InlineLink } from "@misty/ui";
+import { InlineLink } from "@misty-ui/desktop";
 import { safeInternalPath } from "@/lib/navigation";
 import AuthCard from "../Auth/AuthCard";
 import AuthShell from "../Auth/AuthShell";

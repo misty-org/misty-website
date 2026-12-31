@@ -1,6 +1,6 @@
-import { IconButton } from "@misty/ui";
+import { IconButton } from "@misty-ui/desktop";
 
-import { socialLinks } from "@/components/layout/Footer/footer_links";
+import { socialLinks } from "@/components/layout/Footer/footerLinks";
 
 export default function NavbarSocials() {
   return (

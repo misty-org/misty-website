@@ -2,14 +2,14 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { NavLink, useLocation, useNavigate, useSearchParams } from "react-router";
 
 import { useAuth } from "@/AuthContext";
-import { InlineLink, Input, Text } from "@misty/ui";
-import { passwordProblem } from "@/lib/account_password";
+import { InlineLink, Input, Text } from "@misty-ui/desktop";
+import { passwordProblem } from "@/lib/accountPassword";
 import { AuthRequestError, resetPassword } from "../Auth/api";
 import AuthCard from "../Auth/AuthCard";
 import AuthField from "../Auth/AuthField";
 import AuthShell from "../Auth/AuthShell";
 import AuthSubmitButton from "../Auth/AuthSubmitButton";
-import { readServerLink } from "../Auth/server_link";
+import { readServerLink } from "../Auth/serverLink";
 
 const results: Record<string, string> = {
   reset: "Your password is changed, and you're signed out everywhere. Sign in to Misty with the new one.",

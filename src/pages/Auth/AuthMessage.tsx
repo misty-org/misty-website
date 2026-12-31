@@ -1,4 +1,4 @@
-import { Text } from "@misty/ui";
+import { Text } from "@misty-ui/desktop";
 
 interface AuthMessageProps {
   tone: "error" | "success" | "muted";

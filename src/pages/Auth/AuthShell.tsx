@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { cn, Text } from "@misty/ui";
+import { cn, Text } from "@misty-ui/desktop";
 
 interface AuthShellProps {
   title: ReactNode;

@@ -13,10 +13,10 @@ import {
   Separator,
   Surface,
   Text,
-} from "@misty/ui";
-import { marketingCopy } from "@/content/marketing_copy";
+} from "@misty-ui/desktop";
+import { marketingCopy } from "@/content/marketingCopy";
 import { DISCORD_URL, SUBSCRIPTION_SETTINGS_PATH, SUPPORT_EMAIL } from "@/lib/site";
-import { usePlanCheckout } from "./use_plan_checkout";
+import { usePlanCheckout } from "./usePlanCheckout";
 import {
   checkoutPlan,
   includes,

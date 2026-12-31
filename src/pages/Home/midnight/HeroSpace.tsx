@@ -1,4 +1,4 @@
-import "./hero_space.css";
+import "./heroSpace.css";
 import { Recording } from "./Recording";
 
 /** The hero's picture: one recording of the app, as wide as the page's column. */

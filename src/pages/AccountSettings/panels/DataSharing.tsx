@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { FieldError, PaneLoading, SettingsRow, Switch } from "@misty/ui";
+import { FieldError, PaneLoading, SettingsRow, Switch } from "@misty-ui/desktop";
 
 import {
   fetchAccountSettings,

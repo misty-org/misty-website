@@ -1,6 +1,6 @@
 import { useRef } from "react";
-import { BotIcon, NavRow, NavRowLabel, StateMark, Walkers } from "@misty/ui";
-import { useGlide, useTicks } from "../use_live";
+import { BotIcon, NavRow, NavRowLabel, StateMark, Walkers } from "@misty-ui/desktop";
+import { useGlide, useTicks } from "../useLive";
 import { Recording } from "../Recording";
 import { BotPane, REPORT, TURN } from "./BotPane";
 import { BOTS } from "./bots";

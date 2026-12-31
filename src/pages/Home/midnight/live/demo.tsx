@@ -1,4 +1,4 @@
-import { AgentFace, Avatar, AvatarFallback, BotIcon, type AvatarSize, type AvatarTone, type BotIconState } from "@misty/ui";
+import { AgentFace, Avatar, AvatarFallback, BotIcon, type AvatarSize, type AvatarTone, type BotIconState } from "@misty-ui/desktop";
 import { BOTS } from "./cast";
 
 /** The people, agents and Bots of Harbor, the made-up shop team in every tile. */

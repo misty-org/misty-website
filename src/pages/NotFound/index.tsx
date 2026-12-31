@@ -1,5 +1,5 @@
 import { NavLink } from "react-router";
-import { Button, ButtonStack } from "@misty/ui";
+import { Button, ButtonStack } from "@misty-ui/desktop";
 import AuthCard from "../Auth/AuthCard";
 import AuthShell from "../Auth/AuthShell";
 

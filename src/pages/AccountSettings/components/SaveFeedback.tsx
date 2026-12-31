@@ -1,4 +1,4 @@
-import { FieldError, Text } from "@misty/ui";
+import { FieldError, Text } from "@misty-ui/desktop";
 
 export function SaveFeedback({ ok, error }: { ok: boolean; error: string }) {
   if (ok) {

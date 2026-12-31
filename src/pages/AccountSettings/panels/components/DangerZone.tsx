@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { Button, ConfirmDeleteDialog, Field, FieldError, Input, RowItem, Text } from "@misty/ui";
+import { Button, ConfirmDeleteDialog, Field, FieldError, Input, RowItem, Text } from "@misty-ui/desktop";
 
 import {
   AccountDeletionBlockedError,

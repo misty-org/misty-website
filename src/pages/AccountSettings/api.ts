@@ -1,6 +1,6 @@
-import { sessionFetch } from "../../lib/session_fetch";
-import { apiBase } from "../../lib/api_base";
-import { fetchAccountProof } from "../../lib/account_proof";
+import { sessionFetch } from "../../lib/sessionFetch";
+import { apiBase } from "../../lib/apiBase";
+import { fetchAccountProof } from "../../lib/accountProof";
 import { ACCOUNT_SUBSCRIPTION_URL } from "../../lib/site";
 import type { CheckoutPlan, PlanId } from "../Pricing/plans";
 

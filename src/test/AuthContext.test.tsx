@@ -11,7 +11,7 @@ vi.mock("../pages/AccountSettings/api", () => ({
 
 import { AuthProvider, useAuth } from "../AuthContext";
 import { fetchMe } from "../pages/AccountSettings/api";
-import { useUserStore } from "../store/user_store";
+import { useUserStore } from "../store/userStore";
 
 const account: MeResponse = {
   id: "user-123",

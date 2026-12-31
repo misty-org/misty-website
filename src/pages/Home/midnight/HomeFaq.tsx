@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
-import { Disclosure, InlineLink, RowGroup } from "@misty/ui";
+import { Disclosure, InlineLink, RowGroup } from "@misty-ui/desktop";
 
 import { SiteLink } from "@/components/SiteLink";
 import { DISCORD_URL } from "@/lib/site";

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 
 import { useAuth } from "@/AuthContext";
-import { fetchAccountProof, postProofForm } from "@/lib/account_proof";
+import { fetchAccountProof, postProofForm } from "@/lib/accountProof";
 import { CLOUD_CHECKOUT_URL, SUBSCRIPTION_SETTINGS_PATH } from "@/lib/site";
 import { fetchSubscription } from "@/pages/AccountSettings/api";
 import { isCheckoutPlan, isPaidPlan, type CheckoutPlan, type PlanId } from "./plans";

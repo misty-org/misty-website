@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { ErrorState, RowItem, SettingsRow, SettingsSection, Text } from "@misty/ui";
+import { ErrorState, RowItem, SettingsRow, SettingsSection, Text } from "@misty-ui/desktop";
 
 export function Section({
   title,

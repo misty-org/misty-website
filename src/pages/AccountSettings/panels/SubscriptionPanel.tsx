@@ -16,8 +16,8 @@ import {
   PaneLoading,
   RowGroupStack,
   SettingsRow,
-} from "@misty/ui";
-import { fetchAccountProof, postProofForm } from "@/lib/account_proof";
+} from "@misty-ui/desktop";
+import { fetchAccountProof, postProofForm } from "@/lib/accountProof";
 import { ACCOUNT_PORTAL_URL } from "@/lib/site";
 import {
   checkoutPlan,
@@ -39,7 +39,7 @@ import {
   PlanChangeRefused,
   type SubscriptionState,
 } from "../api";
-import { callHours, failed, longDate, refusalMessages } from "../billing_messages";
+import { callHours, failed, longDate, refusalMessages } from "../billingMessages";
 import { ErrorRow, Row, Section } from "../components/SettingsRows";
 
 function priceLine(plan: PaidPlanId, yearly: boolean): string {

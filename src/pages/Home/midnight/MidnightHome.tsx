@@ -10,8 +10,8 @@ import { SpacesChapter } from "./SpacesChapter";
 import { ToolsChapter } from "./ToolsChapter";
 import { Valley } from "./Valley";
 import { WorkChapter } from "./WorkChapter";
-import { useReveal } from "./use_reveal";
-import { useMistMotion } from "./use_mist_motion";
+import { useReveal } from "./useReveal";
+import { useMistMotion } from "./useMistMotion";
 import "./midnight.css";
 
 export function MidnightHome() {

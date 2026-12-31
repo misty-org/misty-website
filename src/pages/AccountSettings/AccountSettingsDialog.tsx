@@ -1,12 +1,12 @@
 import { useState } from "react";
 
 import { DesktopSettingsFrame } from "@/components/settings";
-import { ErrorState, PaneLoading, WorkspaceOverlay } from "@misty/ui";
+import { ErrorState, PaneLoading, WorkspaceOverlay } from "@misty-ui/desktop";
 import { AccountPanel } from "./panels/AccountPanel";
 import { PrivacyPanel } from "./panels/PrivacyPanel";
 import { SubscriptionPanel } from "./panels/SubscriptionPanel";
 import { TAB_GROUPS, TABS, type Tab } from "./tabs";
-import { useAccountSettings } from "./use_account_settings";
+import { useAccountSettings } from "./useAccountSettings";
 
 export function AccountSettingsDialog({
   open,

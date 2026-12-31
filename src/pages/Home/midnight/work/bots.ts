@@ -1,4 +1,4 @@
-import type { BotSpriteVariant } from "@misty/ui";
+import type { BotSpriteVariant } from "@misty-ui/desktop";
 
 /** Only agents a Bot can start in the app today. */
 export const ENGINES = {

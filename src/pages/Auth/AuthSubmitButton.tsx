@@ -1,4 +1,4 @@
-import { Button, ButtonStack } from "@misty/ui";
+import { Button, ButtonStack } from "@misty-ui/desktop";
 
 interface AuthSubmitButtonProps {
   idleLabel: string;

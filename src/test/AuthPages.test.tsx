@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider, useLocation } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@/lib/api_base", () => ({ apiBase: "/api" }));
+vi.mock("@/lib/apiBase", () => ({ apiBase: "/api" }));
 
 const auth = vi.hoisted(() => ({
   user: null,
@@ -12,8 +12,8 @@ const auth = vi.hoisted(() => ({
 const postProofForm = vi.hoisted(() => vi.fn());
 
 vi.mock("@/AuthContext", () => ({ useAuth: () => auth }));
-vi.mock("@/lib/account_proof", async (original) => ({
-  ...(await original<typeof import("@/lib/account_proof")>()),
+vi.mock("@/lib/accountProof", async (original) => ({
+  ...(await original<typeof import("@/lib/accountProof")>()),
   postProofForm,
 }));
 
@@ -23,7 +23,7 @@ import Register from "@/pages/Register";
 import SignIn from "@/pages/SignIn";
 import SignInLink from "@/pages/SignInLink";
 import { ACCOUNT_SUBSCRIPTION_URL, BILLING_URL } from "@/lib/site";
-import { stubResizeObserver } from "./dom_stubs";
+import { stubResizeObserver } from "./domStubs";
 
 type Route = (init: RequestInit | undefined) => Response;
 

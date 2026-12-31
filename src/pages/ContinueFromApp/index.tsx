@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router";
 
 import { useAuth } from "@/AuthContext";
-import { Button, ButtonStack, PaneLoading, Text } from "@misty/ui";
+import { Button, ButtonStack, PaneLoading, Text } from "@misty-ui/desktop";
 import { redeemWebHandoff, SecondFactorRequired } from "../Auth/api";
 import AuthCard from "../Auth/AuthCard";
 import AuthShell from "../Auth/AuthShell";

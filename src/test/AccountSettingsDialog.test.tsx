@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen, waitFor, within } from "@testing-librar
 import { createMemoryRouter, RouterProvider, useLocation } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@/lib/api_base", () => ({ apiBase: "/api" }));
+vi.mock("@/lib/apiBase", () => ({ apiBase: "/api" }));
 
 const auth = vi.hoisted(() => ({
   user: null as { id: string; name: string; email: string } | null,
@@ -17,7 +17,7 @@ vi.mock("@/AuthContext", () => ({ useAuth: () => auth }));
 import { AccountSettingsDialog } from "@/pages/AccountSettings";
 import type { MeResponse } from "@/pages/AccountSettings/api";
 import type { Tab } from "@/pages/AccountSettings/tabs";
-import { useUserStore } from "@/store/user_store";
+import { useUserStore } from "@/store/userStore";
 
 const me: MeResponse = {
   id: "user-1",

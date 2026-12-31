@@ -1,7 +1,7 @@
-import { Surface, Text, ToolList, ToolRow, TurnStatus } from "@misty/ui";
+import { Surface, Text, ToolList, ToolRow, TurnStatus } from "@misty-ui/desktop";
 import { ArrowUp, FileText, Lock, Plus, Users } from "lucide-react";
 import { Live } from "../Bento";
-import { useTicks } from "../use_live";
+import { useTicks } from "../useLive";
 import { Face } from "./demo";
 import { Typed } from "./Typed";
 

@@ -1,6 +1,6 @@
 @import "tailwindcss";
-@import "@misty/ui/styles.css";
-@import "@misty/ui/desktop.css";
+@import "@misty-ui/desktop/styles.css";
+@import "@misty-ui/desktop/desktop.css";
 
 @custom-variant dark (&:is(.dark *));
 

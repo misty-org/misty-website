@@ -1,4 +1,4 @@
-import { cn } from "@misty/ui";
+import { cn } from "@misty-ui/desktop";
 
 const mistyLogoMask = 'url("/misty-white.png") center / contain no-repeat';
 

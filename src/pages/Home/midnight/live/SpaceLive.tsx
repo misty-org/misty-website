@@ -1,7 +1,7 @@
-import { CountMark, MemberGroupHeading, MemberRow, NavGroupHeading, NavRow, NavRowLabel, Text, VoiceFaces, spaceIcons } from "@misty/ui";
+import { CountMark, MemberGroupHeading, MemberRow, NavGroupHeading, NavRow, NavRowLabel, Text, VoiceFaces, spaceIcons } from "@misty-ui/desktop";
 import { Hash } from "lucide-react";
 import { Live } from "../Bento";
-import { useTicks } from "../use_live";
+import { useTicks } from "../useLive";
 import { CallLive } from "./CallLive";
 import { CALLERS } from "./cast";
 import { ChatLive } from "./ChatLive";

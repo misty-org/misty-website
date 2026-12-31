@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { detectDownloadPlatform } from "@/pages/Download/detect_platform";
+import { detectDownloadPlatform } from "@/pages/Download/detectPlatform";
 import { toRelease } from "@/pages/Download/releases";
 
 function onNavigator(fields: Record<string, unknown>) {

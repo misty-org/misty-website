@@ -16,16 +16,16 @@ import {
   Separator,
   Surface,
   Text,
-} from "@misty/ui";
+} from "@misty-ui/desktop";
 import { toInitials } from "@/lib/format";
-import { useUserStore } from "@/store/user_store";
+import { useUserStore } from "@/store/userStore";
 import DesktopNav from "./DesktopNav";
 import MobileNav from "./MobileNav";
-import { resourceLinks } from "./nav_links";
+import { resourceLinks } from "./navLinks";
 import { SiteLink } from "@/components/SiteLink";
 import { DocsNavbarControls } from "@/pages/Docs";
 import { isDocsPath } from "@/lib/site";
-import { avatarOutline } from "@/lib/avatar_decoration";
+import { avatarOutline } from "@/lib/avatarDecoration";
 import { avatarUrl } from "@/pages/AccountSettings/api";
 
 export default function Navbar({

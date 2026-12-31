@@ -25,9 +25,9 @@ import {
   NavRowLabel,
   PaneLoading,
   docsMdxComponents,
-} from "@misty/ui";
+} from "@misty-ui/desktop";
 
-import { loadOnce } from "./load_once";
+import { loadOnce } from "./loadOnce";
 import { allDocs, allExamples, componentGroups, sections, type Doc, type Example } from "./sources";
 
 const repository = "https://github.com/misty-org";
@@ -133,7 +133,7 @@ function homeCards() {
     explore: [
       { title: "Use Misty", line: "Agents, Bots, Spaces, tasks and artifacts.", points: ["Agents and engines", "Spaces and calls", "Projects and tasks"], to: pick("using-misty") },
       { title: "Run your own server", line: "A Misty server with Docker on your own domain.", points: ["Set up a server", "Calls", "Updates and backups"], to: pick("self-hosting") },
-      { title: "Design with @misty/ui", line: "Tokens, rules and every component, live.", points: ["The design system", "Components"], to: pick("design") },
+      { title: "Design with @misty-ui/desktop", line: "Tokens, rules and every component, live.", points: ["The design system", "Components"], to: pick("design") },
       { title: "Contribute to Misty", line: "Build Misty from source and work on its repositories.", points: ["Build Misty", "Environment", "The website and docs"], to: pick("contributing") },
       { title: "Get help", line: "Answers when something doesn't work.", points: ["Troubleshooting", "Plans", "Your data"], to: pick("reference") },
     ],

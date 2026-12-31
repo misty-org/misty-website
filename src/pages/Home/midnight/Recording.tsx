@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { useStillLive } from "./use_live";
+import { useStillLive } from "./useLive";
 
 /**
  * A silent recording of the real app that loops while it's on screen. `name` is its file in `public/screenshots/home`,

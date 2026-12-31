@@ -7,7 +7,7 @@ import {
   ScrollRestoration,
   useNavigate,
 } from "react-router";
-import { Button } from "@misty/ui";
+import { Button } from "@misty-ui/desktop";
 import { AuthProvider } from "./AuthContext";
 import Navbar from "./components/layout/NavBar";
 import Footer from "./components/layout/Footer";
@@ -15,10 +15,10 @@ import {
   isSettingsPathname,
   settingsPathForTab,
   settingsTabFromPathname,
-} from "./pages/AccountSettings/settings_route";
+} from "./pages/AccountSettings/settingsRoute";
 import { TABS } from "./pages/AccountSettings/tabs";
 import { isDocsPath, SITE_URL } from "./lib/site";
-import { isHomePath } from "./pages/Home/use_section_route";
+import { isHomePath } from "./pages/Home/useSectionRoute";
 
 const AccountSettingsDialog = lazy(() =>
   import("./pages/AccountSettings/AccountSettingsDialog").then((module) => ({

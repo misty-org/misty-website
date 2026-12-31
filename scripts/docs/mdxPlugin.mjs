@@ -21,7 +21,7 @@ function remarkPageTop() {
 
 /**
  * The MDX plugin the website builds its docs with. Pages may be .mdx (Markdown with the docs' components) or .md (plain Markdown, such as the
- * SDK's guides); both compile to components drawn with `@misty/ui`'s `docsMdxComponents`.
+ * SDK's guides); both compile to components drawn with `@misty-ui/desktop`'s `docsMdxComponents`.
  */
 export function docsMdx() {
   const plugin = mdx({

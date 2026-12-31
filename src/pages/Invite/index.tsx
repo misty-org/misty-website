@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 
 import { SiteLink } from "@/components/SiteLink";
-import { Button, PaneLoading, Text } from "@misty/ui";
-import { apiBase } from "@/lib/api_base";
+import { Button, PaneLoading, Text } from "@misty-ui/desktop";
+import { apiBase } from "@/lib/apiBase";
 import AuthCard from "../Auth/AuthCard";
 import AuthShell from "../Auth/AuthShell";
 import AuthSteps, { type AuthStep } from "../Auth/AuthSteps";

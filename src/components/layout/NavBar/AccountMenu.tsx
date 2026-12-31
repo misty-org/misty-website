@@ -7,7 +7,7 @@ import {
   MenuItem,
   MenuSeparator,
   MenuTrigger,
-} from "@misty/ui";
+} from "@misty-ui/desktop";
 
 export default function AccountMenu({
   initials,

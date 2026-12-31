@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { NavLink } from "react-router";
 
-import { InlineLink, Text } from "@misty/ui";
+import { InlineLink, Text } from "@misty-ui/desktop";
 
 import { forgotPassword } from "../Auth/api";
 import AuthCard from "../Auth/AuthCard";

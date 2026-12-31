@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("../lib/api_base", () => ({ apiBase: "/api" }));
+vi.mock("../lib/apiBase", () => ({ apiBase: "/api" }));
 
 import {
   AccountDeletionBlockedError,
@@ -29,11 +29,11 @@ import {
   registerRequest,
   signInRequest,
 } from "../pages/Auth/api";
-import { fetchAccountProof, postProofForm } from "../lib/account_proof";
-import { avatarOutline } from "../lib/avatar_decoration";
+import { fetchAccountProof, postProofForm } from "../lib/accountProof";
+import { avatarOutline } from "../lib/avatarDecoration";
 import { toInitials } from "../lib/format";
 import { ACCOUNT_SUBSCRIPTION_URL } from "../lib/site";
-import { useUserStore } from "../store/user_store";
+import { useUserStore } from "../store/userStore";
 
 type Route = (init: RequestInit | undefined) => Response | Promise<Response>;
 

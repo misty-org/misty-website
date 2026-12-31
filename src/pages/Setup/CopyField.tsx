@@ -1,4 +1,4 @@
-import { CopyButton, RowGroup, RowItem, Text } from "@misty/ui";
+import { CopyButton, RowGroup, RowItem, Text } from "@misty-ui/desktop";
 
 export function CopyField({ label, value }: { label: string; value: string }) {
   return (

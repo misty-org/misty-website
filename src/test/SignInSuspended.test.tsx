@@ -9,8 +9,8 @@ const postProofForm = vi.hoisted(() => vi.fn());
 vi.mock("@/AuthContext", () => ({
   useAuth: () => ({ refreshSession: vi.fn(), user: null, sessionReady: true }),
 }));
-vi.mock("@/lib/account_proof", async (original) => ({
-  ...(await original<typeof import("@/lib/account_proof")>()),
+vi.mock("@/lib/accountProof", async (original) => ({
+  ...(await original<typeof import("@/lib/accountProof")>()),
   postProofForm,
 }));
 

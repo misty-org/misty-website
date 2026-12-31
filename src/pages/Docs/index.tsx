@@ -1,6 +1,6 @@
 import { lazy, Suspense } from "react";
 import { useLocation, useNavigate } from "react-router";
-import { PaneLoading } from "@misty/ui";
+import { PaneLoading } from "@misty-ui/desktop";
 
 const DocsSite = lazy(() => import("@/docs/DocsSite").then((module) => ({ default: module.DocsSite })));
 const DocsNavControls = lazy(() =>

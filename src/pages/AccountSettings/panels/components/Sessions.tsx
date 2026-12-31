@@ -14,11 +14,11 @@ import {
   SettingsRow,
   Text,
   useNow,
-} from "@misty/ui";
+} from "@misty-ui/desktop";
 
-import type { AccountSession } from "../../security_api";
-import { activeWords, sessionName, where } from "../../session_words";
-import { useSessionsStore } from "../../sessions_store";
+import type { AccountSession } from "../../securityApi";
+import { activeWords, sessionName, where } from "../../sessionWords";
+import { useSessionsStore } from "../../sessionsStore";
 
 function describe(session: AccountSession, now: number) {
   const place = where(session);

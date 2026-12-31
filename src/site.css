@@ -1,4 +1,4 @@
 @import "./index.css";
 
-/* Scan @misty/ui components used across the website while skipping unused hook helpers. */
-@source not "../../misty-ui/src/hooks";
+/* Scan @misty-ui/desktop components used across the website while skipping unused hook helpers. */
+@source not "../../misty-ui/desktop/src/hooks";

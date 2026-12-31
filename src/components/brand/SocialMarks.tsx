@@ -1,5 +1,5 @@
 import type { ComponentType, SVGProps } from "react";
-import { cn } from "@misty/ui";
+import { cn } from "@misty-ui/desktop";
 
 import paths from "./socialMarks.json";
 

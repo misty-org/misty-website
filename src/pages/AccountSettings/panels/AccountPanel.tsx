@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { Button, Field, InlineLink, Input, RowGroupStack, RowItem, Text } from "@misty/ui";
+import { Button, Field, InlineLink, Input, RowGroupStack, RowItem, Text } from "@misty-ui/desktop";
 
 import { updateUsername, type MeResponse } from "../api";
 import { AvatarUpload } from "./components/AvatarUpload";
@@ -10,7 +10,7 @@ import { Sessions } from "./components/Sessions";
 import { TwoFactor } from "./components/TwoFactor";
 import { SaveFeedback } from "../components/SaveFeedback";
 import { Row, Section } from "../components/SettingsRows";
-import { useSave } from "../use_save";
+import { useSave } from "../useSave";
 
 export function AccountPanel({
   me,

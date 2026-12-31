@@ -9,7 +9,7 @@ import {
   stubIntersectionObserver,
   stubMatchMedia,
   stubResizeObserver,
-} from "./dom_stubs";
+} from "./domStubs";
 
 let frames: ReturnType<typeof stubAnimationFrames>;
 let sight: ReturnType<typeof stubIntersectionObserver>;

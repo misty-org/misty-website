@@ -1,9 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
-import { chatToolIcons } from "@misty/ui";
+import { chatToolIcons } from "@misty-ui/desktop";
 import { CalendarClock, Smartphone, type LucideIcon } from "lucide-react";
 import { BrowserLive } from "./live/BrowserLive";
 import { AutomationsLive, SimulatorLive, TasksLive } from "./live/ToolkitLive";
-import { useScrollSteps } from "./use_scroll_steps";
+import { useScrollSteps } from "./useScrollSteps";
 import "./tools.css";
 
 interface Tool { id: string; name: string; icon: LucideIcon; title: string; body: string; view: ReactNode }

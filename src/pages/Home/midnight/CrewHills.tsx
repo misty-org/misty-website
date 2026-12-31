@@ -1,6 +1,6 @@
 import { useEffect, useRef, type CSSProperties } from "react";
-import { BotIcon, Mark, type BotSpriteVariant } from "@misty/ui";
-import "./crew_hills.css";
+import { BotIcon, Mark, type BotSpriteVariant } from "@misty-ui/desktop";
+import "./crewHills.css";
 
 interface Hill {
   /** How far it runs ahead of the page while scrolling. Far hills hang back, so theirs is below zero. */

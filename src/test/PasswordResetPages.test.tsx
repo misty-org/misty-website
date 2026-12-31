@@ -3,7 +3,7 @@ import { StrictMode } from "react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from "vitest";
 
-vi.mock("@/lib/api_base", () => ({ apiBase: "/api" }));
+vi.mock("@/lib/apiBase", () => ({ apiBase: "/api" }));
 
 import { CLOUD_HOST } from "@/lib/site";
 import ForgotPassword from "@/pages/ForgotPassword";

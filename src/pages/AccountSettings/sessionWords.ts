@@ -1,4 +1,4 @@
-import type { AccountSession } from "./security_api";
+import type { AccountSession } from "./securityApi";
 
 const platformNames: Record<string, string> = {
   macos: "macOS",

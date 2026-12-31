@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUp, BatteryFull, Laptop, Plus, Wifi } from "lucide-react";
-import { Button, NavRow, NavRowLabel, StateMark, Surface, Text, ToolLines, ToolList, ToolPath, ToolRow, TurnStatus, Walkers, type StateMarkKind } from "@misty/ui";
+import { Button, NavRow, NavRowLabel, StateMark, Surface, Text, ToolLines, ToolList, ToolPath, ToolRow, TurnStatus, Walkers, type StateMarkKind } from "@misty-ui/desktop";
 import { Face } from "../live/demo";
-import { useGlide } from "../use_live";
+import { useGlide } from "../useLive";
 import { Recording } from "../Recording";
 import { DEVICE_SHOTS, type Device } from "./recordings";
 

@@ -1,5 +1,5 @@
 import { NavLink } from "react-router";
-import { InlineLink } from "@misty/ui";
+import { InlineLink } from "@misty-ui/desktop";
 import AuthField from "../Auth/AuthField";
 import AuthMessage from "../Auth/AuthMessage";
 import AuthSubmitButton from "../Auth/AuthSubmitButton";

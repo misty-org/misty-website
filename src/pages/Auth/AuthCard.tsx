@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Card, Separator, Text } from "@misty/ui";
+import { Card, Separator, Text } from "@misty-ui/desktop";
 
 interface AuthCardProps {
   title?: string;

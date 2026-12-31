@@ -2,20 +2,20 @@ import { act, fireEvent, render, screen, waitFor, within } from "@testing-librar
 import { RouterProvider } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import "@misty/ui";
+import "@misty-ui/desktop";
 
 // Loading the whole library takes seconds, so it happens once, before the tests' timers start.
 // A mock's result outlives resetModules.
-vi.mock("@misty/ui", (original) => original());
+vi.mock("@misty-ui/desktop", (original) => original());
 
-vi.mock("@/lib/api_base", () => ({ apiBase: "/api" }));
+vi.mock("@/lib/apiBase", () => ({ apiBase: "/api" }));
 vi.mock("@/pages/Docs", () => ({
   default: () => <h1>Docs home</h1>,
   DocsNavbarControls: () => null,
 }));
 
 
-import { stubIntersectionObserver, stubMatchMedia, stubResizeObserver } from "./dom_stubs";
+import { stubIntersectionObserver, stubMatchMedia, stubResizeObserver } from "./domStubs";
 
 const account = {
   id: "user-1",

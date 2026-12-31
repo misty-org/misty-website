@@ -1,4 +1,4 @@
-import { InlineLink, RowGroupStack, RowItem, Text } from "@misty/ui";
+import { InlineLink, RowGroupStack, RowItem, Text } from "@misty-ui/desktop";
 
 import { Row, Section } from "../components/SettingsRows";
 import { DataSharing } from "./DataSharing";

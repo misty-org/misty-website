@@ -1,7 +1,7 @@
-import { AgentPulse, Button, Surface, Text } from "@misty/ui";
+import { AgentPulse, Button, Surface, Text } from "@misty-ui/desktop";
 import { ArrowLeft, ArrowRight, Package, RotateCw, Store } from "lucide-react";
 import { Live } from "../Bento";
-import { useStillLive, useTicks } from "../use_live";
+import { useStillLive, useTicks } from "../useLive";
 import { Face } from "./demo";
 import { Shop } from "./Shop";
 import { Typed } from "./Typed";

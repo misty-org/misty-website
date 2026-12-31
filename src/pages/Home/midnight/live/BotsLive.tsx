@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
-import { StateMark, Text } from "@misty/ui";
+import { StateMark, Text } from "@misty-ui/desktop";
 import { Live } from "../Bento";
-import { useTicks } from "../use_live";
+import { useTicks } from "../useLive";
 import { Bot } from "./demo";
 
 /** The day shown, in minutes from midnight. */

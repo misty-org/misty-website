@@ -17,7 +17,7 @@ import {
   RowItem,
   Surface,
   Text,
-} from "@misty/ui";
+} from "@misty-ui/desktop";
 
 import { PublicPage } from "@/components/marketing";
 import { AppleMark, GithubMark, WindowsMark, type MarkIcon } from "@/components/brand/SocialMarks";

@@ -18,7 +18,7 @@ Clone the app and the design system into one folder, side by side.
       name: "misty-org",
       children: [
         { name: "misty", note: "the app" },
-        { name: "misty-ui", note: "@misty/ui, the components" },
+        { name: "misty-ui", note: "@misty-ui/desktop, the components" },
       ],
     },
   ]}
@@ -91,7 +91,7 @@ cd desktop/src-tauri && cargo test   # the Rust tests
 
 There is no hosted CI, so these are the checks a change has to pass.
 
-- Everything visible is built from `@misty/ui` and follows its design rules. If a change needs a look the components don't have, add it to [misty-ui](https://github.com/misty-org/misty-ui) first.
+- Everything visible is built from `@misty-ui/desktop` and follows its design rules. If a change needs a look the components don't have, add it to [misty-ui](https://github.com/misty-org/misty-ui) first.
 - Keep files small and split by what they do, extend an existing component rather than adding a parallel one, and leave no dead code behind.
 - Write commit subjects as [Conventional Commits](https://www.conventionalcommits.org), such as `fix(ui): keep the menu open`. Never change a database migration that has already run; add a new one.
 

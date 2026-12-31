@@ -1,6 +1,6 @@
-import { StateMark, Surface, Switch, Text } from "@misty/ui";
+import { StateMark, Surface, Switch, Text } from "@misty-ui/desktop";
 import { Live } from "../Bento";
-import { useTicks } from "../use_live";
+import { useTicks } from "../useLive";
 import { Bot, Face } from "./demo";
 import { Typed } from "./Typed";
 

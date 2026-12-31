@@ -9,7 +9,7 @@ import {
   FileInput,
   Spinner,
   Text,
-} from "@misty/ui";
+} from "@misty-ui/desktop";
 
 import { toInitials } from "@/lib/format";
 import { avatarUrl, uploadAvatar, type MeResponse } from "../../api";

@@ -3,5 +3,6 @@
 
 @source "../../../";
 @source "../../docs";
-@source "../../../../misty-ui/src";
+@source "../../../../misty-ui/desktop/src";
+@source "../../../../misty-ui/shared/src";
 @source "../../../../misty-ui/site/examples";

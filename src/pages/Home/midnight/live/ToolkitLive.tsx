@@ -1,7 +1,7 @@
-import { Badge, Button, IconButton, ListRow, RowGroupSection, RowGroupStack, Surface, Text, ToolList, ToolRow } from "@misty/ui";
+import { Badge, Button, IconButton, ListRow, RowGroupSection, RowGroupStack, Surface, Text, ToolList, ToolRow } from "@misty-ui/desktop";
 import { Camera, Home, Pause, Plus, RotateCw } from "lucide-react";
 import { Live } from "../Bento";
-import { useTicks } from "../use_live";
+import { useTicks } from "../useLive";
 import { Bot } from "./demo";
 import { Shop } from "./Shop";
 

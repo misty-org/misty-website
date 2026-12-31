@@ -5,7 +5,7 @@ import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
 import Pricing from "./pages/Pricing";
 import Docs from "./pages/Docs";
-import { marketingCopy } from "./content/marketing_copy";
+import { marketingCopy } from "./content/marketingCopy";
 
 function page(load: () => Promise<{ default: ComponentType }>): Pick<RouteObject, "lazy" | "hydrateFallbackElement"> {
   return {

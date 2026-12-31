@@ -1,4 +1,4 @@
-import { CallBar, CallControl, CallLeave, CallStage, CallTile } from "@misty/ui";
+import { CallBar, CallControl, CallLeave, CallStage, CallTile } from "@misty-ui/desktop";
 import { Headphones, Mic, ScreenShare, VideoOff } from "lucide-react";
 import { CALLERS } from "./cast";
 import { Face } from "./demo";

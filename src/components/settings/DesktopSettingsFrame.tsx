@@ -10,7 +10,7 @@ import {
   NavRow,
   OverflowFadeText,
   Text,
-} from "@misty/ui";
+} from "@misty-ui/desktop";
 
 export interface DesktopSettingsNavEntry<Id extends string = string> {
   id: Id;

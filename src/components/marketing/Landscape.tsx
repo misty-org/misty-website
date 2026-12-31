@@ -1,4 +1,4 @@
-import { cn } from "@misty/ui";
+import { cn } from "@misty-ui/desktop";
 import "./landscape.css";
 
 const HILLS = [

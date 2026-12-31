@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { passwordProblem } from "./account_password";
+import { passwordProblem } from "./accountPassword";
 
 describe("password rules, as in the app", () => {
   it("refuses short passwords and ones missing a required character", () => {

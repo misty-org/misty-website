@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider, useLocation } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@/lib/api_base", () => ({ apiBase: "/api" }));
+vi.mock("@/lib/apiBase", () => ({ apiBase: "/api" }));
 
 const auth = vi.hoisted(() => ({ user: null, sessionReady: true, refreshSession: vi.fn() }));
 vi.mock("@/AuthContext", () => ({ useAuth: () => auth }));
@@ -10,7 +10,7 @@ vi.mock("@/AuthContext", () => ({ useAuth: () => auth }));
 import ContinueFromApp from "@/pages/ContinueFromApp";
 import SignIn from "@/pages/SignIn";
 import { ACCOUNT_SUBSCRIPTION_URL } from "@/lib/site";
-import { stubResizeObserver } from "./dom_stubs";
+import { stubResizeObserver } from "./domStubs";
 
 const challenge = "the-challenge";
 const codeLabel = "Code from your authenticator app, or a backup code";

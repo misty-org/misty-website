@@ -10,10 +10,10 @@ import {
   TableHeader,
   TableRow,
   Text,
-} from "@misty/ui";
+} from "@misty-ui/desktop";
 
 import { PageHeader, PublicPage } from "@/components/marketing";
-import { legalInfo } from "./legal_info";
+import { legalInfo } from "./legalInfo";
 
 export type LegalSectionDef = {
   id: string;

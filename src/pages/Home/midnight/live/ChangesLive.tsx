@@ -1,4 +1,4 @@
-import { Button, CodeDiff, Text, ToolLines, ToolPath, type CodeDiffLine } from "@misty/ui";
+import { Button, CodeDiff, Text, ToolLines, ToolPath, type CodeDiffLine } from "@misty-ui/desktop";
 import { FileCode } from "lucide-react";
 import { Live } from "../Bento";
 

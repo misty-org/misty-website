@@ -1,4 +1,4 @@
-import { apiBase } from "./api_base";
+import { apiBase } from "./apiBase";
 import { dpopProof, rememberDpopNonce } from "./dpop";
 
 const signInPaths = [

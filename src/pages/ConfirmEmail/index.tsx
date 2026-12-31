@@ -2,13 +2,13 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router";
 
 import { useAuth } from "@/AuthContext";
-import { Input, Text } from "@misty/ui";
+import { Input, Text } from "@misty-ui/desktop";
 import { AuthRequestError, confirmEmailSignIn } from "../Auth/api";
 import AuthCard from "../Auth/AuthCard";
 import AuthField from "../Auth/AuthField";
 import AuthShell from "../Auth/AuthShell";
 import AuthSubmitButton from "../Auth/AuthSubmitButton";
-import { readServerLink } from "../Auth/server_link";
+import { readServerLink } from "../Auth/serverLink";
 
 const results: Record<string, string> = {
   confirmed: "Your email is confirmed. You can go back to Misty.",

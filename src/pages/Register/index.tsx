@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { NavLink, useLocation } from "react-router";
 
-import { Checkbox, InlineLink, Text } from "@misty/ui";
+import { Checkbox, InlineLink, Text } from "@misty-ui/desktop";
 
-import { marketingCopy } from "@/content/marketing_copy";
+import { marketingCopy } from "@/content/marketingCopy";
 import AuthCard from "../Auth/AuthCard";
 import AuthField from "../Auth/AuthField";
 import AuthMessage from "../Auth/AuthMessage";
@@ -12,7 +12,7 @@ import AuthSubmitButton from "../Auth/AuthSubmitButton";
 import GoogleSignInButton from "../Auth/GoogleSignInButton";
 import { registerRequest } from "../Auth/api";
 import { useAuth } from "../../AuthContext";
-import { passwordProblem } from "@/lib/account_password";
+import { passwordProblem } from "@/lib/accountPassword";
 import { safeInternalPath } from "@/lib/navigation";
 
 export default function Register() {

@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { InlineLink } from "@misty/ui";
+import { InlineLink } from "@misty-ui/desktop";
 
 import { answerSecondFactor, AuthRequestError, type AuthUser } from "./api";
 import AuthCard from "./AuthCard";

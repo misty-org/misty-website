@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { AppleMark, WindowsMark, type MarkIcon } from "@/components/brand/SocialMarks";
 
-import { Button, cn } from "@misty/ui";
+import { Button, cn } from "@misty-ui/desktop";
 import { SiteLink } from "@/components/SiteLink";
-import { detectDownloadPlatform } from "@/pages/Download/detect_platform";
+import { detectDownloadPlatform } from "@/pages/Download/detectPlatform";
 import { useReleases, type PlatformName } from "@/pages/Download/releases";
 
 const MARKS: Record<PlatformName, MarkIcon> = { macOS: AppleMark, Windows: WindowsMark };

@@ -7,11 +7,11 @@ import {
   MenuItem,
   MenuTrigger,
   Separator,
-} from "@misty/ui";
+} from "@misty-ui/desktop";
 
 import AccountMenu from "./AccountMenu";
 import ThemeToggle from "./ThemeToggle";
-import { navItems, resourceLinks, type NavLinkEntry } from "./nav_links";
+import { navItems, resourceLinks, type NavLinkEntry } from "./navLinks";
 import { SiteLink } from "@/components/SiteLink";
 
 function DesktopNavLink({ to, label, currentPath }: NavLinkEntry & { currentPath: string }) {

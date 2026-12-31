@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { resolveAPIBase } from "../lib/api_base";
+import { resolveAPIBase } from "../lib/apiBase";
 
 describe("resolveAPIBase", () => {
   it("uses Misty's API by default", () => {

@@ -5,7 +5,7 @@ import {
   signOutOtherSessions,
   signOutSession,
   type AccountSession,
-} from "./security_api";
+} from "./securityApi";
 
 interface SessionsState {
   sessions: AccountSession[] | null;

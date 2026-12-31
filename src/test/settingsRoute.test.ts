@@ -4,7 +4,7 @@ import {
   isSettingsPathname,
   settingsPathForTab,
   settingsTabFromPathname,
-} from "@/pages/AccountSettings/settings_route";
+} from "@/pages/AccountSettings/settingsRoute";
 import { safeInternalPath } from "@/lib/navigation";
 
 describe("settings route", () => {

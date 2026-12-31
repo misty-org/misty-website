@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { cn } from "@misty/ui";
+import { cn } from "@misty-ui/desktop";
 
 const publicPageContainer = "site-container";
 
